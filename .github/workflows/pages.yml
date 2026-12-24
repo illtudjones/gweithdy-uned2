@@ -1,0 +1,36 @@
+name: Publish site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add Python and the code editor
+        run: |
+          mkdir -p site/lib site/pyodide py cm
+          cp index.html site/
+          npm pack pyodide@314.0.8 codemirror@5.65.16
+          tar xzf pyodide-314.0.8.tgz -C py
+          tar xzf codemirror-5.65.16.tgz -C cm
+          cd py/package
+          cp pyodide.js pyodide.asm.mjs pyodide.asm.wasm python_stdlib.zip pyodide-lock.json README.md ../../site/pyodide/
+          cd ../../cm/package
+          cp lib/codemirror.css lib/codemirror.js mode/python/python.js LICENSE ../../site/lib/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
