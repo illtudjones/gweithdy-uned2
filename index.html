@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="cy">
+<head>
+<meta charset="utf-8">
+<title>Gweithdy Uned 2</title>
+<meta name="claude:search" content="A bilingual Welsh and English Python practice workshop for WJEC GCSE Computer Science Unit 2. Pupils write and run real Python in the browser, open working Tkinter windows, save files, trace variables and check their answers over 16 weekly steps. Teal staircase header, code editor and output panel. Also known as: Unit 2 workshop, online Python IDE, Tkinter in the browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="lib/codemirror.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1a);--ink:light-dark(#0d2222,#e6f2f1);--soft:light-dark(#eef6f5,#132828);--line:light-dark(#b9d3d1,#2c4a49);--teal:#099996;--on:#041c1c;--hot:light-dark(#c2331a,#ff8b70);--ok:light-dark(#056b5f,#5fe0c8);--link:light-dark(#006a69,#5fd6d2);--mono:"Atkinson Hyperlegible Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.scroll,pre{overflow-x:auto}
+code,pre{font-family:var(--mono);font-size:.94em}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--teal);color:var(--on);padding:14px max(16px,2.5vw) 0}
+.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.top h1{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+.top p{margin:0;flex:1 1 200px}
+.top button{background:none;border:2px solid var(--on);border-radius:6px;padding:4px 14px;font-weight:600}
+.top button:hover{background:var(--on);color:#fff}
+.steps{display:flex;align-items:flex-end;gap:3px;margin-top:8px;overflow-x:auto;padding:5px 5px 0}
+.steps button{flex:1 0 46px;position:relative;border:0;padding:0;background:#067472;color:#fff;border-radius:4px 4px 0 0;overflow:hidden;font-weight:800;font-size:18px;min-height:44px}
+.steps button i{position:absolute;inset:auto 0 0 0;background:#ffd84d;display:block}
+.steps button span{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#045756;border-radius:4px;padding:0 6px}
+.steps button[aria-current=true]{background:var(--bg);color:var(--ink)}
+.steps button[aria-current=true] span{background:var(--bg);color:var(--ink);box-shadow:inset 0 -4px 0 var(--hot)}
+.steps b{flex:0 0 auto;align-self:flex-end;padding:0 6px 8px 10px;font-size:15px;line-height:1.15;height:140px}
+</style>
+<header>
+  <div class="top">
+    <h1 data-t="title"></h1>
+    <p id="count"></p>
+    <button id="copyall" data-t="summary"></button>
+    <button id="play" data-t="play"></button>
+    <button id="lang"></button>
+  </div>
+  <nav class="steps" id="steps" aria-label="Wythnosau / Weeks"></nav>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 26px;padding:18px max(16px,2.5vw) 40px}
+.week{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;grid-column:1/-1}
+.week h2{font-size:22px;font-weight:800;margin-right:auto}
+.week button{border:2px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 14px;text-align:start}
+.week button[aria-pressed=true]{border-color:var(--teal);background:var(--soft);font-weight:600}
+.week small{font-size:14px;opacity:.85}
+#brief h3{font-size:clamp(26px,2.6vw,34px);font-weight:800;margin-bottom:4px}
+#brief .meta{margin:0 0 10px;font-size:15px}
+#brief ul,#brief ol{padding-inline-start:22px;margin:8px 0}
+#brief li{margin:3px 0}
+#brief code{background:var(--soft);padding:1px 4px;border-radius:3px}
+#brief pre{background:var(--soft);padding:12px;border-radius:6px}
+table{border-collapse:collapse;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:5px 14px 5px 0;text-align:start;vertical-align:top}
+#hint{border-top:2px solid var(--teal);padding-top:8px;margin-top:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.bar button{border:2px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 14px;font-weight:600}
+.bar button:hover{border-color:var(--teal)}
+.bar .go{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.bar .chk{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bar button:disabled{opacity:.5;cursor:default}
+.CodeMirror,#plain{border:2px solid var(--line);border-radius:6px;height:430px;width:100%;font:16px/1.5 var(--mono);background:var(--bg);color:var(--ink)}
+#plain{padding:10px;resize:vertical;tab-size:4}
+.CodeMirror-gutters{background:var(--soft);border-color:var(--line)}
+.CodeMirror-linenumber{color:var(--ink);opacity:.65}
+.CodeMirror-cursor{border-color:var(--ink)}
+.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:light-dark(#bfe6e4,#1f5a59)}
+.cm-s-default .cm-keyword,.cm-s-default .cm-operator.cm-word{color:light-dark(#9b2411,#ff9c84);font-weight:600}
+.cm-s-default .cm-string{color:light-dark(#0b6b2e,#8fdc9f)}
+.cm-s-default .cm-comment{color:light-dark(#5a6463,#a3b5b3)}
+.cm-s-default .cm-number{color:light-dark(#6a3fa0,#ccb0f5)}
+.cm-s-default .cm-def,.cm-s-default .cm-builtin{color:light-dark(#00538a,#8fcaf5)}
+.cm-s-default .cm-variable-2,.cm-s-default .cm-variable-3,.cm-s-default .cm-meta{color:inherit}
+.badline{background:light-dark(#ffe0d8,#4d2118)}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,5fr)}}
+@media(max-width:600px){.top button{padding:4px 10px}.steps button{flex-basis:38px}}
+@media(min-width:680px) and (max-width:999px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#brief{grid-column:1/-1}}
+</style>
+<main>
+  <div class="week"><h2 id="wname"></h2><div id="pair" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+  <section id="brief" aria-live="polite"></section>
+
+  <section id="work">
+    <div class="bar" id="tools">
+      <button class="go" id="run" data-t="run"></button>
+      <button class="chk" id="check" data-t="check"></button>
+      <button id="trace" data-t="trace"></button>
+      <button id="copy" data-t="copy"></button>
+      <button id="reset" data-t="reset"></button>
+    </div>
+    <div id="edit"><textarea id="plain" spellcheck="false" autocapitalize="off" aria-label="Python"></textarea></div>
+    <p id="queuewrap" hidden><label for="queue" data-t="queue"></label><br><input id="queue" style="width:100%;min-height:44px"></p>
+    <div id="tracetask" hidden></div>
+  </section>
+
+  <style>
+  .tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+  .tabs button{border:0;border-bottom:4px solid transparent;background:none;padding:4px 10px;font-weight:600}
+  .tabs button[aria-selected=true]{border-color:var(--teal)}
+  #screen{background:light-dark(#dceeed,#102f2e);border-radius:6px;min-height:160px;padding:14px;overflow:auto;position:relative}
+  #screen:empty{display:none}
+  .con{background:light-dark(#0d2222,#061010);color:#e9f5f4;border-radius:6px;padding:12px;min-height:190px;max-height:430px;overflow:auto;font:15px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+  .con .err{color:#ffab98}.con .typed{color:#ffd84d}
+  .con input{background:#1c3b3b;color:#ffd84d;border:0;border-bottom:2px solid #ffd84d;font:16px var(--mono);width:min(16em,90%);padding:4px 6px}
+  .oops{border:2px solid var(--hot);border-radius:6px;padding:10px 12px;margin-top:8px}
+  .oops b{color:var(--hot)}
+  .res{list-style:none;padding:0;margin:0}
+  .res li{padding:8px 0 8px 34px;border-bottom:1px solid var(--line);position:relative}
+  .res li::before{position:absolute;left:4px;font-weight:800;font-size:20px;line-height:1.2}
+  .res .y::before{content:"✓";color:var(--ok)}.res .n::before{content:"✗";color:var(--hot)}
+  .res small{display:block;font-size:14px}
+  .score{font-size:30px;font-weight:800;margin:0 0 6px}
+  .win{background:#f0f0f0;color:#000;color-scheme:light;border:1px solid #777;border-radius:6px;box-shadow:0 3px 0 #0003;display:inline-block;margin:0 12px 12px 0;max-width:100%;vertical-align:top;font:14px/1.3 system-ui,sans-serif}
+  .win>.cap{display:flex;align-items:center;gap:10px;background:#fff;border-radius:6px 6px 0 0;border-bottom:1px solid #ccc;padding-left:10px;font-size:14px}
+  .win>.cap span{flex:1}
+  .win>.cap button{min-height:32px;width:40px;border:0;background:none;font-size:18px}
+  .win>.cap button:hover{background:#c2331a;color:#fff}
+  .body{position:relative;overflow:auto;padding:1px;min-width:180px;min-height:24px}
+  .win button,.win select{min-height:0;cursor:default}
+  .win .b{border:1px solid #8a8a8a;background:#e6e6e6;border-radius:3px;padding:4px 10px;font-size:14px}
+  .win .b:hover:not(:disabled){background:#d4e8e7}
+  .win .e{border:1px solid #8a8a8a;background:#fff;color:#000;padding:3px 4px;font-size:14px;border-radius:0}
+  .win .e:disabled{background:#eee}
+  .win label{display:inline-flex;gap:5px;align-items:center;padding:2px}
+  .win fieldset{border:1px solid #aaa;margin:0;padding:4px}
+  .pk{display:flex;flex:1}
+  .dlg{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:9;padding:16px}
+  .dlg>div{background:#fff;color:#000;border-radius:8px;max-width:420px;width:100%;padding:18px}
+  .dlg h3{font-size:20px;margin-bottom:6px}
+  .dlg button{border:2px solid #099996;background:#fff;border-radius:6px;padding:4px 20px;margin:12px 8px 0 0;font-weight:600}
+  @media(min-width:680px){#written{grid-column:auto/span 2}}
+  #written textarea{width:100%;min-height:330px;border:2px solid var(--line);border-radius:6px;padding:12px;background:var(--bg)}
+  #written label{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  #written label input{width:24px;height:24px;flex:none;accent-color:var(--teal)}
+  #tracetask td input{width:5em;min-height:44px;border:2px solid var(--line);border-radius:4px;background:var(--bg);text-align:center;font-family:var(--mono)}
+  #tracetask .good{border-color:var(--ok)!important}#tracetask .badc{border-color:var(--hot)!important;border-style:dashed!important}
+  #tracetask pre,#files pre{background:var(--soft);padding:12px;border-radius:6px;margin:4px 0 12px}
+  footer{background:var(--teal);color:var(--on);padding:18px max(16px,2.5vw)}
+  footer p{margin:4px 0;max-width:75ch}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;z-index:10}
+  </style>
+  <section id="side">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-out" data-t="tout"></button>
+      <button role="tab" id="t-res" data-t="tres"></button>
+      <button role="tab" id="t-files" data-t="tfiles"></button>
+      <button role="tab" id="t-tr" data-t="ttr"></button>
+    </div>
+    <div id="p-out"><div id="screen"></div><div class="con" id="con" role="log"></div><div id="oops"></div></div>
+    <div id="p-res" hidden></div>
+    <div id="p-files" hidden><div id="files"></div></div>
+    <div id="p-tr" hidden></div>
+  </section>
+  <section id="written" hidden></section>
+</main>
+<footer><p data-t="foot1"></p><p data-t="foot2"></p></footer>
+<div id="toast" role="status" hidden></div>
+
+<script src="lib/codemirror.js"></script>
+<script src="lib/python.js"></script>
+<script type="text/plain" id="py-engine">"""Runs pupils' programs and the automatic checks. Works in the browser (Pyodide)
+and in ordinary Python, so every task can be tested outside the browser too."""
+import ast
+import builtins
+import json
+import os
+import re
+import shutil
+import sys
+import time
+import traceback
+import types
+
+PROG = "program.py"
+LINE_LIMIT = 400_000
+ROOT = os.path.join(os.environ.get("U2_ROOT", "/tmp"), "u2work")
+
+bridge = types.ModuleType("_tkbridge")
+bridge.backend = None
+sys.modules["_tkbridge"] = bridge
+real_input, real_sleep = builtins.input, time.sleep
+
+
+class LoopStop(BaseException):
+    pass
+
+
+class NeedInput(BaseException):
+    pass
+
+
+class CheckFail(Exception):
+    pass
+
+
+class State:
+    lines = 0
+    record = None
+    last = {}
+    page = None        # the browser side, or None
+    can_wait = False   # True when the browser can pause Python
+
+
+st = State()
+
+
+# ------------------------------------------------------------ line counter and trace table
+def _short(value):
+    text = repr(value)
+    return text if len(text) <= 60 else text[:57] + "..."
+
+
+def _note(frame, line):
+    if st.record is None or len(st.record) >= 300:
+        return
+    old = st.last.setdefault(id(frame), {})
+    changed = {}
+    for name, value in frame.f_locals.items():
+        if name.startswith("__") or isinstance(value, (types.ModuleType, types.FunctionType, type)):
+            continue
+        text = _short(value)
+        if old.get(name) != text:
+            old[name] = changed[name] = text
+    if changed:
+        where = frame.f_code.co_name
+        st.record.append([line, "" if where == "<module>" else where, changed])
+
+
+def tracer(frame, event, arg):
+    if frame.f_code.co_filename != PROG:
+        return None
+    st.lines += 1
+    if st.lines > LINE_LIMIT:
+        raise LoopStop()
+    if st.record is not None:
+        key = ("line", id(frame))
+        if event in ("line", "return"):
+            _note(frame, st.last.get(key, frame.f_lineno))
+            st.last[key] = frame.f_lineno
+        elif event == "call":
+            st.last.pop(id(frame), None)
+            st.last[key] = frame.f_lineno
+    return tracer
+
+
+class _SaferExcept(ast.NodeTransformer):
+    """A bare except would also swallow the signal that stops an endless loop."""
+
+    def visit_ExceptHandler(self, node):
+        self.generic_visit(node)
+        if node.type is None or (isinstance(node.type, ast.Name) and node.type.id == "BaseException"):
+            node.type = ast.copy_location(ast.Name("Exception", ast.Load()), node)
+        return node
+
+
+def compiled(code):
+    tree = ast.parse(code, PROG)
+    return compile(ast.fix_missing_locations(_SaferExcept().visit(tree)), PROG, "exec")
+
+
+def fresh_tk():
+    for name in [n for n in sys.modules if n == "tkinter" or n.startswith("tkinter.")]:
+        del sys.modules[name]
+
+
+def explain(exc):
+    """Return the parts the page needs to show a readable error."""
+    if isinstance(exc, LoopStop):
+        return {"type": "LoopStop", "line": _line(exc), "text": ""}
+    if isinstance(exc, SyntaxError):
+        return {"type": type(exc).__name__, "line": exc.lineno, "text": exc.msg}
+    return {"type": type(exc).__name__, "line": _line(exc), "text": str(exc)}
+
+
+def _line(exc):
+    lines = [f.lineno for f in traceback.extract_tb(exc.__traceback__) if f.filename == PROG]
+    return lines[-1] if lines else None
+
+
+# ------------------------------------------------------------ running a program for the pupil
+class PageOut:
+    encoding = "utf-8"
+
+    def __init__(self, kind):
+        self.kind, self.sent = kind, 0
+
+    def write(self, text):
+        self.sent += len(text)
+        if self.sent < 200_000:
+            st.page.out(str(text), self.kind)
+        return len(text)
+
+    def flush(self):
+        pass
+
+
+def _wait(promise):
+    from pyodide.ffi import run_sync
+    counted = st.lines
+    result = run_sync(promise)
+    st.lines = 0 if counted < LINE_LIMIT else counted
+    sys.settrace(tracer)
+    return result
+
+
+def page_input(prompt=""):
+    st.page.out(str(prompt), "prompt")
+    if not st.can_wait:
+        value = st.page.queued()
+    else:
+        value = _wait(st.page.ask())
+    if value is None or type(value).__name__ in ("JsNull", "JsUndefined"):
+        raise NeedInput()
+    return str(value)
+
+
+def page_sleep(seconds):
+    if st.can_wait:
+        _wait(st.page.sleep(float(seconds)))
+
+
+def page_dialog(kind, title, message, buttons):
+    if st.can_wait:
+        return bool(_wait(st.page.dialog(kind, title, message, buttons)))
+    st.page.dialog(kind, title, message, buttons)
+    return True
+
+
+def page_mainloop():
+    import tkinter
+    if st.can_wait and tkinter._roots:
+        _wait(st.page.untilClosed())
+
+
+def folder(name):
+    return os.path.join(ROOT, re.sub(r"\W", "_", name))
+
+
+def listing(path):
+    out = {}
+    for f in sorted(os.listdir(path)):
+        full = os.path.join(path, f)
+        if os.path.isfile(full) and os.path.getsize(full) < 50_000:
+            with open(full, encoding="utf-8", errors="replace") as h:
+                out[f] = h.read()
+    return out
+
+
+def reset_files(task_id, files):
+    path = folder(task_id)
+    shutil.rmtree(path, ignore_errors=True)
+    os.makedirs(path)
+    for name, text in json.loads(files).items():
+        with open(os.path.join(path, name), "w", encoding="utf-8") as h:
+            h.write(text)
+
+
+def run_program(code, task_id, files, record):
+    path = folder(task_id)
+    if not os.path.isdir(path):
+        reset_files(task_id, files)
+    os.chdir(path)
+    fresh_tk()
+    st.lines, st.last, st.record = 0, {}, [] if record else None
+    bridge.backend, bridge.dialog, bridge.mainloop = st.page.tk, page_dialog, page_mainloop
+    bridge.quit = lambda: st.page.closed()
+    builtins.input, time.sleep = page_input, page_sleep
+    sys.stdout, sys.stderr = PageOut("out"), PageOut("err")
+    error = None
+    try:
+        body = compiled(code)
+        sys.settrace(tracer)
+        exec(body, {"__name__": "__main__", "__builtins__": builtins})
+    except SystemExit:
+        pass
+    except NeedInput:
+        error = {"type": "NeedInput", "line": None, "text": ""}
+    except BaseException as exc:
+        error = explain(exc)
+    finally:
+        sys.settrace(None)
+        rows, st.record = st.record, None
+    return json.dumps({"error": error, "files": listing(path), "trace": rows})
+
+
+def page_event(ident, kind, value):
+    tk = sys.modules.get("tkinter")
+    if tk is None:
+        return "{}"
+    st.lines = 0
+    error = None
+    try:
+        sys.settrace(tracer)
+        tk._event(ident, kind, value)
+    except SystemExit:
+        pass
+    except NeedInput:
+        error = {"type": "NeedInput", "line": None, "text": ""}
+    except BaseException as exc:
+        error = explain(exc)
+    finally:
+        sys.settrace(None)
+    try:
+        files = listing(os.getcwd())
+    except OSError:
+        files = {}
+    return json.dumps({"error": error, "files": files})
+
+
+# ------------------------------------------------------------ automatic checks
+class Capture:
+    encoding = "utf-8"
+
+    def __init__(self):
+        self.parts = []
+
+    def write(self, text):
+        if len(self.parts) < 20_000:
+            self.parts.append(str(text))
+        return len(text)
+
+    def flush(self):
+        pass
+
+    def text(self):
+        return "".join(self.parts)
+
+
+class Gui:
+    def __init__(self, tk):
+        self.tk = tk
+
+    def _live(self, kind):
+        return [w for w in self.tk._widgets.values() if type(w).__name__ in kind]
+
+    @property
+    def windows(self):
+        return self._live(("Tk", "Toplevel"))
+
+    @property
+    def titles(self):
+        return [w._title for w in self.windows]
+
+    @property
+    def entries(self):
+        return [w for w in self._live(("Entry", "Spinbox")) if w._manager]
+
+    @property
+    def buttons(self):
+        return [str(w.cget("text")) for w in self._live(("Button",)) if w._manager]
+
+    @property
+    def labels(self):
+        return [str(w.cget("text")) for w in self._live(("Label",)) if w._manager]
+
+    @property
+    def msgs(self):
+        return self.tk._msgs
+
+    @property
+    def said(self):
+        return " | ".join(self.labels + [f"{t} {m}" for _, t, m in self.msgs])
+
+    def fill(self, *values):
+        boxes = self.entries
+        if len(boxes) < len(values):
+            raise CheckFail(f"entry boxes: {len(boxes)}/{len(values)}")
+        for box, value in zip(boxes, values):
+            box._put(str(value))
+
+    def click(self, word):
+        for w in self._live(("Button",)):
+            if w._manager and word.lower() in str(w.cget("text")).lower():
+                w.invoke()
+                return self
+        raise CheckFail(f'button "{word}"')
+
+
+class Program:
+    """What a check can use: run(), fn(), gui(), read(), src, out()."""
+
+    def __init__(self, code, files):
+        self.src, self.files, self.ns = code, files, None
+        self.queue, self.cap, self.asked = [], Capture(), 0
+
+    def _load(self, inputs, name="__main__", strict=True):
+        self.queue = [str(i) for i in inputs]
+        self.cap = Capture()
+        sys.stdout = self.cap
+        self.ns = {"__name__": name, "__builtins__": builtins}
+        try:
+            exec(compiled(self.src), self.ns)
+        except SystemExit:
+            pass
+        except NeedInput:
+            if strict:
+                raise
+        return self.cap.text()
+
+    def ask(self, prompt=""):
+        self.asked += 1
+        self.cap.write(str(prompt))
+        if not self.queue:
+            raise NeedInput()
+        self.cap.write("\n")
+        return self.queue.pop(0)
+
+    def run(self, *inputs):
+        return self._load(inputs)
+
+    def fn(self, name):
+        if self.ns is None:
+            self._load([], strict=False)
+        found = self.ns.get(name)
+        if not callable(found):
+            raise CheckFail(f"{name}()")
+        return found
+
+    def var(self, name):
+        if self.ns is None:
+            self._load([], strict=False)
+        if name not in self.ns:
+            raise CheckFail(name)
+        return self.ns[name]
+
+    def gui(self):
+        self._load([])
+        import tkinter
+        return Gui(tkinter)
+
+    def read(self, name):
+        if not os.path.exists(name):
+            raise CheckFail(name)
+        with open(name, encoding="utf-8") as h:
+            return h.read()
+
+    def calls(self, name):
+        return any(isinstance(n, ast.Call) and getattr(n.func, "id", getattr(n.func, "attr", "")) == name
+                   for n in ast.walk(ast.parse(self.src)))
+
+    def defines(self):
+        return [n.name for n in ast.walk(ast.parse(self.src)) if isinstance(n, ast.FunctionDef)]
+
+    def comments(self):
+        import io
+        import tokenize
+        return [t.string.lstrip("# ") for t in tokenize.generate_tokens(io.StringIO(self.src).readline)
+                if t.type == tokenize.COMMENT]
+
+
+def nums(text):
+    return [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", str(text).replace(",", ""))]
+
+
+def run_checks(code, checks, files):
+    """checks: [[python, ...]]. Each runs on a fresh copy of the program and files."""
+    checks, files = json.loads(checks), json.loads(files)
+    keep_out, keep_err = sys.stdout, sys.stderr
+    try:
+        compiled(code)
+    except SyntaxError as exc:
+        return json.dumps({"error": explain(exc), "results": []})
+    here = folder("__check__")
+    results = []
+    bridge.backend = None
+    bridge.dialog = lambda *a: True
+    bridge.mainloop = bridge.quit = lambda: None
+    time.sleep = lambda s: None
+    st.record = None
+    for test in checks:
+        os.makedirs(ROOT, exist_ok=True)
+        os.chdir(ROOT)
+        reset_files("__check__", json.dumps(files))
+        os.chdir(here)
+        fresh_tk()
+        p = Program(code, files)
+        builtins.input = p.ask
+        st.lines = 0
+        space = {"p": p, "nums": nums, "re": re, "CheckFail": CheckFail, "sys": sys}
+        ok, why = False, None
+        try:
+            sys.settrace(tracer)
+            if "\n" in test:
+                exec(test, space)
+                ok = bool(space.get("ok"))
+            else:
+                ok = bool(eval(test, space))
+        except CheckFail as exc:
+            why = {"type": "Missing", "line": None, "text": str(exc)}
+        except NeedInput:
+            why = {"type": "NeedInput", "line": None, "text": ""}
+        except BaseException as exc:
+            why = explain(exc)
+        finally:
+            sys.settrace(None)
+            sys.stdout, sys.stderr = keep_out, keep_err
+        results.append({"ok": ok, "why": why})
+    return json.dumps({"error": None, "results": results})
+</script>
+<script type="text/plain" id="py-tk">"""A small Tkinter for the browser. It follows real Tkinter's behaviour for the
+widgets used at GCSE, including its error messages, and draws through a bridge.
+With no bridge set (automatic checks) it runs without drawing anything."""
+import json as _json
+import _tkbridge
+
+N, S, E, W = "n", "s", "e", "w"
+NE, NW, SE, SW, NS, EW, NSEW = "ne", "nw", "se", "sw", "ns", "ew", "nsew"
+CENTER, LEFT, RIGHT, TOP, BOTTOM = "center", "left", "right", "top", "bottom"
+X, Y, BOTH, NONE = "x", "y", "both", "none"
+END, INSERT, NORMAL, DISABLED, ACTIVE = "end", "insert", "normal", "disabled", "active"
+RAISED, SUNKEN, FLAT, RIDGE, GROOVE, SOLID = "raised", "sunken", "flat", "ridge", "groove", "solid"
+WORD, CHAR, SINGLE, BROWSE, MULTIPLE, EXTENDED = "word", "char", "single", "browse", "multiple", "extended"
+HORIZONTAL, VERTICAL = "horizontal", "vertical"
+YES, NO, TRUE, FALSE = True, False, True, False
+
+_widgets = {}
+_roots = []
+_msgs = []
+_afters = {}
+_count = 0
+
+
+class TclError(Exception):
+    pass
+
+
+def _next():
+    global _count
+    _count += 1
+    return _count
+
+
+def _draw(name, *args):
+    if _tkbridge.backend is not None:
+        getattr(_tkbridge.backend, name)(*args)
+
+
+def _default_root():
+    return _roots[0] if _roots else None
+
+
+# ---------------------------------------------------------------- variables
+class Variable:
+    _default = ""
+
+    def __init__(self, master=None, value=None, name=None):
+        if master is None and not _roots:
+            raise RuntimeError("Too early to create variable: no default root window")
+        self._value = self._default if value is None else value
+        self._watch = []
+        self._traces = []
+
+    def get(self):
+        return self._value
+
+    def set(self, value):
+        self._value = value
+        for w in list(self._watch):
+            w._var_changed()
+        for f in self._traces:
+            f("PY_VAR", "", "write")
+
+    def trace_add(self, mode, callback):
+        self._traces.append(callback)
+
+    def trace(self, mode, callback):
+        self._traces.append(callback)
+
+
+class StringVar(Variable):
+    def get(self):
+        return str(self._value)
+
+
+class IntVar(Variable):
+    _default = 0
+
+    def get(self):
+        try:
+            return int(float(self._value))
+        except ValueError:
+            raise TclError(f'expected floating-point number but got "{self._value}"') from None
+
+
+class DoubleVar(Variable):
+    _default = 0.0
+
+    def get(self):
+        try:
+            return float(self._value)
+        except ValueError:
+            raise TclError(f'expected floating-point number but got "{self._value}"') from None
+
+
+class BooleanVar(Variable):
+    _default = False
+
+    def get(self):
+        return self._value in (True, 1, "1", "true", "True", "yes", "on")
+
+
+class Event:
+    def __init__(self, widget, keysym="", char=""):
+        self.widget, self.keysym, self.char, self.x, self.y = widget, keysym, char, 0, 0
+
+
+# ---------------------------------------------------------------- base classes
+_COMMON = {"bg", "background", "bd", "borderwidth", "cursor", "height", "highlightbackground",
+           "highlightcolor", "highlightthickness", "relief", "takefocus", "width", "padx", "pady"}
+_TEXTY = {"activebackground", "activeforeground", "anchor", "compound", "disabledforeground", "fg",
+          "foreground", "font", "image", "justify", "state", "text", "textvariable", "underline",
+          "wraplength", "bitmap"}
+_ALIAS = {"background": "bg", "foreground": "fg", "borderwidth": "bd"}
+
+
+class Misc:
+    _kind = "frame"
+    _options = _COMMON
+    _name = "frame"
+
+    def _setup(self, master):
+        self._id = _next()
+        self.master = master
+        self._children = []
+        self._opts = {}
+        self._alive = True
+        self._manager = None
+        self._geo = {}
+        self._cols, self._rows = {}, {}
+        self._binds = {}
+        _widgets[self._id] = self
+        if master is not None:
+            master._children.append(self)
+
+    def _check(self):
+        if not self._alive:
+            raise TclError(f'invalid command name ".!{self._name}"')
+
+    # options
+    def configure(self, cnf=None, **kw):
+        self._check()
+        kw = {**(cnf or {}), **kw}
+        for key, value in kw.items():
+            key = key.rstrip("_") if key != "from_" else "from"
+            if key not in self._options:
+                raise TclError(f'unknown option "-{key}"')
+            self._opts[_ALIAS.get(key, key)] = value
+            if key == "textvariable" and isinstance(value, Variable):
+                value._watch.append(self)
+        self._refresh()
+
+    config = configure
+
+    def cget(self, key):
+        self._check()
+        key = _ALIAS.get(key, key)
+        if key == "text" and isinstance(self._opts.get("textvariable"), Variable):
+            return str(self._opts["textvariable"].get())
+        return self._opts.get(key, "")
+
+    __getitem__ = cget
+
+    def __setitem__(self, key, value):
+        self.configure({key: value})
+
+    def _var_changed(self):
+        if self._alive:
+            self._refresh()
+
+    def _state(self):
+        out = {}
+        for k, v in self._opts.items():
+            if isinstance(v, (str, int, float, bool)) or v is None:
+                out[k] = v
+            elif isinstance(v, (tuple, list)):
+                out[k] = [str(i) for i in v]
+        v = self._opts.get("textvariable")
+        if isinstance(v, Variable):
+            out["text"] = str(v.get())
+        return out
+
+    def _refresh(self):
+        _draw("update", self._id, _json.dumps(self._state()))
+
+    # windows, events, timing
+    def winfo_exists(self):
+        return 1 if self._alive else 0
+
+    def winfo_children(self):
+        return list(self._children)
+
+    def winfo_toplevel(self):
+        w = self
+        while w.master is not None and not isinstance(w, (Tk, Toplevel)):
+            w = w.master
+        return w
+
+    def bind(self, sequence=None, func=None, add=None):
+        self._binds[sequence] = func
+        _draw("bind", self._id, sequence)
+
+    def focus_set(self):
+        self._check()
+        _draw("focus", self._id)
+
+    focus = focus_set
+    focus_force = focus_set
+
+    def after(self, ms, func=None, *args):
+        key = _next()
+        _afters[key] = lambda: func(*args)
+        _draw("after", key, int(ms))
+        return key
+
+    def after_cancel(self, key):
+        _afters.pop(key, None)
+
+    def update(self):
+        pass
+
+    update_idletasks = update
+
+    def quit(self):
+        _tkbridge.quit()
+
+    def mainloop(self, n=0):
+        _tkbridge.mainloop()
+
+    def grid_columnconfigure(self, index, weight=0, minsize=0, pad=0, **kw):
+        for i in (index if isinstance(index, (tuple, list)) else [index]):
+            self._cols[i] = [weight, minsize]
+        _draw("tracks", self._id, _json.dumps([self._cols, self._rows]))
+
+    def grid_rowconfigure(self, index, weight=0, minsize=0, pad=0, **kw):
+        for i in (index if isinstance(index, (tuple, list)) else [index]):
+            self._rows[i] = [weight, minsize]
+        _draw("tracks", self._id, _json.dumps([self._cols, self._rows]))
+
+    columnconfigure = grid_columnconfigure
+    rowconfigure = grid_rowconfigure
+
+    def grid_propagate(self, flag=True):
+        pass
+
+    pack_propagate = grid_propagate
+
+    def grid_slaves(self, row=None, column=None):
+        return [c for c in self._children if c._manager == "grid"
+                and (row is None or c._geo.get("row") == row)
+                and (column is None or c._geo.get("column") == column)]
+
+    def destroy(self):
+        if not self._alive:
+            return
+        for child in list(self._children):
+            child.destroy()
+        self._alive = False
+        _widgets.pop(self._id, None)
+        if self.master is not None and self in self.master._children:
+            self.master._children.remove(self)
+        _draw("remove", self._id)
+
+
+class Wm:
+    def title(self, string=None):
+        if not self._alive:
+            raise TclError("can't invoke \"wm\" command: application has been destroyed")
+        if string is None:
+            return self._title
+        self._title = str(string)
+        _draw("title", self._id, self._title)
+
+    def geometry(self, size=None):
+        if size is None:
+            return self._size
+        import re
+        if not re.fullmatch(r"(\d+x\d+)?([+-]-?\d+[+-]-?\d+)?", str(size)):
+            raise TclError(f'bad geometry specifier "{size}"')
+        self._size = str(size)
+        _draw("size", self._id, self._size)
+
+    def protocol(self, name=None, func=None):
+        self._protocols[name] = func
+
+    def _nothing(self, *args, **kw):
+        return None
+
+    resizable = minsize = maxsize = attributes = iconbitmap = iconphoto = _nothing
+    lift = deiconify = withdraw = iconify = state = transient = grab_set = _nothing
+
+
+class Tk(Misc, Wm):
+    _kind = "window"
+    _name = "tk"
+    _options = _COMMON | {"menu"}
+
+    def __init__(self, *args, **kw):
+        self._setup(None)
+        self._title, self._size, self._protocols = "tk", "", {}
+        _roots.append(self)
+        _draw("create", self._id, "window", 0)
+        _draw("title", self._id, "tk")
+
+    def destroy(self):
+        if not self._alive:
+            raise TclError("can't invoke \"destroy\" command: application has been destroyed")
+        Misc.destroy(self)
+        if self in _roots:
+            _roots.remove(self)
+        for w in list(_widgets.values()):
+            if isinstance(w, Toplevel) and w.master is self:
+                w.destroy()
+        if not _roots:
+            _tkbridge.quit()
+
+
+class Toplevel(Misc, Wm):
+    _kind = "window"
+    _name = "toplevel"
+
+    def __init__(self, master=None, **kw):
+        self._setup(master or _default_root() or Tk())
+        self._title, self._size, self._protocols = "tk", "", {}
+        _draw("create", self._id, "window", 0)
+        _draw("title", self._id, "tk")
+        self.configure(kw)
+
+
+class Widget(Misc):
+    def __init__(self, master=None, cnf=None, **kw):
+        if master is None:
+            master = _default_root() or Tk()
+        if not isinstance(master, Misc):
+            raise AttributeError(f"'{type(master).__name__}' object has no attribute 'tk'")
+        master._check()
+        self._setup(master)
+        _draw("create", self._id, self._kind, master._id)
+        self._begin()
+        self.configure(cnf, **kw)
+
+    def _begin(self):
+        pass
+
+    def _manage(self, manager, options, allowed):
+        self._check()
+        for key in options:
+            if key not in allowed:
+                raise TclError(f'bad option "-{key}": must be {", ".join("-" + a for a in sorted(allowed))}')
+        if manager != "place":
+            for c in self.master._children:
+                if c is not self and c._manager in ("grid", "pack") and c._manager != manager:
+                    raise TclError(f"cannot use geometry manager {manager} inside . which already has "
+                                   f"slaves managed by {c._manager}")
+        self._geo = dict(options) if self._manager != manager else {**self._geo, **options}
+        self._manager = manager
+        _draw("geom", self._id, manager, _json.dumps(self._geo))
+
+    def grid(self, cnf=None, **kw):
+        kw = {**(cnf or {}), **kw}
+        for key in ("row", "column", "rowspan", "columnspan"):
+            if key in kw:
+                kw[key] = int(kw[key])
+                if kw[key] < 0:
+                    raise TclError(f'bad {key} value "{kw[key]}": must be a non-negative integer')
+        if "row" not in kw and "row" not in self._geo:
+            used = [c._geo.get("row", 0) + c._geo.get("rowspan", 1) for c in self.master._children
+                    if c._manager == "grid" and c is not self]
+            kw["row"] = max(used, default=0)
+        if "column" not in kw and "column" not in self._geo:
+            kw["column"] = 0
+        self._manage("grid", kw, {"row", "column", "rowspan", "columnspan", "sticky", "padx", "pady",
+                                  "ipadx", "ipady", "in_"})
+
+    def pack(self, cnf=None, **kw):
+        self._manage("pack", {**(cnf or {}), **kw},
+                     {"side", "fill", "expand", "anchor", "padx", "pady", "ipadx", "ipady", "before", "after", "in_"})
+
+    def place(self, cnf=None, **kw):
+        self._manage("place", {**(cnf or {}), **kw},
+                     {"x", "y", "relx", "rely", "anchor", "width", "height", "relwidth", "relheight", "in_"})
+
+    grid_configure, pack_configure, place_configure = grid, pack, place
+
+    def _forget(self):
+        self._manager = None
+        _draw("geom", self._id, "none", "{}")
+
+    grid_forget = grid_remove = pack_forget = place_forget = _forget
+
+    def grid_info(self):
+        return dict(self._geo) if self._manager == "grid" else {}
+
+
+# ---------------------------------------------------------------- widgets
+class Label(Widget):
+    _kind = _name = "label"
+    _options = _COMMON | _TEXTY
+
+
+class Frame(Widget):
+    _kind = _name = "frame"
+
+
+class LabelFrame(Widget):
+    _kind = _name = "labelframe"
+    _options = _COMMON | {"text", "font", "fg", "foreground", "labelanchor"}
+
+
+class Button(Widget):
+    _kind = _name = "button"
+    _options = _COMMON | _TEXTY | {"command", "overrelief", "default"}
+
+    def invoke(self):
+        self._check()
+        command = self._opts.get("command")
+        if self._opts.get("state") != "disabled" and callable(command):
+            return command()
+
+    def flash(self):
+        pass
+
+
+class Entry(Widget):
+    _kind = _name = "entry"
+    _options = _COMMON | {"fg", "foreground", "font", "justify", "show", "state", "textvariable",
+                          "insertbackground", "disabledbackground", "disabledforeground", "readonlybackground",
+                          "validate", "validatecommand", "invalidcommand", "exportselection"}
+
+    def _begin(self):
+        self._text = ""
+
+    def _state(self):
+        out = Misc._state(self)
+        out.pop("text", None)
+        out["value"] = self.get()
+        return out
+
+    def get(self):
+        self._check()
+        var = self._opts.get("textvariable")
+        return str(var.get()) if isinstance(var, Variable) and not isinstance(var, (IntVar, DoubleVar)) \
+            else (str(var._value) if isinstance(var, Variable) else self._text)
+
+    def _put(self, text):
+        var = self._opts.get("textvariable")
+        if isinstance(var, Variable):
+            var.set(text)
+        else:
+            self._text = text
+            self._refresh()
+
+    def _index(self, i, text):
+        if i in ("end", "insert"):
+            return len(text)
+        try:
+            return max(0, min(int(i), len(text)))
+        except ValueError:
+            raise TclError(f'bad entry index "{i}"') from None
+
+    def insert(self, index, string):
+        text = self.get()
+        if self._opts.get("state") in ("disabled", "readonly"):
+            return
+        i = self._index(index, text)
+        self._put(text[:i] + str(string) + text[i:])
+
+    def delete(self, first, last=None):
+        text = self.get()
+        if self._opts.get("state") in ("disabled", "readonly"):
+            return
+        a = self._index(first, text)
+        b = a + 1 if last is None else self._index(last, text)
+        self._put(text[:a] + text[b:])
+
+    def select_range(self, a, b):
+        pass
+
+    def icursor(self, i):
+        pass
+
+
+class Spinbox(Entry):
+    _kind = _name = "spinbox"
+    _options = Entry._options | {"from", "from_", "to", "increment", "values", "command", "wrap", "format"}
+
+    def configure(self, cnf=None, **kw):
+        kw = {**(cnf or {}), **kw}
+        if "from_" in kw:
+            kw["from"] = kw.pop("from_")
+        first = not self._opts
+        Misc.configure(self, kw)
+        if first and not self.get():
+            values = self._opts.get("values")
+            self._text = str(values[0]) if values else str(self._opts.get("from", 0))
+            self._refresh()
+
+    config = configure
+
+
+class Text(Widget):
+    _kind = _name = "text"
+    _options = _COMMON | {"fg", "foreground", "font", "state", "wrap", "spacing1", "undo", "yscrollcommand",
+                          "xscrollcommand", "insertbackground"}
+
+    def _begin(self):
+        self._text = ""
+
+    def _state(self):
+        return {**Misc._state(self), "value": self._text}
+
+    def _pos(self, index):
+        if str(index).startswith("end"):
+            return len(self._text)
+        if index == "insert":
+            return len(self._text)
+        try:
+            line, col = str(index).split(".")
+            lines = self._text.split("\n")
+            start = sum(len(t) + 1 for t in lines[:int(line) - 1])
+            return min(len(self._text), start + (len(lines[int(line) - 1]) if col == "end" else int(col)))
+        except (ValueError, IndexError):
+            if str(index).replace(".", "").isdigit() and "." in str(index):
+                return len(self._text)
+            raise TclError(f'bad text index "{index}"') from None
+
+    def insert(self, index, chars, *tags):
+        if self._opts.get("state") == "disabled":
+            return
+        i = self._pos(index)
+        self._text = self._text[:i] + str(chars) + self._text[i:]
+        self._refresh()
+
+    def get(self, index1, index2=None):
+        self._check()
+        a = self._pos(index1)
+        if index2 is None:
+            return self._text[a:a + 1]
+        if index2 == "end":
+            return self._text[a:] + "\n"
+        if str(index2).replace(" ", "") in ("end-1c", "end-1chars"):
+            return self._text[a:]
+        return self._text[a:self._pos(index2)]
+
+    def delete(self, index1, index2=None):
+        if self._opts.get("state") == "disabled":
+            return
+        a = self._pos(index1)
+        b = a + 1 if index2 is None else self._pos(index2)
+        self._text = self._text[:a] + self._text[b:]
+        self._refresh()
+
+    def see(self, index):
+        pass
+
+    def yview(self, *args):
+        pass
+
+
+class Checkbutton(Widget):
+    _kind = _name = "checkbutton"
+    _options = _COMMON | _TEXTY | {"command", "variable", "onvalue", "offvalue", "selectcolor", "indicatoron"}
+
+    def _begin(self):
+        self._on = False
+
+    def configure(self, cnf=None, **kw):
+        kw = {**(cnf or {}), **kw}
+        if isinstance(kw.get("variable"), Variable):
+            kw["variable"]._watch.append(self)
+        Misc.configure(self, kw)
+
+    config = configure
+
+    def _checked(self):
+        var = self._opts.get("variable")
+        if isinstance(var, Variable):
+            return str(var._value) == str(self._opts.get("onvalue", 1)) or (
+                var._value is True and self._opts.get("onvalue", 1) in (1, True))
+        return self._on
+
+    def _state(self):
+        return {**Misc._state(self), "checked": self._checked()}
+
+    def _set(self, on):
+        self._on = on
+        var = self._opts.get("variable")
+        if isinstance(var, Variable):
+            var.set(self._opts.get("onvalue", 1) if on else self._opts.get("offvalue", 0))
+        self._refresh()
+
+    def select(self):
+        self._set(True)
+
+    def deselect(self):
+        self._set(False)
+
+    def invoke(self):
+        self._check()
+        self._set(not self._checked())
+        if callable(self._opts.get("command")):
+            return self._opts["command"]()
+
+    toggle = invoke
+
+
+class Radiobutton(Checkbutton):
+    _kind = _name = "radiobutton"
+    _options = Checkbutton._options | {"value"}
+
+    def _checked(self):
+        var = self._opts.get("variable")
+        return isinstance(var, Variable) and str(var._value) == str(self._opts.get("value", ""))
+
+    def select(self):
+        var = self._opts.get("variable")
+        if isinstance(var, Variable):
+            var.set(self._opts.get("value", ""))
+
+    def invoke(self):
+        self._check()
+        self.select()
+        if callable(self._opts.get("command")):
+            return self._opts["command"]()
+
+
+class OptionMenu(Widget):
+    _kind = _name = "optionmenu"
+    _options = _COMMON | _TEXTY
+
+    def __init__(self, master, variable, value, *values, command=None):
+        self._var, self._values, self._command = variable, [value, *values], command
+        variable._watch.append(self)
+        Widget.__init__(self, master)
+
+    def _state(self):
+        return {**Misc._state(self), "values": [str(v) for v in self._values], "value": str(self._var.get())}
+
+    def _choose(self, value):
+        self._var.set(value)
+        if callable(self._command):
+            self._command(value)
+
+
+class Listbox(Widget):
+    _kind = _name = "listbox"
+    _options = _COMMON | {"fg", "foreground", "font", "selectmode", "listvariable", "exportselection",
+                          "yscrollcommand", "state"}
+
+    def _begin(self):
+        self._items, self._sel = [], []
+
+    def _state(self):
+        return {**Misc._state(self), "items": self._items, "sel": self._sel}
+
+    def _i(self, index):
+        return len(self._items) if index == "end" else int(index)
+
+    def insert(self, index, *items):
+        i = self._i(index)
+        self._items[i:i] = [str(t) for t in items]
+        self._refresh()
+
+    def get(self, first, last=None):
+        if last is None:
+            i = self._i(first)
+            return self._items[i] if 0 <= i < len(self._items) else (self._items[-1] if first == "end" and self._items else "")
+        return tuple(self._items[self._i(first):self._i(last) + (0 if last == "end" else 1)])
+
+    def delete(self, first, last=None):
+        a = self._i(first)
+        b = a + 1 if last is None else (len(self._items) if last == "end" else int(last) + 1)
+        del self._items[a:b]
+        self._sel = []
+        self._refresh()
+
+    def curselection(self):
+        return tuple(self._sel)
+
+    def selection_set(self, first, last=None):
+        self._sel = [self._i(first)]
+        self._refresh()
+
+    select_set = selection_set
+
+    def size(self):
+        return len(self._items)
+
+    def yview(self, *args):
+        pass
+
+
+class Scale(Widget):
+    _kind = _name = "scale"
+    _options = _COMMON | {"from", "to", "orient", "command", "variable", "resolution", "label", "length",
+                          "tickinterval", "showvalue", "font", "fg", "foreground", "state"}
+
+    def __init__(self, master=None, cnf=None, **kw):
+        if "from_" in kw:
+            kw["from"] = kw.pop("from_")
+        self._value = kw.get("from", 0)
+        Widget.__init__(self, master, cnf, **kw)
+
+    def _state(self):
+        return {**Misc._state(self), "value": self.get()}
+
+    def get(self):
+        var = self._opts.get("variable")
+        return var.get() if isinstance(var, Variable) else self._value
+
+    def set(self, value):
+        self._value = value
+        if isinstance(self._opts.get("variable"), Variable):
+            self._opts["variable"].set(value)
+        self._refresh()
+
+
+class Scrollbar(Widget):
+    _kind = _name = "scrollbar"
+    _options = _COMMON | {"command", "orient"}
+
+    def set(self, *args):
+        pass
+
+
+def _missing(name):
+    class NotHere:
+        def __init__(self, *args, **kw):
+            raise NotImplementedError(f"{name} is not available in this browser workshop. Use IDLE for this part.")
+    NotHere.__name__ = name
+    return NotHere
+
+
+Canvas, PhotoImage, Menu, PanedWindow = (_missing(n) for n in ("Canvas", "PhotoImage", "Menu", "PanedWindow"))
+
+
+def mainloop(n=0):
+    _tkbridge.mainloop()
+
+
+# ---------------------------------------------------------------- events from the page
+def _event(ident, kind, value):
+    if kind == "after":
+        func = _afters.pop(ident, None)
+        if func:
+            func()
+        return
+    w = _widgets.get(ident)
+    if w is None:
+        return
+    if kind == "input":
+        if isinstance(w, Entry) and isinstance(w._opts.get("textvariable"), Variable):
+            w._opts["textvariable"].set(value)
+        else:
+            w._text = value
+    elif kind == "click":
+        w.invoke()
+    elif kind == "spin":
+        w._put(value)
+        if callable(w._opts.get("command")):
+            w._opts["command"]()
+    elif kind == "choose":
+        w._choose(value)
+    elif kind == "select":
+        w._sel = [int(value)]
+        w._refresh()
+        if "<<ListboxSelect>>" in w._binds:
+            w._binds["<<ListboxSelect>>"](Event(w))
+    elif kind == "scale":
+        w.set(float(value) if "." in str(value) else int(value))
+        if callable(w._opts.get("command")):
+            w._opts["command"](str(value))
+    elif kind == "close":
+        func = w._protocols.get("WM_DELETE_WINDOW")
+        func() if func else w.destroy()
+    elif kind.startswith("bind:"):
+        sequence = kind[5:]
+        node = w
+        while node is not None:
+            if node._binds.get(sequence):
+                node._binds[sequence](Event(w, *(str(value).split("|") if value else [])))
+                break
+            node = node.master
+
+
+__all__ = [n for n in dir() if not n.startswith("_")]
+</script>
+<script type="text/plain" id="py-box">import tkinter as _tk
+import _tkbridge
+
+
+def _box(kind, title, message, buttons):
+    _tk._msgs.append((kind, str(title or ""), str(message or "")))
+    return _tkbridge.dialog(kind, str(title or ""), str(message or ""), buttons)
+
+
+def showinfo(title=None, message=None, **kw):
+    _box("info", title, message, "ok")
+    return "ok"
+
+
+def showwarning(title=None, message=None, **kw):
+    _box("warning", title, message, "ok")
+    return "ok"
+
+
+def showerror(title=None, message=None, **kw):
+    _box("error", title, message, "ok")
+    return "ok"
+
+
+def askyesno(title=None, message=None, **kw):
+    return bool(_box("question", title, message, "yes no"))
+
+
+def askokcancel(title=None, message=None, **kw):
+    return bool(_box("question", title, message, "ok cancel"))
+
+
+def askretrycancel(title=None, message=None, **kw):
+    return bool(_box("warning", title, message, "retry cancel"))
+
+
+def askquestion(title=None, message=None, **kw):
+    return "yes" if _box("question", title, message, "yes no") else "no"
+</script>
+<script>
+{
+const PYODIDE = 'pyodide/';
+const EXAM = '2027-05-19';
+const TASKS = [
+{"id": "1a", "kind": "code", "spec": "2.3.1", "title": ["Cost y tocynnau", "Ticket cost"], "brief": ["<p>Mae parc antur yn codi <b>£12.50<\/b> am oedolyn a <b>£8<\/b> am blentyn. Ysgrifennwch raglen sy'n defnyddio newidynnau (variables) a:<\/p>\n<ul><li>gofyn am enw'r cwsmer, yna nifer yr oedolion, yna nifer y plant, <b>yn y drefn honno<\/b><\/li>\n<li>cyfrifo cyfanswm y gost<\/li><li>dangos un frawddeg sy'n cynnwys yr enw a'r cyfanswm i 2 le degol.<\/li><\/ul>", "<p>An adventure park charges <b>£12.50<\/b> for an adult and <b>£8<\/b> for a child. Write a program that uses variables to:<\/p>\n<ul><li>ask for the customer's name, then the number of adults, then the number of children, <b>in that order<\/b><\/li>\n<li>calculate the total cost<\/li><li>show one sentence with the name and the total to 2 decimal places.<\/li><\/ul>"], "starter": "ADULT_PRICE = 12.50\nCHILD_PRICE = 8.00\n\nname = input(\"Name: \")\n", "checks": [["Mae 2 oedolyn a 3 phlentyn yn costio 49.00", "2 adults and 3 children cost 49.00", "'49.00' in p.run('Nia', 2, 3)"], ["Mae'r enw yn yr allbwn (output)", "The name is in the output", "'Nia' in p.run('Nia', 2, 3)"], ["Mae 1 oedolyn a 0 plentyn yn costio 12.50", "1 adult and 0 children cost 12.50", "'12.50' in p.run('Huw', 1, 0)"]], "hint": ["Mae <code>input()<\/code> bob amser yn rhoi string. Defnyddiwch <code>int()<\/code> cyn lluosi, a <code>{total:.2f}<\/code> mewn f-string.", "<code>input()<\/code> always gives a string. Use <code>int()<\/code> before multiplying, and <code>{total:.2f}<\/code> in an f-string."]},
+{"id": "1b", "kind": "code", "spec": "2.3.1, 2.4.2", "title": ["Trwsio'r cyfrifiad cyflog", "Fix the pay calculation"], "brief": ["<p>Dylai'r rhaglen hon ofyn am oriau a chyfradd yr awr, tynnu 20% o dreth a dangos y cyflog net. Mae ynddi <b>dri gwall<\/b>. Rhedwch hi, darllenwch bob neges gwall a thrwsiwch y cod.<\/p>\n<p>Enghraifft: 10 awr ar £15 yr awr = £150 gros, felly <b>120.00<\/b> net.<\/p>", "<p>This program should ask for hours and an hourly rate, take off 20% tax and show the net pay. It contains <b>three errors<\/b>. Run it, read each error message and fix the code.<\/p>\n<p>Example: 10 hours at £15 an hour = £150 gross, so <b>120.00<\/b> net.<\/p>"], "starter": "TAX_RATE = 0.2\n\nhours = input(\"Hours worked: \")\nrate = float(input(\"Hourly rate: \"))\ngross = hours * rate\nnet = gross * TAX_RATE\nprint(f\"Net pay: £{Net:.2f}\")\n", "checks": [["Mae 10 awr ar £15 yn rhoi 120.00", "10 hours at £15 gives 120.00", "'120.00' in p.run(10, 15)"], ["Mae 7.5 awr ar £12 yn rhoi 72.00", "7.5 hours at £12 gives 72.00", "'72.00' in p.run(7.5, 12)"], ["Mae TAX_RATE yn dal i gael ei ddefnyddio", "TAX_RATE is still used", "p.src.count('TAX_RATE') >= 2 and '120.00' in p.run(10, 15)"]], "hint": ["Un gwall math data (data type), un gwall enw (Python yn gwahaniaethu rhwng <code>net<\/code> a <code>Net<\/code>), ac un gwall rhesymeg (logic error) sydd ddim yn chwalu'r rhaglen.", "One data type error, one name error (Python treats <code>net<\/code> and <code>Net<\/code> as different), and one logic error that doesn't crash the program."]},
+{"id": "2a", "kind": "code", "spec": "2.3.1", "title": ["Pris postio parsel", "Parcel postage"], "brief": ["<p>Defnyddiwch ddetholiad (selection) i gwblhau <code>postage(weight)<\/code>. Mae'n dychwelyd (return) y pris am barsel mewn cilogramau:<\/p>\n<table><tr><th>Pwysau<\/th><th>Pris<\/th><\/tr><tr><td>hyd at 2 kg, gan gynnwys 2<\/td><td>3.50<\/td><\/tr><tr><td>dros 2, hyd at 10 kg<\/td><td>6.00<\/td><\/tr><tr><td>dros 10, hyd at 20 kg<\/td><td>11.00<\/td><\/tr><tr><td>dros 20 kg, neu 0 neu lai<\/td><td>-1 (gwrthod)<\/td><\/tr><\/table>", "<p>Use selection to complete <code>postage(weight)<\/code>. It returns the price of a parcel weighed in kilograms:<\/p>\n<table><tr><th>Weight<\/th><th>Price<\/th><\/tr><tr><td>up to and including 2 kg<\/td><td>3.50<\/td><\/tr><tr><td>over 2, up to 10 kg<\/td><td>6.00<\/td><\/tr><tr><td>over 10, up to 20 kg<\/td><td>11.00<\/td><\/tr><tr><td>over 20 kg, or 0 or less<\/td><td>-1 (refused)<\/td><\/tr><\/table>"], "starter": "def postage(weight):\n    # write your selection here\n    return 0\n\n\nprint(postage(1.5))\nprint(postage(10))\nprint(postage(25))\n", "checks": [["1.5 kg → 3.50", "1.5 kg → 3.50", "p.fn('postage')(1.5) == 3.5"], ["Ffiniau: 2 → 3.50 a 10 → 6.00", "Boundaries: 2 → 3.50 and 10 → 6.00", "p.fn('postage')(2) == 3.5 and p.fn('postage')(10) == 6"], ["Ychydig dros y ffin: 2.1 → 6.00 a 10.1 → 11.00", "Just over: 2.1 → 6.00 and 10.1 → 11.00", "p.fn('postage')(2.1) == 6 and p.fn('postage')(10.1) == 11"], ["20 → 11.00 ond 20.5 → -1", "20 → 11.00 but 20.5 → -1", "p.fn('postage')(20) == 11 and p.fn('postage')(20.5) == -1"], ["0 a -3 → -1", "0 and -3 → -1", "p.fn('postage')(0) == -1 and p.fn('postage')(-3) == -1"]], "hint": ["Gwiriwch y gwerthoedd annilys yn gyntaf, yna defnyddiwch <code>elif weight &lt;= 2:<\/code> ac ati. Mae trefn yr amodau'n bwysig.", "Check the invalid values first, then use <code>elif weight &lt;= 2:<\/code> and so on. The order of the conditions matters."]},
+{"id": "2b", "kind": "trace", "spec": "2.4.1", "title": ["Tabl olrhain: y lifft", "Trace table: the lift"], "brief": ["<p>Cwblhewch y tabl olrhain (trace table) ar gyfer y cod hwn. Ysgrifennwch werth pob newidyn ar <b>ddiwedd<\/b> pob tro o gwmpas y ddolen. Peidiwch â rhedeg y cod nes i chi orffen.<\/p>", "<p>Complete the trace table for this code. Write the value of each variable at the <b>end<\/b> of each time round the loop. Don't run the code until you have finished.<\/p>"], "hint": ["Yn y trydydd tro, mae 2 + 4 = 6, sy'n fwy na 5. Beth mae'r <code>if<\/code> yn ei wneud wedyn?", "On the third time round, 2 + 4 = 6, which is more than 5. What does the <code>if<\/code> do next?"], "code": "floor = 0\nmoves = 0\nfor step in [3, -1, 4, -2]:\n    floor = floor + step\n    if floor > 5:\n        floor = 5\n    moves = moves + 1\nprint(floor, moves)\n", "columns": ["step", "floor", "moves"], "rows": [["3", "3", "1"], ["-1", "2", "2"], ["4", "5", "3"], ["-2", "3", "4"]], "final": ["Beth yw'r allbwn?", "What is the output?", "3 4"]},
+{"id": "3a", "kind": "code", "spec": "2.2.1, 2.3.1", "title": ["Dal i ofyn nes ei fod yn ddilys", "Keep asking until valid"], "brief": ["<p>Mae rheolwaith dilysu (validation) yn gwrthod data afresymol. Mae cwch yn cario rhwng <b>1 a 6<\/b> o bobl. Defnyddiwch iteriad (iteration) i:<\/p>\n<ul><li>ofyn faint o bobl sydd yn y grŵp<\/li><li>dangos <code>Error: enter 1 to 6<\/code> am bob ateb annilys, gan gynnwys testun fel <code>two<\/code><\/li>\n<li>ofyn eto nes bod yr ateb yn ddilys, yna dangos <code>Boat booked for 4<\/code> (neu'r rhif cywir).<\/li><\/ul>", "<p>A validation routine rejects data that isn't sensible. A boat carries between <b>1 and 6<\/b> people. Use iteration to:<\/p>\n<ul><li>ask how many people are in the group<\/li><li>show <code>Error: enter 1 to 6<\/code> for every invalid answer, including text such as <code>two<\/code><\/li>\n<li>ask again until the answer is valid, then show <code>Boat booked for 4<\/code> (or the correct number).<\/li><\/ul>"], "starter": "people = input(\"How many people? \")\n", "checks": [["Mae 4 yn cael ei dderbyn ar unwaith", "4 is accepted straight away", "o = p.run(4)\nok = 'booked for 4' in o and 'Error' not in o"], ["Mae 1 a 6 yn cael eu derbyn", "1 and 6 are accepted", "'booked for 1' in p.run(1) and 'booked for 6' in p.run(6)"], ["Mae 0 a 7 yn rhoi dwy neges gwall, yna 3 yn gweithio", "0 and 7 give two errors, then 3 works", "o = p.run(0, 7, 3)\nok = o.count('Error') == 2 and 'booked for 3' in o"], ["Nid yw 'two' yn chwalu'r rhaglen", "'two' doesn't crash the program", "o = p.run('two', '', 5)\nok = o.count('Error') == 2 and 'booked for 5' in o"]], "hint": ["Gwiriwch <code>people.isdigit()<\/code> <b>cyn<\/b> defnyddio <code>int(people)<\/code>. Mae <code>and<\/code> yn stopio'n syth os yw'r rhan gyntaf yn False.", "Check <code>people.isdigit()<\/code> <b>before<\/b> using <code>int(people)<\/code>. <code>and<\/code> stops straight away if the first part is False."]},
+{"id": "3b", "kind": "code", "spec": "2.3.1", "title": ["Camau'r wythnos", "Step counter"], "brief": ["<p>Mae defnyddiwr yn rhoi nifer ei gamau bob dydd. Mae <b>-1<\/b> yn golygu gorffen. Dangoswch dri pheth:<\/p>\n<ul><li><code>Days: 3<\/code><\/li><li><code>Total: 21000<\/code><\/li><li><code>Average: 7000.0<\/code> (i 1 lle degol)<\/li><\/ul>\n<p>Rhaid peidio â chynnwys y -1. Os mai -1 yw'r gwerth cyntaf, dangoswch <code>No data<\/code> yn unig.<\/p>", "<p>A user enters their number of steps for each day. <b>-1<\/b> means stop. Show three things:<\/p>\n<ul><li><code>Days: 3<\/code><\/li><li><code>Total: 21000<\/code><\/li><li><code>Average: 7000.0<\/code> (to 1 decimal place)<\/li><\/ul>\n<p>The -1 must not be included. If -1 is the first value, show only <code>No data<\/code>.<\/p>"], "starter": "total = 0\ndays = 0\n\nsteps = int(input(\"Steps (-1 to stop): \"))\n", "checks": [["5000, 9000, 7000 → 3 diwrnod a 21000", "5000, 9000, 7000 → 3 days and 21000", "o = p.run(5000, 9000, 7000, -1)\nok = 'Days: 3' in o and 'Total: 21000' in o"], ["Mae'r cyfartaledd yn 7000.0", "The average is 7000.0", "'Average: 7000.0' in p.run(5000, 9000, 7000, -1)"], ["Mae'r cyfartaledd wedi'i dalgrynnu: 1000, 2000, 2000 → 1666.7", "The average is rounded: 1000, 2000, 2000 → 1666.7", "'1666.7' in p.run(1000, 2000, 2000, -1) and '1666.66' not in p.run(1000, 2000, 2000, -1)"], ["Mae -1 yn gyntaf yn dangos 'No data' heb chwalu", "-1 first shows 'No data' without crashing", "o = p.run(-1)\nok = 'No data' in o and 'Average' not in o"]], "hint": ["Darllenwch y gwerth cyntaf cyn y ddolen a'r gwerth nesaf ar ddiwedd y ddolen. Mae rhannu â 0 yn chwalu'r rhaglen.", "Read the first value before the loop and the next one at the end of the loop. Dividing by 0 crashes the program."]},
+{"id": "4a", "kind": "code", "spec": "2.3.1", "title": ["Swyddogaeth gyda gwerth diofyn", "A function with a default"], "brief": ["<p>Ysgrifennwch swyddogaeth (function) o'r enw <code>charge_time(battery, power)<\/code>.<\/p>\n<ul><li><code>battery<\/code> yw maint y batri mewn kWh a <code>power<\/code> yw pŵer y gwefrydd mewn kW<\/li>\n<li>mae'n dychwelyd yr amser gwefru mewn <b>munudau<\/b>, wedi'i dalgrynnu i rif cyfan<\/li>\n<li>os nad oes gwerth yn cael ei roi i'r paramedr (parameter) <code>power<\/code>, mae'n defnyddio <b>7<\/b>.<\/li><\/ul>\n<p>Amser mewn oriau = batri ÷ pŵer.<\/p>", "<p>Write a function called <code>charge_time(battery, power)<\/code>.<\/p>\n<ul><li><code>battery<\/code> is the battery size in kWh and <code>power<\/code> is the charger's power in kW<\/li>\n<li>it returns the charging time in <b>minutes<\/b>, rounded to a whole number<\/li>\n<li>if no value is given for the parameter <code>power<\/code>, it uses <b>7<\/b>.<\/li><\/ul>\n<p>Time in hours = battery ÷ power.<\/p>"], "starter": "HOME_POWER = 7\n\n\ndef charge_time(battery, power):\n    pass\n\n\nprint(charge_time(50, 50))\n", "checks": [["Mae 50 kWh ar 50 kW yn cymryd 60 munud", "50 kWh at 50 kW takes 60 minutes", "p.fn('charge_time')(50, 50) == 60"], ["Mae 40 kWh heb bŵer yn defnyddio 7 kW: 343", "40 kWh with no power uses 7 kW: 343", "p.fn('charge_time')(40) == 343"], ["Mae'r swyddogaeth yn dychwelyd y gwerth yn hytrach na'i argraffu", "The function returns the value rather than printing it", "p.fn('charge_time')(10, 20) is not None and p.fn('charge_time')(10, 20) == 30"]], "hint": ["<code>def charge_time(battery, power=HOME_POWER):<\/code>. Defnyddiwch <code>round()<\/code> ar y diwedd.", "<code>def charge_time(battery, power=HOME_POWER):<\/code>. Use <code>round()<\/code> at the end."]},
+{"id": "4b", "kind": "code", "spec": "2.3.1, 2.4.2", "title": ["Tacluso cod blêr", "Tidy up messy code"], "brief": ["<p>Mae'r cod hwn yn gweithio, ond mae'n anodd ei ddarllen a'i gynnal. Heb newid yr atebion:<\/p>\n<ul><li>rhowch y cyfrifiad mewn swyddogaeth o'r enw <code>room_cost(width, length, price)<\/code><\/li>\n<li>defnyddiwch enwau ystyrlon yn lle <code>a<\/code>, <code>b<\/code>, <code>c<\/code><\/li>\n<li>rhowch y ffi osod, 45, mewn cysonyn (constant) mewn PRIFLYTHRENNAU<\/li><li>ychwanegwch o leiaf ddau sylw defnyddiol.<\/li><\/ul>", "<p>This code works, but it is hard to read and maintain. Without changing the answers:<\/p>\n<ul><li>put the calculation in a function called <code>room_cost(width, length, price)<\/code><\/li>\n<li>use meaningful names instead of <code>a<\/code>, <code>b<\/code>, <code>c<\/code><\/li>\n<li>put the fitting fee, 45, in a constant in CAPITALS<\/li><li>add at least two useful comments.<\/li><\/ul>"], "starter": "a = float(input(\"width\"))\nb = float(input(\"length\"))\nc = float(input(\"price\"))\nprint(a*b*c+45)\n", "checks": [["room_cost(4, 5, 10) → 245", "room_cost(4, 5, 10) → 245", "p.fn('room_cost')(4, 5, 10) == 245"], ["Mae'r rhaglen yn dal i roi 245 am 4, 5, 10", "The program still gives 245 for 4, 5, 10", "245 in nums(p.run(4, 5, 10))"], ["Mae 45 mewn cysonyn mewn priflythrennau", "45 is in a constant in capitals", "bool(re.search(r'^[A-Z][A-Z_]+ *= *45', p.src, re.M))"], ["Nid yw a, b na c yn enwau newidynnau", "a, b and c are no longer variable names", "not re.search(r'^\\s*[abc] *=', p.src, re.M) and 'room_cost' in p.defines()"], ["O leiaf dau sylw", "At least two comments", "len([c for c in p.comments() if len(c) > 9]) >= 2"]], "hint": ["Dechreuwch gyda'r swyddogaeth, profwch hi, ac yna newidiwch y brif raglen i'w galw.", "Start with the function, test it, then change the main program to call it."]},
+{"id": "5a", "kind": "code", "spec": "2.3.1", "title": ["Creu cod aelod", "Make a member code"], "brief": ["<p>Ysgrifennwch <code>member_code(first, last, year)<\/code> sy'n creu cod o:<\/p>\n<ul><li>tair llythyren gyntaf y cyfenw mewn priflythrennau<\/li><li>llythyren gyntaf yr enw cyntaf mewn priflythyren<\/li><li>dau ddigid olaf y flwyddyn.<\/li><\/ul>\n<p>Mae Elin Morgan, 2027 yn rhoi <code>MORE27<\/code>. Dylai bylchau o amgylch yr enwau gael eu hanwybyddu.<\/p>", "<p>Write <code>member_code(first, last, year)<\/code>, which makes a code from:<\/p>\n<ul><li>the first three letters of the surname in capitals<\/li><li>the first letter of the first name as a capital<\/li><li>the last two digits of the year.<\/li><\/ul>\n<p>Elin Morgan, 2027 gives <code>MORE27<\/code>. Spaces around the names should be ignored.<\/p>"], "starter": "def member_code(first, last, year):\n    return \"\"\n\n\nprint(member_code(\"Elin\", \"Morgan\", 2027))\n", "checks": [["Elin Morgan 2027 → MORE27", "Elin Morgan 2027 → MORE27", "p.fn('member_code')('Elin', 'Morgan', 2027) == 'MORE27'"], ["Llythrennau bach: owain rees 2026 → REEO26", "Lower case: owain rees 2026 → REEO26", "p.fn('member_code')('owain', 'rees', 2026) == 'REEO26'"], ["Bylchau: ' Mali ', ' Puw ' 2005 → PUWM05", "Spaces: ' Mali ', ' Puw ' 2005 → PUWM05", "p.fn('member_code')(' Mali ', ' Puw ', 2005) == 'PUWM05'"]], "hint": ["Slicing: <code>last[:3]<\/code> a <code>str(year)[-2:]<\/code>. Mae <code>strip()<\/code> yn tynnu bylchau.", "Slicing: <code>last[:3]<\/code> and <code>str(year)[-2:]<\/code>. <code>strip()<\/code> removes spaces."]},
+{"id": "5b", "kind": "code", "spec": "2.2.1, 2.3.1", "title": ["Gwirio cod archeb", "Check a booking code"], "brief": ["<p>Mae cod archeb dilys, fel <code>BK-4821<\/code>, yn 7 nod o hyd, yn dechrau gyda <code>BK-<\/code> ac yn gorffen gyda 4 digid. Ysgrifennwch <code>check_code(code)<\/code> sy'n dychwelyd <b>y neges gyntaf<\/b> sy'n berthnasol:<\/p>\n<ol><li><code>Enter a code<\/code> os yw'n wag<\/li><li><code>Must be 7 characters<\/code><\/li><li><code>Must start with BK-<\/code><\/li><li><code>Must end in 4 digits<\/code><\/li><li><code>OK<\/code><\/li><\/ol>", "<p>A valid booking code, such as <code>BK-4821<\/code>, is 7 characters long, starts with <code>BK-<\/code> and ends with 4 digits. Write <code>check_code(code)<\/code>, which returns <b>the first message<\/b> that applies:<\/p>\n<ol><li><code>Enter a code<\/code> if it is empty<\/li><li><code>Must be 7 characters<\/code><\/li><li><code>Must start with BK-<\/code><\/li><li><code>Must end in 4 digits<\/code><\/li><li><code>OK<\/code><\/li><\/ol>"], "starter": "def check_code(code):\n    return \"OK\"\n\n\nprint(check_code(\"BK-4821\"))\nprint(check_code(\"BK-48\"))\n", "checks": [["BK-4821 → OK", "BK-4821 → OK", "p.fn('check_code')('BK-4821') == 'OK' and p.fn('check_code')('') != 'OK'"], ["Gwag → Enter a code", "Empty → Enter a code", "p.fn('check_code')('') == 'Enter a code'"], ["BK-48 a BK-48211 → Must be 7 characters", "BK-48 and BK-48211 → Must be 7 characters", "p.fn('check_code')('BK-48') == p.fn('check_code')('BK-48211') == 'Must be 7 characters'"], ["CK-4821 → Must start with BK-", "CK-4821 → Must start with BK-", "p.fn('check_code')('CK-4821') == 'Must start with BK-'"], ["BK-48x1 → Must end in 4 digits", "BK-48x1 → Must end in 4 digits", "p.fn('check_code')('BK-48x1') == 'Must end in 4 digits'"]], "hint": ["Presence, length, format, yna type check, yn y drefn honno. Defnyddiwch <code>startswith()<\/code>, <code>len()<\/code> a <code>code[3:].isdigit()<\/code>.", "Presence, length, format, then type check, in that order. Use <code>startswith()<\/code>, <code>len()<\/code> and <code>code[3:].isdigit()<\/code>."]},
+{"id": "6a", "kind": "code", "spec": "2.3.1", "title": ["Y tri uchaf", "Top three"], "brief": ["<p>Mae'r rhestr (list) <code>jumps<\/code> yn dal hyd neidiau mewn metrau. Ysgrifennwch:<\/p>\n<ul><li><code>best_three(distances)<\/code>, sy'n dychwelyd rhestr o'r tri uchaf, yr uchaf yn gyntaf, <b>heb newid y rhestr wreiddiol<\/b><\/li>\n<li><code>over(distances, target)<\/code>, sy'n dychwelyd sawl naid sy'n fwy na'r targed.<\/li><\/ul>", "<p>The list <code>jumps<\/code> holds jump distances in metres. Write:<\/p>\n<ul><li><code>best_three(distances)<\/code>, which returns a list of the top three, highest first, <b>without changing the original list<\/b><\/li>\n<li><code>over(distances, target)<\/code>, which returns how many jumps are more than the target.<\/li><\/ul>"], "starter": "jumps = [4.1, 5.3, 3.9, 5.0, 4.7]\n\n\ndef best_three(distances):\n    return distances\n\n\ndef over(distances, target):\n    return 0\n\n\nprint(best_three(jumps))\nprint(over(jumps, 4.5))\n", "checks": [["best_three yn rhoi [5.3, 5.0, 4.7]", "best_three gives [5.3, 5.0, 4.7]", "p.fn('best_three')([4.1, 5.3, 3.9, 5.0, 4.7]) == [5.3, 5.0, 4.7]"], ["Nid yw'r rhestr wreiddiol yn newid", "The original list is unchanged", "d = [1, 9, 5, 7]\nr = p.fn('best_three')(d)\nok = d == [1, 9, 5, 7] and r == [9, 7, 5]"], ["over yn cyfrif 3 naid dros 4.5", "over counts 3 jumps over 4.5", "p.fn('over')([4.1, 5.3, 3.9, 5.0, 4.7], 4.5) == 3"], ["Nid yw naid sy'n hafal i'r targed yn cyfrif", "A jump equal to the target doesn't count", "p.fn('over')([5, 5, 6], 5) == 1"]], "hint": ["Mae <code>sorted(distances, reverse=True)<\/code> yn gwneud rhestr newydd; mae <code>distances.sort()<\/code> yn newid yr un wreiddiol.", "<code>sorted(distances, reverse=True)<\/code> makes a new list; <code>distances.sort()<\/code> changes the original."]},
+{"id": "6b", "kind": "code", "spec": "2.3.1", "title": ["Chwilio am gofnod", "Find a record"], "brief": ["<p>Mae pob cofnod (record) yn rhestr: <code>[code, title, copies]<\/code>. Ysgrifennwch <code>find_book(books, code)<\/code> sy'n defnyddio chwiliad llinol (linear search):<\/p>\n<ul><li>mae'n dychwelyd y cofnod cyfan os yw'r cod yn cyfateb, heb boeni am briflythrennau<\/li><li>mae'n dychwelyd <code>None<\/code> os nad yw'r cod yno.<\/li><\/ul>\n<p>Yna ysgrifennwch <code>borrow(books, code)<\/code>. Os oes copi ar gael, mae'n tynnu 1 o <code>copies<\/code> ac yn dychwelyd <code>True<\/code>. Fel arall mae'n dychwelyd <code>False<\/code>.<\/p>", "<p>Each record is a list: <code>[code, title, copies]<\/code>. Write <code>find_book(books, code)<\/code>, which uses a linear search:<\/p>\n<ul><li>it returns the whole record if the code matches, ignoring capitals<\/li><li>it returns <code>None<\/code> if the code isn't there.<\/li><\/ul>\n<p>Then write <code>borrow(books, code)<\/code>. If a copy is available, it takes 1 from <code>copies<\/code> and returns <code>True<\/code>. Otherwise it returns <code>False<\/code>.<\/p>"], "starter": "library = [[\"B01\", \"Python Basics\", 2],\n           [\"B02\", \"Welsh Castles\", 0],\n           [\"B03\", \"Night Sky\", 1]]\n\n\ndef find_book(books, code):\n    return None\n\n\ndef borrow(books, code):\n    return False\n\n\nprint(find_book(library, \"B03\"))\n", "checks": [["find_book yn dod o hyd i B03", "find_book finds B03", "p.fn('find_book')([['B01', 'x', 1], ['B03', 'y', 2]], 'B03') == ['B03', 'y', 2]"], ["Mae b01 yn gweithio hefyd", "b01 works too", "p.fn('find_book')([['B01', 'x', 1], ['B03', 'y', 2]], 'b01') == ['B01', 'x', 1]"], ["Mae cod sydd ddim yno yn rhoi None", "A code that isn't there gives None", "f = p.fn('find_book')\nok = f([['B01', 'x', 1]], 'Z9') is None and f([['B01', 'x', 1]], 'B01') is not None"], ["Mae borrow yn tynnu un copi", "borrow takes away one copy", "b = [['B01', 'x', 2]]\nok = p.fn('borrow')(b, 'B01') is True and b[0][2] == 1"], ["Mae borrow yn gwrthod 0 copi a chod anghywir", "borrow refuses 0 copies and a wrong code", "b = [['B01', 'x', 0], ['B02', 'y', 1]]\nf = p.fn('borrow')\nok = f(b, 'B02') is True and f(b, 'B01') is False and f(b, 'Q') is False and b[0][2] == 0"]], "hint": ["Rhaid i <code>return None<\/code> fod <b>ar ôl<\/b> y ddolen, nid mewn <code>else<\/code> y tu mewn iddi. Dylai borrow alw find_book.", "<code>return None<\/code> must come <b>after<\/b> the loop, not in an <code>else<\/code> inside it. borrow should call find_book."]},
+{"id": "7a", "kind": "code", "spec": "2.3.1", "title": ["Basged siopa", "Shopping basket"], "brief": ["<p>Mae'r geiriadur <code>prices<\/code> yn cadw pris pob eitem. Ysgrifennwch <code>basket_total(basket)<\/code>:<\/p>\n<ul><li>mae <code>basket<\/code> yn rhestr o enwau eitemau<\/li><li>mae'n dychwelyd cyfanswm y prisiau wedi'i dalgrynnu i 2 le degol<\/li>\n<li>mae'n anwybyddu eitemau sydd ddim yn y geiriadur<\/li><li>os yw'r cyfanswm yn <b>£10 neu fwy<\/b>, mae'n tynnu 10%.<\/li><\/ul>", "<p>The dictionary <code>prices<\/code> stores the price of each item. Write <code>basket_total(basket)<\/code>:<\/p>\n<ul><li><code>basket<\/code> is a list of item names<\/li><li>it returns the total price rounded to 2 decimal places<\/li>\n<li>it ignores items that aren't in the dictionary<\/li><li>if the total is <b>£10 or more<\/b>, it takes off 10%.<\/li><\/ul>"], "starter": "prices = {\"bread\": 1.20, \"cheese\": 3.50, \"apples\": 2.00, \"pizza\": 4.50}\n\n\ndef basket_total(basket):\n    total = 0\n    return total\n\n\nprint(basket_total([\"bread\", \"cheese\"]))\n", "checks": [["bread + cheese → 4.70", "bread + cheese → 4.70", "p.fn('basket_total')(['bread', 'cheese']) == 4.7"], ["Mae eitem anhysbys yn cael ei hanwybyddu", "An unknown item is ignored", "p.fn('basket_total')(['bread', 'laptop']) == 1.2"], ["Yn union £10 → 9.00", "Exactly £10 → 9.00", "p.fn('basket_total')(['cheese', 'pizza', 'apples']) == 9.0"], ["Ychydig o dan £10: dim gostyngiad", "Just under £10: no discount", "p.fn('basket_total')(['pizza', 'cheese', 'bread']) == 9.2"], ["Mae basged wag yn 0", "An empty basket is 0", "f = p.fn('basket_total')\nok = f([]) == 0 and f(['bread']) == 1.2"]], "hint": ["Gwiriwch <code>if item in prices:<\/code> cyn defnyddio <code>prices[item]<\/code>.", "Check <code>if item in prices:<\/code> before using <code>prices[item]<\/code>."]},
+{"id": "7b", "kind": "code", "spec": "2.2.1, 2.3.1", "title": ["Pa strwythur data?", "Which data structure?"], "brief": ["<p>Mae clwb nofio eisiau storio data. Crëwch y tri newidyn hyn gan ddewis y strwythur data mwyaf addas:<\/p>\n<ul><li><code>LANE_LENGTHS<\/code>: 25, 33 a 50 metr. Fydd y gwerthoedd byth yn newid.<\/li>\n<li><code>waiting<\/code>: enwau Ana, Ben a Cai yn eu trefn. Bydd enwau'n cael eu hychwanegu a'u tynnu.<\/li>\n<li><code>best_times<\/code>: amser gorau pob nofiwr, i'w ganfod yn ôl enw: Ana 31.2, Ben 29.8.<\/li><\/ul>\n<p>Yna ysgrifennwch y cod i ychwanegu <code>Dafydd<\/code> at ddiwedd <code>waiting<\/code> ac i newid amser gorau Ana i 30.7.<\/p>", "<p>A swimming club wants to store data. Create these three variables, choosing the most suitable data structure:<\/p>\n<ul><li><code>LANE_LENGTHS<\/code>: 25, 33 and 50 metres. The values will never change.<\/li>\n<li><code>waiting<\/code>: the names Ana, Ben and Cai in order. Names will be added and removed.<\/li>\n<li><code>best_times<\/code>: each swimmer's best time, looked up by name: Ana 31.2, Ben 29.8.<\/li><\/ul>\n<p>Then write the code to add <code>Dafydd<\/code> to the end of <code>waiting<\/code> and to change Ana's best time to 30.7.<\/p>"], "starter": "# create the three data structures\n\n\n# add Dafydd to the waiting list\n\n\n# update Ana's best time\n\n", "checks": [["Mae LANE_LENGTHS yn tuple", "LANE_LENGTHS is a tuple", "p.var('LANE_LENGTHS') == (25, 33, 50)"], ["Mae waiting yn rhestr o bedwar enw yn y drefn gywir", "waiting is a list of four names in the right order", "p.var('waiting') == ['Ana', 'Ben', 'Cai', 'Dafydd']"], ["Mae best_times yn eiriadur ac mae amser Ana wedi newid", "best_times is a dictionary and Ana's time has changed", "p.var('best_times') == {'Ana': 30.7, 'Ben': 29.8}"], ["Defnyddiwyd append()", "append() is used", "p.calls('append')"]], "hint": ["Tuple <code>( )<\/code>, rhestr <code>[ ]<\/code>, geiriadur <code>{ }<\/code>.", "Tuple <code>( )<\/code>, list <code>[ ]<\/code>, dictionary <code>{ }<\/code>."]},
+{"id": "8a", "kind": "code", "spec": "2.3.1", "title": ["Cadw i ffeil", "Save to a file"], "brief": ["<p>Mae trin ffeiliau (file handling) yn cadw data ar ôl i'r rhaglen orffen. Mae <code>visits.txt<\/code> yn storio <code>name,visitors<\/code> ar bob llinell. Ysgrifennwch:<\/p>\n<ul><li><code>save_visit(name, visitors)<\/code>, sy'n ychwanegu un llinell at ddiwedd y ffeil heb golli'r hen ddata<\/li>\n<li><code>total_visitors()<\/code>, sy'n darllen y ffeil ac yn dychwelyd cyfanswm yr ymwelwyr fel integer.<\/li><\/ul><p>Caewch y ffeil bob tro. Edrychwch ar y tab Ffeiliau ar ôl rhedeg.<\/p>", "<p>File handling keeps data after the program ends. <code>visits.txt<\/code> stores <code>name,visitors<\/code> on each line. Write:<\/p>\n<ul><li><code>save_visit(name, visitors)<\/code>, which adds one line to the end of the file without losing the old data<\/li>\n<li><code>total_visitors()<\/code>, which reads the file and returns the total number of visitors as an integer.<\/li><\/ul><p>Close the file every time. Look at the Files tab after running.<\/p>"], "starter": "def save_visit(name, visitors):\n    pass\n\n\ndef total_visitors():\n    return 0\n\n\nsave_visit(\"Gwen\", 2)\nprint(total_visitors())\n", "files": {"visits.txt": "Mali,3\nOsian,5\n"}, "checks": [["Mae'r hen ddata'n aros a'r llinell newydd yn cael ei hychwanegu", "Old data stays and the new line is added", "p.fn('save_visit')('Test', 4)\nt = p.read('visits.txt')\nok = t.startswith('Mali,3\\nOsian,5\\n') and 'Test,4' in t.splitlines()"], ["Mae dau ymweliad yn mynd ar ddwy linell", "Two visits go on two lines", "f = p.fn('save_visit')\nn = len(p.read('visits.txt').splitlines())\nf('A', 1); f('B', 1)\nok = len(p.read('visits.txt').splitlines()) == n + 2"], ["Mae total_visitors yn adio popeth yn y ffeil", "total_visitors adds up everything in the file", "f = p.fn('total_visitors')\nopen('visits.txt', 'w').write('A,10\\nB,7\\n')\nok = f() == 17"], ["Mae'r ffeil yn cael ei chau", "The file is closed", "(p.src.count('.close()') >= 2 or p.src.count('with open') >= 2)"]], "hint": ["<code>\"a\"<\/code> i ychwanegu, <code>\"r\"<\/code> i ddarllen. Cofiwch <code>\\n<\/code>. Mae <code>line.split(\",\")[1]<\/code> yn string.", "<code>\"a\"<\/code> to append, <code>\"r\"<\/code> to read. Remember <code>\\n<\/code>. <code>line.split(\",\")[1]<\/code> is a string."]},
+{"id": "8b", "kind": "code", "spec": "2.3.1", "title": ["Diweddaru cofnod mewn ffeil", "Update a record in a file"], "brief": ["<p>Mae <code>stock.txt<\/code> yn storio <code>item,quantity<\/code>. Ysgrifennwch <code>sell(item, quantity)<\/code> sydd:<\/p>\n<ul><li>yn darllen y ffeil i mewn i restr<\/li><li>yn dychwelyd <code>Item not found<\/code> neu <code>Not enough stock<\/code> os yw'n briodol, <b>heb newid y ffeil<\/b><\/li>\n<li>fel arall yn lleihau'r nifer, yn ysgrifennu'r <b>holl<\/b> gofnodion yn ôl i'r ffeil ac yn dychwelyd <code>Sold<\/code>.<\/li><\/ul>", "<p><code>stock.txt<\/code> stores <code>item,quantity<\/code>. Write <code>sell(item, quantity)<\/code>, which:<\/p>\n<ul><li>reads the file into a list<\/li><li>returns <code>Item not found<\/code> or <code>Not enough stock<\/code> if appropriate, <b>without changing the file<\/b><\/li>\n<li>otherwise reduces the quantity, writes <b>all<\/b> the records back to the file and returns <code>Sold<\/code>.<\/li><\/ul>"], "starter": "def load_stock():\n    stock_file = open(\"stock.txt\", \"r\")\n    lines = stock_file.read().splitlines()\n    stock_file.close()\n    return lines\n\n\ndef sell(item, quantity):\n    return \"\"\n\n\nprint(sell(\"rope\", 3))\n", "files": {"stock.txt": "tent,4\nrope,10\nlamp,0\n"}, "checks": [["Gwerthu 2 babell: 'Sold' a 2 ar ôl", "Sell 2 tents: 'Sold' and 2 left", "r = p.fn('sell')('tent', 2)\nok = r == 'Sold' and 'tent,2' in p.read('stock.txt').splitlines()"], ["Mae'r cofnodion eraill yn dal yn y ffeil", "The other records are still in the file", "f = p.fn('sell')\nopen('stock.txt', 'w').write('tent,4\\nrope,10\\nlamp,0\\n')\nr = f('tent', 1)\nok = p.read('stock.txt').split() == ['tent,3', 'rope,10', 'lamp,0']"], ["Mae'n bosibl gwerthu'r cyfan sydd ar ôl", "All the remaining stock can be sold", "f = p.fn('sell')\nopen('stock.txt', 'w').write('tent,4\\nrope,1\\n')\nok = f('tent', 4) == 'Sold' and 'tent,0' in p.read('stock.txt')"], ["Mae gormod yn rhoi 'Not enough stock'", "Too many gives 'Not enough stock'", "f = p.fn('sell')\nb = p.read('stock.txt')\nok = f('lamp', 1) == 'Not enough stock' and p.read('stock.txt') == b"], ["Mae eitem anhysbys yn rhoi 'Item not found'", "An unknown item gives 'Item not found'", "f = p.fn('sell')\nb = p.read('stock.txt')\nok = f('boat', 1) == 'Item not found' and p.read('stock.txt') == b"]], "hint": ["Newidiwch y rhestr yn gyntaf. Dim ond wedyn agorwch y ffeil gyda <code>\"w\"<\/code> ac ysgrifennu pob llinell.", "Change the list first. Only then open the file with <code>\"w\"<\/code> and write every line."]},
+{"id": "9a", "kind": "code", "spec": "2.3.1", "title": ["Eich ffenestr gyntaf", "Your first window"], "brief": ["<p>Adeiladwch drawsnewidydd milltiroedd i gilometrau gyda theclynnau (widgets) Tkinter:<\/p>\n<ul><li>ffenestr gyda'r teitl <code>Distance Converter<\/code><\/li><li>label <code>Miles<\/code> ac un blwch Entry<\/li>\n<li>botwm <code>Convert<\/code><\/li><li>label sy'n dangos yr ateb i 1 lle degol, e.e. <code>16.1 km<\/code>. (1 filltir = 1.609 km)<\/li><\/ul>", "<p>Build a miles to kilometres converter with Tkinter widgets:<\/p>\n<ul><li>a window with the title <code>Distance Converter<\/code><\/li><li>a label <code>Miles<\/code> and one Entry box<\/li>\n<li>a <code>Convert<\/code> button<\/li><li>a label that shows the answer to 1 decimal place, e.g. <code>16.1 km<\/code>. (1 mile = 1.609 km)<\/li><\/ul>"], "starter": "import tkinter as tk\n\nKM_PER_MILE = 1.609\n\nwindow = tk.Tk()\nwindow.title(\"Distance Converter\")\n\n# add your widgets here\n\nwindow.mainloop()\n", "checks": [["Mae'r label Miles a'r blwch Entry yn y ffenestr", "The Miles label and Entry box are in the window", "g = p.gui()\nok = len(g.entries) == 1 and any('mile' in t.lower() for t in g.labels) and 'Distance Converter' in g.titles"], ["Mae botwm Convert", "There is a Convert button", "'convert' in ' '.join(p.gui().buttons).lower()"], ["10 → 16.1 km", "10 → 16.1 km", "g = p.gui()\ng.fill(10)\ng.click('Convert')\nok = '16.1 km' in g.said"], ["Mae'r ateb yn newid wrth drosi eto: 100 → 160.9 km", "The answer updates: 100 → 160.9 km", "g = p.gui()\ng.fill(10)\ng.click('Convert')\ng.fill(100)\ng.click('Convert')\nok = '160.9 km' in g.said and '16.1 km' not in g.said"]], "hint": ["Diffiniwch <code>convert_clicked()<\/code> cyn creu'r botwm, a rhowch <code>command=convert_clicked<\/code> <b>heb gromfachau<\/b>. Defnyddiwch StringVar neu <code>label.config(text=...)<\/code> ar gyfer yr ateb.", "Define <code>convert_clicked()<\/code> before making the button, and use <code>command=convert_clicked<\/code> <b>without brackets<\/b>. Use a StringVar or <code>label.config(text=...)<\/code> for the answer."]},
+{"id": "9b", "kind": "code", "spec": "2.3.1, 2.4.2", "title": ["Trwsio ffenestr", "Fix a window"], "brief": ["<p>Dylai'r ffenestr hon rannu bil rhwng ffrindiau. Mae'r cyfanswm yn mynd yn y blwch cyntaf a nifer y bobl yn yr ail. Dylai 60 rhwng 4 ddangos <code>£15.00 each<\/code>.<\/p>\n<p>Mae <b>tri gwall<\/b>: mae'r botwm yn rhedeg yn rhy gynnar, mae un blwch yn troi'n <code>None<\/code>, ac mae'r cyfrifiad yn defnyddio string. Trwsiwch nhw.<\/p>", "<p>This window should split a bill between friends. The total goes in the first box and the number of people in the second. 60 between 4 should show <code>£15.00 each<\/code>.<\/p>\n<p>There are <b>three errors<\/b>: the button runs too early, one box becomes <code>None<\/code>, and the calculation uses strings. Fix them.<\/p>"], "starter": "import tkinter as tk\n\n\ndef split_clicked():\n    each = bill_box.get() / people_box.get()\n    answer.config(text=f\"£{each:.2f} each\")\n\n\nwindow = tk.Tk()\nwindow.title(\"Split the Bill\")\ntk.Label(window, text=\"Total bill\").grid(row=0, column=0)\nbill_box = tk.Entry(window).grid(row=0, column=1)\ntk.Label(window, text=\"People\").grid(row=1, column=0)\npeople_box = tk.Entry(window)\npeople_box.grid(row=1, column=1)\nanswer = tk.Label(window, text=\"\")\nanswer.grid(row=3, column=0, columnspan=2)\nbutton = tk.Button(window, text=\"Split\", command=split_clicked())\nbutton.grid(row=2, column=0)\nwindow.mainloop()\n", "checks": [["Mae'r ffenestr yn agor heb wall", "The window opens with no error", "g = p.gui()\nok = len(g.entries) == 2 and 'Split' in g.buttons"], ["60 rhwng 4 → £15.00 each", "60 between 4 → £15.00 each", "g = p.gui()\ng.fill(60, 4)\ng.click('Split')\nok = '£15.00 each' in g.said"], ["25.50 rhwng 3 → £8.50 each", "25.50 between 3 → £8.50 each", "g = p.gui()\ng.fill('25.50', 3)\ng.click('Split')\nok = '£8.50 each' in g.said"]], "hint": ["Mae <code>grid()<\/code> yn dychwelyd <code>None<\/code>, felly rhowch ef ar linell ar wahân. Mae <code>command=split_clicked()<\/code> yn galw'r swyddogaeth ar unwaith.", "<code>grid()<\/code> returns <code>None<\/code>, so put it on its own line. <code>command=split_clicked()<\/code> calls the function straight away."]},
+{"id": "10a", "kind": "code", "spec": "2.2.1, 2.3.1", "title": ["Ffurflen sy'n cadw data", "A form that saves data"], "brief": ["<p>Mae milfeddyg eisiau ffenestr <code>Add Pet<\/code>:<\/p>\n<ul><li>tri label a thri Entry, yn y drefn hon: enw, math o anifail, oed<\/li>\n<li>botwm <code>Save<\/code> sy'n ychwanegu <code>name,type,age<\/code> at <code>pets.txt<\/code> ac yn dangos <code>Pet saved<\/code> ar y sgrin<\/li>\n<li>os yw'r enw'n wag neu os nad yw'r oed yn rhif cyfan, mae'n dangos neges sy'n cynnwys y gair <code>Error<\/code> ac <b>nid yw'n cadw<\/b><\/li>\n<li>botwm <code>Clear<\/code> sy'n gwagio'r tri blwch.<\/li><\/ul><p>Gall y negeseuon ymddangos mewn label neu mewn messagebox.<\/p>", "<p>A vet wants an <code>Add Pet<\/code> window:<\/p>\n<ul><li>three labels and three Entry boxes, in this order: name, type of animal, age<\/li>\n<li>a <code>Save<\/code> button that adds <code>name,type,age<\/code> to <code>pets.txt<\/code> and shows <code>Pet saved<\/code> on screen<\/li>\n<li>if the name is empty or the age isn't a whole number, it shows a message containing the word <code>Error<\/code> and <b>doesn't save<\/b><\/li>\n<li>a <code>Clear<\/code> button that empties the three boxes.<\/li><\/ul><p>Messages can appear in a label or a messagebox.<\/p>"], "starter": "import tkinter as tk\nfrom tkinter import messagebox\n\nwindow = tk.Tk()\nwindow.title(\"Add Pet\")\n\n\nwindow.mainloop()\n", "files": {"pets.txt": "Fflwff,Cat,3\n"}, "checks": [["Tri Entry, tri label, a'r botymau Save a Clear", "Three Entry boxes, three labels, and Save and Clear buttons", "g = p.gui()\nb = ' '.join(g.buttons).lower()\nok = len(g.entries) == 3 and len([t for t in g.labels if t.strip()]) >= 3 and 'save' in b and 'clear' in b"], ["Mae Save yn ychwanegu un llinell at y ffeil", "Save adds one line to the file", "g = p.gui()\ng.fill('Cymro', 'Dog', 5)\ng.click('Save')\nok = p.read('pets.txt').splitlines() == ['Fflwff,Cat,3', 'Cymro,Dog,5']"], ["Mae'r defnyddiwr yn gweld 'Pet saved'", "The user sees 'Pet saved'", "g = p.gui()\ng.fill('Cymro', 'Dog', 5)\ng.click('Save')\nok = 'pet saved' in g.said.lower()"], ["Mae enw gwag yn rhoi Error a dim yn cael ei gadw", "An empty name gives Error and nothing is saved", "g = p.gui()\ng.fill('', 'Dog', 5)\ng.click('Save')\nok = 'error' in g.said.lower() and p.read('pets.txt') == 'Fflwff,Cat,3\\n'"], ["Mae oed 'five' yn rhoi Error a dim yn cael ei gadw", "Age 'five' gives Error and nothing is saved", "g = p.gui()\ng.fill('Cymro', 'Dog', 'five')\ng.click('Save')\nok = 'error' in g.said.lower() and p.read('pets.txt') == 'Fflwff,Cat,3\\n'"], ["Mae Clear yn gwagio pob blwch", "Clear empties every box", "g = p.gui()\ng.fill('a', 'b', 1)\ng.click('Clear')\nok = [e.get() for e in g.entries] == ['', '', '']"]], "hint": ["Cadwch y gwaith ffeil mewn swyddogaeth ar wahân. <code>box.delete(0, tk.END)<\/code> sy'n gwagio Entry. <code>messagebox.showerror(\"Error\", \"...\")<\/code> sy'n dangos gwall.", "Keep the file work in a separate function. <code>box.delete(0, tk.END)<\/code> empties an Entry. <code>messagebox.showerror(\"Error\", \"...\")<\/code> shows an error."]},
+{"id": "10b", "kind": "code", "spec": "2.3.1", "title": ["Dwy ffenestr a botwm Back", "Two windows and a Back button"], "brief": ["<p>Mae'r brif ddewislen yn gweithio. Cwblhewch <code>open_rules()<\/code> fel ei bod yn agor ffenestr newydd:<\/p>\n<ul><li>teitl <code>Rules<\/code><\/li><li>o leiaf un label gyda rheol<\/li><li>botwm <code>Back<\/code> sy'n cau'r ffenestr <code>Rules<\/code> ac yn agor y brif ddewislen eto.<\/li><\/ul>\n<p>Yna ychwanegwch fotwm <code>Quit<\/code> at y brif ddewislen sy'n cau'r rhaglen.<\/p>", "<p>The main menu works. Complete <code>open_rules()<\/code> so that it opens a new window with:<\/p>\n<ul><li>the title <code>Rules<\/code><\/li><li>at least one label with a rule<\/li><li>a <code>Back<\/code> button that closes the <code>Rules<\/code> window and opens the main menu again.<\/li><\/ul>\n<p>Then add a <code>Quit<\/code> button to the main menu that closes the program.<\/p>"], "starter": "import tkinter as tk\n\n\ndef open_menu():\n    menu_window = tk.Tk()\n    menu_window.title(\"Main Menu\")\n\n    def rules_clicked():\n        menu_window.destroy()\n        open_rules()\n\n    rules_button = tk.Button(menu_window, text=\"Rules\", command=rules_clicked)\n    rules_button.pack()\n\n\ndef open_rules():\n    pass\n\n\nopen_menu()\ntk.mainloop()\n", "checks": [["Mae Rules yn agor ffenestr Rules", "Rules opens a Rules window", "g = p.gui()\ng.click('Rules')\nok = g.titles == ['Rules']"], ["Mae label a botwm Back yno", "It has a label and a Back button", "g = p.gui()\ng.click('Rules')\nok = len(g.labels) >= 1 and 'back' in ' '.join(g.buttons).lower()"], ["Mae Back yn mynd yn ôl i un brif ddewislen", "Back returns to one main menu", "g = p.gui()\ng.click('Rules')\ng.click('Back')\nok = g.titles == ['Main Menu']"], ["Mae'n gweithio fwy nag unwaith", "It works more than once", "g = p.gui()\nfor i in range(3):\n    g.click('Rules')\n    g.click('Back')\nok = g.titles == ['Main Menu']"], ["Mae Quit yn cau popeth", "Quit closes everything", "g = p.gui()\ng.click('Quit')\nok = g.titles == []"]], "hint": ["Copïwch batrwm <code>open_menu()<\/code>: creu'r ffenestr, diffinio <code>back_clicked()<\/code> y tu mewn, yna creu'r teclynnau.", "Copy the pattern of <code>open_menu()<\/code>: make the window, define <code>back_clicked()<\/code> inside, then make the widgets."]},
+{"id": "11a", "kind": "code", "spec": "2.2.1, 2.3.1", "title": ["Gwirio mewngofnodi o ffeil", "Check a login from a file"], "brief": ["<p>Mae dilysu defnyddwyr (authentication) yn cadarnhau pwy yw'r defnyddiwr. Mae <code>users.txt<\/code> yn storio <code>username,password<\/code>. Ysgrifennwch <code>check_login(username, password)<\/code> sy'n dychwelyd <code>True<\/code> dim ond os yw'r ddau yn cyfateb ar <b>yr un llinell<\/b>.<\/p>\n<ul><li>Nid yw priflythrennau'n bwysig yn yr enw defnyddiwr.<\/li><li>Mae priflythrennau'<b>n<\/b> bwysig yn y cyfrinair.<\/li><\/ul>", "<p>Authentication confirms who the user is. <code>users.txt<\/code> stores <code>username,password<\/code>. Write <code>check_login(username, password)<\/code>, which returns <code>True<\/code> only if both match on <b>the same line<\/b>.<\/p>\n<ul><li>Capitals don't matter in the username.<\/li><li>Capitals <b>do<\/b> matter in the password.<\/li><\/ul>"], "starter": "def check_login(username, password):\n    return False\n\n\nprint(check_login(\"elan\", \"Castell7\"))\n", "files": {"users.txt": "elan,Castell7\nmacs,Draig99\n"}, "checks": [["Mae'r ddau ddefnyddiwr yn gallu mewngofnodi", "Both users can log in", "f = p.fn('check_login')\nok = f('elan', 'Castell7') is True and f('macs', 'Draig99') is True"], ["Mae ELAN yn gweithio hefyd", "ELAN works too", "p.fn('check_login')('ELAN', 'Castell7') is True"], ["Mae castell7 yn cael ei wrthod", "castell7 is refused", "f = p.fn('check_login')\nok = f('elan', 'castell7') is False and f('elan', 'Castell7') is True"], ["Mae cyfrinair rhywun arall yn cael ei wrthod", "Someone else's password is refused", "f = p.fn('check_login')\nok = f('elan', 'Draig99') is False and f('macs', 'Draig99') is True"], ["Mae manylion gwag yn cael eu gwrthod", "Empty details are refused", "f = p.fn('check_login')\nok = f('', '') is False and f('elan', '') is False and f('elan', 'Castell7') is True"]], "hint": ["Rhannwch bob llinell gyda <code>split(\",\")<\/code> ar ôl <code>strip()<\/code>. Cymharwch y ddau werth gydag <code>and<\/code>.", "Split each line with <code>split(\",\")<\/code> after <code>strip()<\/code>. Compare both values with <code>and<\/code>."]},
+{"id": "11b", "kind": "code", "spec": "2.2.1, 2.3.1", "title": ["Ffenestr mewngofnodi, tri chynnig", "Login window, three attempts"], "brief": ["<p>Adeiladwch ffenestr <code>Login<\/code> gyda dau Entry (enw defnyddiwr, yna cyfrinair) a botwm <code>Login<\/code>. Rhaid i'r cyfrinair ddangos fel <code>*<\/code>.<\/p>\n<ul><li>Cywir: dangoswch <code>Welcome<\/code><\/li><li>Anghywir: dangoswch faint o gynigion sydd ar ôl, e.e. <code>2 attempts left<\/code><\/li>\n<li>Ar ôl y trydydd cynnig anghywir: dangoswch <code>Account locked<\/code>, ac analluogwch y botwm gyda <code>state=\"disabled\"<\/code>.<\/li><\/ul>", "<p>Build a <code>Login<\/code> window with two Entry boxes (username, then password) and a <code>Login<\/code> button. The password must show as <code>*<\/code>.<\/p>\n<ul><li>Correct: show <code>Welcome<\/code><\/li><li>Wrong: show how many attempts are left, e.g. <code>2 attempts left<\/code><\/li>\n<li>After the third wrong attempt: show <code>Account locked<\/code>, and disable the button with <code>state=\"disabled\"<\/code>.<\/li><\/ul>"], "starter": "import tkinter as tk\n\nMAX_ATTEMPTS = 3\nattempts = 0\n\n\ndef check_login(username, password):\n    user_file = open(\"users.txt\", \"r\")\n    lines = user_file.read().splitlines()\n    user_file.close()\n    return f\"{username.lower()},{password}\" in lines\n\n\nwindow = tk.Tk()\nwindow.title(\"Login\")\n\n\nwindow.mainloop()\n", "files": {"users.txt": "elan,Castell7\nmacs,Draig99\n"}, "checks": [["Dau Entry, a'r ail yn cuddio'r cyfrinair", "Two Entry boxes, the second hiding the password", "g = p.gui()\nok = len(g.entries) == 2 and g.entries[1].cget('show') == '*'"], ["Mae manylion cywir yn dangos Welcome", "Correct details show Welcome", "g = p.gui()\ng.fill('elan', 'Castell7')\ng.click('Login')\nok = 'welcome' in g.said.lower()"], ["Mae un cynnig anghywir yn dangos '2 attempts left'", "One wrong attempt shows '2 attempts left'", "g = p.gui()\ng.fill('elan', 'x')\ng.click('Login')\nok = '2 attempts left' in g.said and 'welcome' not in g.said.lower()"], ["Ar ôl tri: 'Account locked'", "After three: 'Account locked'", "g = p.gui()\ng.fill('elan', 'x')\nfor i in range(3):\n    g.click('Login')\nok = 'account locked' in g.said.lower()"], ["Ar ôl cloi, nid yw manylion cywir yn gweithio", "Once locked, correct details don't work", "g = p.gui()\ng.fill('elan', 'x')\nfor i in range(3):\n    g.click('Login')\ng.fill('elan', 'Castell7')\ng.click('Login')\nok = 'welcome' not in g.said.lower() and 'locked' in g.said.lower()"]], "hint": ["I newid <code>attempts<\/code> y tu mewn i swyddogaeth, ysgrifennwch <code>global attempts<\/code> ar ei llinell gyntaf.", "To change <code>attempts<\/code> inside a function, write <code>global attempts<\/code> on its first line."]},
+{"id": "12a", "kind": "written", "spec": "2.2.1", "title": ["Dylunio mewn pseudocode", "Design in pseudocode"], "brief": ["<p>Mae canolfan ddringo eisiau rheolwaith sy'n derbyn <b>taldra<\/b> dringwr mewn centimetrau. Rhaid i'r taldra fod rhwng <b>110 a 210<\/b>. Ysgrifennwch pseudocode sydd:<\/p>\n<ul><li>yn datgan newidynnau a'u math data<\/li><li>yn gofyn am y taldra gyda neges glir<\/li><li>yn dal i ofyn, gyda neges gwall, nes bod y taldra'n ddilys<\/li>\n<li>yn dangos <code>Child harness<\/code> os yw'r taldra o dan 140, neu <code>Adult harness<\/code> fel arall.<\/li><\/ul>", "<p>A climbing centre wants a routine that accepts a climber's <b>height<\/b> in centimetres. The height must be between <b>110 and 210<\/b>. Write pseudocode that:<\/p>\n<ul><li>declares variables and their data types<\/li><li>asks for the height with a clear prompt<\/li><li>keeps asking, with an error message, until the height is valid<\/li>\n<li>shows <code>Child harness<\/code> if the height is under 140, or <code>Adult harness<\/code> otherwise.<\/li><\/ul>"], "starter": "Declare CheckHeight\n   \nEnd Subroutine\n", "hint": ["Defnyddiwch arddull y Canllaw Pseudocode: <code>while … repeat<\/code>, <code>if … end if<\/code>, AND ac OR mewn priflythrennau.", "Use the Pseudocode Guide's style: <code>while … repeat<\/code>, <code>if … end if<\/code>, AND and OR in capitals."], "mono": true, "points": [["Datgan newidyn ystyrlon gyda math data addas (height is integer)", "Declares a meaningful variable with a suitable data type (height is integer)"], ["Neges glir yn gofyn am y taldra, yna input", "A clear prompt for the height, then input"], ["Range check cywir: 110 a 210 yn cael eu derbyn", "Correct range check: 110 and 210 are accepted"], ["Dolen amodol sy'n gofyn eto nes bod y taldra'n ddilys", "A condition-controlled loop that asks again until the height is valid"], ["Neges gwall addas, dim ond pan fo'r data'n annilys", "A suitable error message, only when the data is invalid"], ["Detholiad cywir: o dan 140 yn Child, 140 ei hun yn Adult", "Correct selection: under 140 is Child, 140 itself is Adult"]]},
+{"id": "12b", "kind": "code", "spec": "2.2.1, 2.3.1", "title": ["O pseudocode i Python", "From pseudocode to Python"], "brief": ["<p>Trowch y pseudocode hwn yn swyddogaeth Python o'r enw <code>count_passes(marks, pass_mark)<\/code> sy'n dychwelyd rhestr <code>[passes, highest]<\/code>.<\/p>\n<pre>Declare CountPasses\n   passes is integer\n   highest is integer\n   set passes = 0\n   set highest = marks[1]\n   for i = 1 to len(marks)\n      if marks[i] >= passMark then\n         set passes = passes + 1\n      end if\n      if marks[i] > highest then\n         set highest = marks[i]\n      end if\n   next i\n   return passes, highest\nEnd Subroutine<\/pre><p>Gofal: mae'r pseudocode yn cyfrif o 1, ond mae mynegai (index) Python yn dechrau ar 0.<\/p>", "<p>Turn this pseudocode into a Python function called <code>count_passes(marks, pass_mark)<\/code> that returns a list <code>[passes, highest]<\/code>.<\/p>\n<pre>Declare CountPasses\n   passes is integer\n   highest is integer\n   set passes = 0\n   set highest = marks[1]\n   for i = 1 to len(marks)\n      if marks[i] >= passMark then\n         set passes = passes + 1\n      end if\n      if marks[i] > highest then\n         set highest = marks[i]\n      end if\n   next i\n   return passes, highest\nEnd Subroutine<\/pre><p>Careful: the pseudocode counts from 1, but a Python index starts at 0.<\/p>"], "starter": "def count_passes(marks, pass_mark):\n    return [0, 0]\n\n\nprint(count_passes([42, 71, 55, 38], 50))\n", "checks": [["[42, 71, 55, 38] gyda 50 → [2, 71]", "[42, 71, 55, 38] with 50 → [2, 71]", "list(p.fn('count_passes')([42, 71, 55, 38], 50)) == [2, 71]"], ["Mae'r marc cyntaf yn cyfrif: [90, 10] → [1, 90]", "The first mark counts: [90, 10] → [1, 90]", "list(p.fn('count_passes')([90, 10], 50)) == [1, 90]"], ["Mae'r marc olaf yn cyfrif: [10, 90] → [1, 90]", "The last mark counts: [10, 90] → [1, 90]", "list(p.fn('count_passes')([10, 90], 50)) == [1, 90]"], ["Mae marc sy'n hafal i'r marc pasio yn pasio", "A mark equal to the pass mark passes", "list(p.fn('count_passes')([50], 50)) == [1, 50]"]], "hint": ["<code>for mark in marks:<\/code> yw'r ffordd symlaf, ac nid oes angen mynegai o gwbl.", "<code>for mark in marks:<\/code> is the simplest way, with no index at all."]},
+{"id": "13a", "kind": "code", "spec": "2.4.1", "title": ["Dal y rhaglenni diffygiol", "Catch the faulty programs"], "brief": ["<p>Dim ond pobl <b>12 i 17 oed<\/b> sy'n cael ymuno â chlwb ieuenctid. Mae <code>check_age(age)<\/code> yn dychwelyd <code>True<\/code> am oed dilys ac yn trin testun yn ddiogel.<\/p>\n<p>Ychwanegwch resi at <code>test_plan<\/code>. Mae gan bob rhes: math y prawf, y data (mewn dyfynodau) a'r canlyniad disgwyliedig. Defnyddiwch ddata prawf nodweddiadol (typical), eithafol (extreme) a gwallus (erroneous).<\/p>\n<p>Bydd eich cynllun yn cael ei redeg yn erbyn pedair fersiwn ddiffygiol o'r swyddogaeth. <b>Allwch chi ddal pob un?<\/b><\/p>", "<p>Only people <b>aged 12 to 17<\/b> can join a youth club. <code>check_age(age)<\/code> returns <code>True<\/code> for a valid age and handles text safely.<\/p>\n<p>Add rows to <code>test_plan<\/code>. Each row has: the type of test, the data (in quotes) and the expected result. Use typical, extreme and erroneous test data.<\/p>\n<p>Your plan will be run against four faulty versions of the function. <b>Can you catch them all?<\/b><\/p>"], "starter": "def check_age(age):\n    if age.isdigit():\n        return int(age) >= 12 and int(age) <= 17\n    else:\n        return False\n\n\n# [type of test, test data, expected result]\ntest_plan = [[\"Typical\", \"14\", True]]\n\nfor test in test_plan:\n    actual = check_age(test[1])\n    if actual == test[2]:\n        result = \"PASS\"\n    else:\n        result = \"FAIL\"\n    print(test[0], test[1], test[2], actual, result)\n", "checks": [["Mae'r cynllun yn defnyddio Typical, Extreme ac Erroneous", "The plan uses Typical, Extreme and Erroneous", "{'typical', 'extreme', 'erroneous'} <= {str(r[0]).strip().lower() for r in p.var('test_plan')}"], ["Mae'n dal y fersiwn sy'n gwrthod 12", "It catches the version that refuses 12", "good = lambda t: t.isdigit() and 12 <= int(t) <= 17\ndef safe(f, t):\n    try:\n        return bool(f(str(t)))\n    except Exception:\n        return \"crash\"\ndef catches(bad):\n    plan = p.var('test_plan')\n    if not all(safe(good, r[1]) == r[2] for r in plan):\n        raise CheckFail('expected results')\n    return any(safe(bad, r[1]) != r[2] for r in plan)\nok = catches(lambda t: t.isdigit() and 12 < int(t) <= 17)"], ["Mae'n dal y fersiwn sy'n gwrthod 17", "It catches the version that refuses 17", "good = lambda t: t.isdigit() and 12 <= int(t) <= 17\ndef safe(f, t):\n    try:\n        return bool(f(str(t)))\n    except Exception:\n        return \"crash\"\ndef catches(bad):\n    plan = p.var('test_plan')\n    if not all(safe(good, r[1]) == r[2] for r in plan):\n        raise CheckFail('expected results')\n    return any(safe(bad, r[1]) != r[2] for r in plan)\nok = catches(lambda t: t.isdigit() and 12 <= int(t) < 17)"], ["Mae'n dal y fersiwn sy'n derbyn pobl hŷn", "It catches the version that accepts older people", "good = lambda t: t.isdigit() and 12 <= int(t) <= 17\ndef safe(f, t):\n    try:\n        return bool(f(str(t)))\n    except Exception:\n        return \"crash\"\ndef catches(bad):\n    plan = p.var('test_plan')\n    if not all(safe(good, r[1]) == r[2] for r in plan):\n        raise CheckFail('expected results')\n    return any(safe(bad, r[1]) != r[2] for r in plan)\nok = catches(lambda t: t.isdigit() and int(t) >= 12)"], ["Mae'n dal y fersiwn sy'n chwalu gyda thestun", "It catches the version that crashes with text", "good = lambda t: t.isdigit() and 12 <= int(t) <= 17\ndef safe(f, t):\n    try:\n        return bool(f(str(t)))\n    except Exception:\n        return \"crash\"\ndef catches(bad):\n    plan = p.var('test_plan')\n    if not all(safe(good, r[1]) == r[2] for r in plan):\n        raise CheckFail('expected results')\n    return any(safe(bad, r[1]) != r[2] for r in plan)\nok = catches(lambda t: 12 <= int(t) <= 17)"]], "hint": ["Data eithafol yw'r gwerthoedd dilys ar yr ymyl: 12 ac 17. Data gwallus yw gwerthoedd y dylid eu gwrthod, gan gynnwys testun.", "Extreme data is the valid values at the edge: 12 and 17. Erroneous data is values that should be refused, including text."]},
+{"id": "13b", "kind": "written", "spec": "2.4.1", "title": ["Esbonio canlyniadau profion", "Explain test results"], "brief": ["<p>Mae rhaglen yn rhoi gostyngiad i grwpiau o <b>10 neu fwy<\/b>. Dyma'r canlyniadau:<\/p>\n<table><tr><th>Prawf<\/th><th>Data<\/th><th>Disgwyliedig<\/th><th>Gwirioneddol<\/th><\/tr><tr><td>1<\/td><td>15<\/td><td>Gostyngiad<\/td><td>Gostyngiad<\/td><\/tr><tr><td>2<\/td><td>10<\/td><td>Gostyngiad<\/td><td>Dim gostyngiad<\/td><\/tr><tr><td>3<\/td><td>9<\/td><td>Dim gostyngiad<\/td><td>Dim gostyngiad<\/td><\/tr><tr><td>4<\/td><td>ten<\/td><td>Neges gwall<\/td><td>Mae'r rhaglen yn chwalu<\/td><\/tr><\/table>\n<p>Y llinell o god yw <code>if int(people) &gt; 10:<\/code>. Esboniwch beth mae'r profion yn ei ddangos a sut dylai'r rhaglenwyr ddefnyddio'r canlyniadau i wella'r cod.<\/p>", "<p>A program gives a discount to groups of <b>10 or more<\/b>. Here are the results:<\/p>\n<table><tr><th>Test<\/th><th>Data<\/th><th>Expected<\/th><th>Actual<\/th><\/tr><tr><td>1<\/td><td>15<\/td><td>Discount<\/td><td>Discount<\/td><\/tr><tr><td>2<\/td><td>10<\/td><td>Discount<\/td><td>No discount<\/td><\/tr><tr><td>3<\/td><td>9<\/td><td>No discount<\/td><td>No discount<\/td><\/tr><tr><td>4<\/td><td>ten<\/td><td>Error message<\/td><td>Program crashes<\/td><\/tr><\/table>\n<p>The line of code is <code>if int(people) &gt; 10:<\/code>. Explain what the tests show and how the programmers should use the results to improve the code.<\/p>"], "starter": "", "hint": ["Soniwch am brawf penodol, y rheswm yn y cod, a'r newid sydd ei angen.", "Mention a specific test, the reason in the code, and the change needed."], "points": [["Mae prawf 2 yn methu; mae 10 yn ddata eithafol", "Test 2 fails; 10 is extreme data"], ["Y rheswm: mae > yn eithrio 10", "The reason: > leaves out 10"], ["Y newid: defnyddio >= (neu > 9)", "The change: use >= (or > 9)"], ["Mae prawf 4 yn methu; ni all int() drosi testun, felly runtime error", "Test 4 fails; int() can't convert text, so there is a runtime error"], ["Y newid: gwirio gyda isdigit() neu try/except cyn trosi, a dangos neges", "The change: check with isdigit() or try/except before converting, and show a message"], ["Ailredeg pob prawf ar ôl y newidiadau, gan gynnwys y rhai a basiodd", "Re-run every test after the changes, including those that passed"]]},
+{"id": "14a", "kind": "written", "spec": "2.3.1", "title": ["Anodi cod", "Annotate code"], "brief": ["<p>Ychwanegwch bedwar sylw at y cod hwn, un ym mhob man sydd wedi'i farcio â <code>#<\/code>. Mae sylw da yn dweud <b>beth<\/b> mae'r cod yn ei wneud a <b>pham<\/b>. Nid yw \"yn agor ffeil\" yn ddigon.<\/p>", "<p>Add four comments to this code, one at each place marked with <code>#<\/code>. A good comment says <b>what<\/b> the code does and <b>why<\/b>. \"Opens a file\" isn't enough.<\/p>"], "starter": "# 1:\ndef load_scores():\n    # 2:\n    score_file = open(\"scores.txt\", \"r\")\n    lines = score_file.read().splitlines()\n    score_file.close()\n    scores = []\n    for line in lines:\n        # 3:\n        parts = line.split(\",\")\n        scores.append([int(parts[1]), parts[0]])\n    # 4:\n    scores.sort(reverse=True)\n    return scores[:3]\n", "hint": ["Ar gyfer 4: beth fyddai'n digwydd heb <code>reverse=True<\/code>?", "For 4: what would happen without <code>reverse=True<\/code>?"], "mono": true, "points": [["1: pwrpas y swyddogaeth: dychwelyd y tri sgôr uchaf o'r ffeil", "1: the purpose of the function: returns the top three scores from the file"], ["2: yn agor y ffeil yn y modd darllen, felly nid yw'r data'n newid", "2: opens the file in read mode, so the data isn't changed"], ["3: yn rhannu'r llinell wrth y coma i wahanu'r enw a'r sgôr", "3: splits the line at the comma to separate the name and the score"], ["3 neu wedyn: yn trosi'r sgôr yn integer fel ei fod yn cael ei drefnu fel rhif", "3 or after: converts the score to an integer so it sorts as a number"], ["4: yn trefnu o'r uchaf i'r isaf fel bod y sgorau gorau'n dod gyntaf", "4: sorts from highest to lowest so the best scores come first"], ["Mae'r sylwadau'n esbonio pam, nid beth yn unig", "The comments explain why, not only what"]]},
+{"id": "14b", "kind": "code", "spec": "2.4.2", "title": ["Mae'r gofynion yn newid", "The requirements change"], "brief": ["<p>Mae'r swyddogaeth llogi beiciau hon yn gweithio. Mae'r busnes nawr eisiau tri newid. Mireiniwch (refine) y cod heb ddechrau eto:<\/p>\n<ol><li>Mae'r pris yr awr yn codi o £6 i <b>£7<\/b>.<\/li><li>Ni fydd neb yn talu mwy na <b>£30<\/b> y dydd am feic.<\/li>\n<li>Mae paramedr newydd <code>helmet<\/code>, sy'n <code>False<\/code> yn ddiofyn. Os yw'n <code>True<\/code>, ychwanegwch £2 <b>ar ôl<\/b> yr uchafswm.<\/li><\/ol><p>Ni ddylai unrhyw rif gael ei deipio y tu mewn i'r swyddogaeth: defnyddiwch gysonion.<\/p>", "<p>This bike hire function works. The business now wants three changes. Refine the code without starting again:<\/p>\n<ol><li>The price per hour goes up from £6 to <b>£7<\/b>.<\/li><li>Nobody pays more than <b>£30<\/b> a day for a bike.<\/li>\n<li>There is a new parameter <code>helmet<\/code>, which is <code>False<\/code> by default. If it is <code>True<\/code>, add £2 <b>after<\/b> the maximum.<\/li><\/ol><p>No numbers should be typed inside the function: use constants.<\/p>"], "starter": "def hire_cost(hours):\n    return hours * 6\n\n\nprint(hire_cost(3))\n", "checks": [["3 awr → 21", "3 hours → 21", "p.fn('hire_cost')(3) == 21"], ["8 awr → 30 (yr uchafswm)", "8 hours → 30 (the maximum)", "p.fn('hire_cost')(8) == 30"], ["3 awr gyda helmed → 23", "3 hours with a helmet → 23", "p.fn('hire_cost')(3, True) == 23 and p.fn('hire_cost')(3, helmet=True) == 23"], ["8 awr gyda helmed → 32", "8 hours with a helmet → 32", "p.fn('hire_cost')(8, True) == 32"], ["Mae 7, 30 a 2 mewn cysonion", "7, 30 and 2 are in constants", "all(re.search(r'^[A-Z][A-Z_]+ *= *' + n + r'\\b', p.src, re.M) for n in ('7', '30', '2'))"]], "hint": ["Profwch ar ôl pob newid. Rhaid i'r uchafswm gael ei gymhwyso cyn ychwanegu'r helmed.", "Test after each change. The maximum must be applied before the helmet is added."]},
+{"id": "15a", "kind": "code", "spec": "2.2–2.4", "title": ["Tasg arholiad: ffenestr newydd", "Exam-style: a new window"], "brief": ["<p><b>Tua 35 munud, heb gymorth.<\/b> Mae campfa'n cadw aelodau yn <code>members.txt<\/code> fel <code>id,name,type<\/code>. Crëwch ffenestr <code>Add Member<\/code> gyda:<\/p>\n<ul><li>tri label a thri Entry: rhif aelod, enw llawn, math o aelodaeth (yn y drefn honno)<\/li><li>botwm <code>Save<\/code> sy'n ychwanegu'r cofnod at y ffeil ac yn dangos <code>Member saved<\/code><\/li>\n<li>dilysu: rhaid i'r rhif aelod fod yn <b>M a thri digid<\/b>, ac ni all yr enw fod yn wag. Fel arall dangoswch neges sy'n cynnwys <code>Error<\/code><\/li>\n<li>gwiriad nad yw'r rhif aelod <b>yn y ffeil yn barod<\/b><\/li><li>botwm <code>Count<\/code> sy'n dangos <code>Members: 2<\/code>, neu'r nifer cywir ar y pryd<\/li><li>o leiaf pedwar sylw defnyddiol.<\/li><\/ul>", "<p><b>About 35 minutes, with no help.<\/b> A gym keeps its members in <code>members.txt<\/code> as <code>id,name,type<\/code>. Create an <code>Add Member<\/code> window with:<\/p>\n<ul><li>three labels and three Entry boxes: member ID, full name, membership type (in that order)<\/li><li>a <code>Save<\/code> button that adds the record to the file and shows <code>Member saved<\/code><\/li>\n<li>validation: the member ID must be <b>M and three digits<\/b>, and the name can't be empty. Otherwise show a message containing <code>Error<\/code><\/li>\n<li>a check that the member ID isn't <b>already in the file<\/b><\/li><li>a <code>Count<\/code> button that shows <code>Members: 2<\/code>, or whatever number is correct at the time<\/li><li>at least four useful comments.<\/li><\/ul>"], "starter": "import tkinter as tk\n", "files": {"members.txt": "M001,Nia Rees,Junior\nM002,Tom Hall,Adult\n"}, "checks": [["Mae'r ffenestr Add Member yn agor", "The Add Member window opens", "'Add Member' in p.gui().titles"], ["Tri Entry a thri label", "Three Entry boxes and three labels", "g = p.gui()\nok = len(g.entries) == 3 and len([t for t in g.labels if t.strip()]) >= 3"], ["Mae Save yn ychwanegu'r cofnod", "Save adds the record", "g = p.gui()\ng.fill('M003', 'Ela Wyn', 'Junior')\ng.click('Save')\nok = p.read('members.txt').splitlines()[-1] == 'M003,Ela Wyn,Junior' and len(p.read('members.txt').splitlines()) == 3"], ["Mae 'Member saved' yn ymddangos", "'Member saved' appears", "g = p.gui()\ng.fill('M003', 'Ela Wyn', 'Junior')\ng.click('Save')\nok = 'member saved' in g.said.lower()"], ["Mae X003, M03 ac M0A3 yn cael eu gwrthod", "X003, M03 and M0A3 are refused", "ok = True\nfor bad in ('X003', 'M03', 'M0A3'):\n    g = p.gui()\n    g.fill(bad, 'Ela Wyn', 'Junior')\n    g.click('Save')\n    ok = ok and 'error' in g.said.lower() and len(p.read('members.txt').splitlines()) == 2"], ["Mae enw gwag yn cael ei wrthod", "An empty name is refused", "g = p.gui()\ng.fill('M003', '', 'Junior')\ng.click('Save')\nok = 'error' in g.said.lower() and len(p.read('members.txt').splitlines()) == 2"], ["Mae rhif sydd yn y ffeil yn barod yn cael ei wrthod", "An ID already in the file is refused", "g = p.gui()\ng.fill('M002', 'Ela Wyn', 'Junior')\ng.click('Save')\nok = 'error' in g.said.lower() and len(p.read('members.txt').splitlines()) == 2"], ["Mae Count yn dangos 2, yna 3 ar ôl cadw", "Count shows 2, then 3 after saving", "g = p.gui()\ng.click('Count')\na = 'Members: 2' in g.said\ng.fill('M003', 'Ela Wyn', 'Junior')\ng.click('Save')\ng.click('Count')\nok = a and 'Members: 3' in g.said"], ["O leiaf pedwar sylw defnyddiol", "At least four useful comments", "len([c for c in p.comments() if len(c) > 9]) >= 4"]], "hint": ["Marciau hawdd yn gyntaf: ffenestr, teitl, labeli, blychau. Yna Save, ac yn olaf y dilysu.", "Easy marks first: window, title, labels, boxes. Then Save, and the validation last."]},
+{"id": "15b", "kind": "written", "spec": "2.4.2", "title": ["Tasg arholiad: gwerthuso", "Exam-style: evaluate"], "brief": ["<p>Edrychwch ar eich ateb i <b>Tasg arholiad: ffenestr newydd<\/b>. Gwerthuswch y rhaglen (6 marc). Dylech drafod:<\/p>\n<ul><li>pa mor dda mae'n bodloni'r gofynion<\/li><li>dau welliant a wnaethoch wrth ddatblygu, a'u heffaith<\/li><li>beth allai gael ei wella eto, a pham.<\/li><\/ul>", "<p>Look at your answer to <b>Exam-style: a new window<\/b>. Evaluate the program (6 marks). You should discuss:<\/p>\n<ul><li>how well it meets the requirements<\/li><li>two improvements you made during development, and their effect<\/li><li>what could still be improved, and why.<\/li><\/ul>"], "starter": "", "hint": ["Ar gyfer pob pwynt: beth, pam, a beth oedd yr effaith.", "For each point: what, why, and what the effect was."], "points": [["Yn cyfeirio at ofyniad penodol ac yn dweud a gafodd ei fodloni", "Refers to a specific requirement and says whether it was met"], ["Yn rhoi tystiolaeth, e.e. canlyniad prawf neu enw swyddogaeth", "Gives evidence, e.g. a test result or the name of a function"], ["Yn esbonio gwelliant cyntaf a'i effaith", "Explains a first improvement and its effect"], ["Yn esbonio ail welliant a'i effaith", "Explains a second improvement and its effect"], ["Yn awgrymu gwelliant pellach gyda rheswm", "Suggests a further improvement with a reason"], ["Ateb strwythuredig gyda therminoleg gywir", "A structured answer with correct terminology"]]},
+{"id": "16a", "kind": "code", "spec": "2.3.1, 2.4.2", "title": ["Gwallau rhesymeg yn unig", "Logic errors only"], "brief": ["<p>Mae'r rhaglen hon yn rhedeg heb neges gwall, ond mae'r atebion yn anghywir. Mae'n dadansoddi tymereddau. Dewch o hyd i'r <b>pedwar gwall rhesymeg<\/b>.<\/p>\n<ul><li><code>average<\/code>: y cymedr i 1 lle degol<\/li><li><code>coldest<\/code>: y tymheredd isaf<\/li><li><code>frosty_days<\/code>: sawl diwrnod sydd ar neu o dan 0<\/li><\/ul>\n<p>Defnyddiwch y botwm <b>Olrhain<\/b> i weld gwerth pob newidyn.<\/p>", "<p>This program runs with no error message, but its answers are wrong. It analyses temperatures. Find the <b>four logic errors<\/b>.<\/p>\n<ul><li><code>average<\/code>: the mean to 1 decimal place<\/li><li><code>coldest<\/code>: the lowest temperature<\/li><li><code>frosty_days<\/code>: how many days are at or below 0<\/li><\/ul>\n<p>Use the <b>Trace<\/b> button to see the value of each variable.<\/p>"], "starter": "def average(temps):\n    total = 0\n    for i in range(1, len(temps)):\n        total = total + temps[i]\n    return round(total / len(temps), 1)\n\n\ndef coldest(temps):\n    lowest = 0\n    for temp in temps:\n        if temp < lowest:\n            lowest = temp\n    return lowest\n\n\ndef frosty_days(temps):\n    count = 0\n    for temp in temps:\n        if temp < 0:\n            count = count + 1\n            return count\n\n\nweek = [4, 0, -2, 5, 3, -1, 6]\nprint(average(week))\nprint(coldest(week))\nprint(frosty_days(week))\n", "checks": [["average([4, 0, -2, 5, 3, -1, 6]) → 2.1", "average([4, 0, -2, 5, 3, -1, 6]) → 2.1", "p.fn('average')([4, 0, -2, 5, 3, -1, 6]) == 2.1"], ["coldest([8, 5, 9]) → 5", "coldest([8, 5, 9]) → 5", "p.fn('coldest')([8, 5, 9]) == 5 and p.fn('coldest')([3, -4, 1]) == -4"], ["frosty_days yn cyfrif pob diwrnod: [-1, -2, -3] → 3", "frosty_days counts every day: [-1, -2, -3] → 3", "p.fn('frosty_days')([-1, -2, -3]) == 3"], ["Mae 0 yn cyfrif fel rhewllyd: [0, 5] → 1", "0 counts as frosty: [0, 5] → 1", "p.fn('frosty_days')([0, 5]) == 1"], ["Mae wythnos gynnes yn rhoi 0, nid None", "A warm week gives 0, not None", "p.fn('frosty_days')([5, 6]) == 0"]], "hint": ["Edrychwch ar ble mae'r ddolen yn dechrau, gwerth cychwynnol <code>lowest<\/code>, y gweithredydd cymharu, a mewnoliad <code>return<\/code>.", "Look at where the loop starts, the starting value of <code>lowest<\/code>, the comparison operator, and the indentation of <code>return<\/code>."]},
+{"id": "16b", "kind": "code", "spec": "2.2–2.4", "title": ["Her olaf: benthyca offer", "Final challenge: equipment loans"], "brief": ["<p>Mae clwb ffilm yn benthyca offer. Mae <code>loans.txt<\/code> yn storio <code>item,borrower<\/code>; mae enw gwag yn golygu bod yr eitem ar gael. Adeiladwch y rhaglen gyfan:<\/p>\n<ul><li><code>load_loans()<\/code> yn dychwelyd geiriadur, e.e. <code>{\"camera\": \"Nia\", \"tripod\": \"\", \"microphone\": \"\"}<\/code><\/li><li><code>save_loans(loans)<\/code> yn ysgrifennu'r geiriadur yn ôl yn yr un fformat<\/li>\n<li>ffenestr <code>Equipment Loans<\/code> gyda dau Entry (eitem, yna enw) a botymau <code>Borrow<\/code> a <code>Return<\/code><\/li>\n<li>negeseuon: <code>Loan saved<\/code>, <code>Returned<\/code>, neu un sy'n cynnwys <code>Error<\/code> os nad yw'r eitem yn bod, os yw hi eisoes ar fenthyg, neu os yw'r enw'n wag wrth fenthyca.<\/li><\/ul>", "<p>A film club lends out equipment. <code>loans.txt<\/code> stores <code>item,borrower<\/code>; an empty name means the item is available. Build the whole program:<\/p>\n<ul><li><code>load_loans()<\/code> returns a dictionary, e.g. <code>{\"camera\": \"Nia\", \"tripod\": \"\", \"microphone\": \"\"}<\/code><\/li><li><code>save_loans(loans)<\/code> writes the dictionary back in the same format<\/li>\n<li>an <code>Equipment Loans<\/code> window with two Entry boxes (item, then name) and <code>Borrow<\/code> and <code>Return<\/code> buttons<\/li>\n<li>messages: <code>Loan saved<\/code>, <code>Returned<\/code>, or one containing <code>Error<\/code> if the item doesn't exist, is already on loan, or the name is empty when borrowing.<\/li><\/ul>"], "starter": "import tkinter as tk\n", "files": {"loans.txt": "camera,Nia\ntripod,\nmicrophone,\n"}, "checks": [["load_loans yn dychwelyd y geiriadur cywir", "load_loans returns the correct dictionary", "p.fn('load_loans')() == {'camera': 'Nia', 'tripod': '', 'microphone': ''}"], ["Mae save_loans yn cadw'r un fformat", "save_loans keeps the same format", "f, s = p.fn('load_loans'), p.fn('save_loans')\ns({'camera': '', 'lamp': 'Jac'})\nok = p.read('loans.txt').splitlines() == ['camera,', 'lamp,Jac'] and f() == {'camera': '', 'lamp': 'Jac'}"], ["Mae Borrow yn cadw'r enw yn y ffeil", "Borrow saves the name in the file", "g = p.gui()\ng.fill('tripod', 'Owen')\ng.click('Borrow')\nok = 'tripod,Owen' in p.read('loans.txt').splitlines() and 'loan saved' in g.said.lower() and 'camera,Nia' in p.read('loans.txt')"], ["Mae eitem sydd ar fenthyg yn cael ei gwrthod", "An item already on loan is refused", "g = p.gui()\ng.fill('camera', 'Owen')\ng.click('Borrow')\nok = 'error' in g.said.lower() and 'camera,Nia' in p.read('loans.txt')"], ["Mae eitem anhysbys ac enw gwag yn rhoi Error", "An unknown item and an empty name give Error", "g = p.gui()\ng.fill('drone', 'Owen')\ng.click('Borrow')\na = 'error' in g.said.lower()\ng = p.gui()\ng.fill('tripod', '')\ng.click('Borrow')\nok = a and 'error' in g.said.lower() and 'drone' not in p.read('loans.txt')"], ["Mae Return yn gwneud yr eitem ar gael eto", "Return makes the item available again", "g = p.gui()\ng.fill('camera', '')\ng.click('Return')\nok = 'camera,' in p.read('loans.txt').splitlines() and 'returned' in g.said.lower()"]], "hint": ["Ysgrifennwch a phrofwch <code>load_loans()<\/code> a <code>save_loans()<\/code> cyn cyffwrdd â Tkinter.", "Write and test <code>load_loans()<\/code> and <code>save_loans()<\/code> before touching Tkinter."]}
+];
+const WEEKS = [
+[1, "2027-01-04", ["Newidynnau a rhifyddeg", "Variables and arithmetic"]],
+[2, "2027-01-11", ["Detholiad ac olrhain", "Selection and tracing"]],
+[3, "2027-01-18", ["Dolenni a dilysu", "Loops and validation"]],
+[4, "2027-01-25", ["Swyddogaethau", "Functions"]],
+[5, "2027-02-01", ["Trin strings", "String handling"]],
+[6, "2027-02-15", ["Rhestri a chwilio", "Lists and searching"]],
+[7, "2027-02-22", ["Geiriaduron a tuples", "Dictionaries and tuples"]],
+[8, "2027-03-01", ["Ffeiliau", "Files"]],
+[9, "2027-03-08", ["Tkinter: y ffenestr gyntaf", "Tkinter: first window"]],
+[10, "2027-03-15", ["Tkinter: ffurflenni", "Tkinter: forms"]],
+[11, "2027-04-05", ["Mewngofnodi", "Logging in"]],
+[12, "2027-04-12", ["Dylunio mewn pseudocode", "Design in pseudocode"]],
+[13, "2027-04-19", ["Profi", "Testing"]],
+[14, "2027-04-26", ["Anodi a mireinio", "Annotating and refining"]],
+[15, "2027-05-03", ["Tasg arholiad", "Exam-style task"]],
+[16, "2027-05-10", ["Dadfygio a her olaf", "Debugging and final challenge"]]
+];
+const PLAY = {id:'play', kind:'code', files:{}, checks:[], spec:'', starter:`import tkinter as tk
+
+window = tk.Tk()
+window.title("Helo / Hello")
+
+
+def greet_clicked():
+    greeting.config(text=f"Shwmae, {name_box.get()}!")
+
+
+tk.Label(window, text="Name").grid(row=0, column=0)
+name_box = tk.Entry(window)
+name_box.grid(row=0, column=1)
+greet_button = tk.Button(window, text="Greet", command=greet_clicked)
+greet_button.grid(row=1, column=0)
+greeting = tk.Label(window, text="", font=("Arial", 16))
+greeting.grid(row=1, column=1)
+
+window.mainloop()
+`, title:['Maes chwarae','Playground'], hint:null,
+ brief:['<p>Rhowch gynnig ar unrhyw syniad yma. Mae Python go iawn yn rhedeg yn eich porwr: gallwch agor ffenestri Tkinter, gofyn am fewnbwn a chadw ffeiliau testun. Does dim gwiriadau.</p>',
+ '<p>Try out any idea here. Real Python runs in your browser: you can open Tkinter windows, ask for input and save text files. There are no checks.</p>']};
+
+const S_ = {
+title:['Gweithdy Uned 2','Unit 2 Workshop'], play:['Maes chwarae','Playground'], summary:['Copïo fy nghynnydd','Copy my progress'],
+run:['Rhedeg','Run'], check:['Gwirio','Check'], trace:['Olrhain','Trace'], copy:['Copïo','Copy'], reset:['Ailosod','Reset'],
+tout:['Allbwn','Output'], tres:['Gwiriadau','Checks'], tfiles:['Ffeiliau','Files'], ttr:['Olrhain','Trace'],
+queue:['Mewnbwn y rhaglen, wedi\'i wahanu â / (nid yw\'r porwr hwn yn gallu oedi am fewnbwn)','Program input, separated by / (this browser can\'t pause for input)'],
+foot1:['Mae eich cod a\'ch cynnydd yn cael eu cadw ar y ddyfais hon yn unig, yn y porwr hwn. Does dim yn cael ei anfon at neb.','Your code and progress are kept only on this device, in this browser. Nothing is sent to anyone.'],
+foot2:['Tasgau ymarfer gwreiddiol ar gyfer TGAU Cyfrifiadureg CBAC, Uned 2. Nid ydynt yn ddeunydd swyddogol CBAC. Yn yr arholiad byddwch yn defnyddio IDLE, felly ymarferwch yno hefyd.','Original practice tasks for WJEC GCSE Computer Science, Unit 2. They are not official WJEC material. You will use IDLE in the exam, so practise there too.'],
+week:['Wythnos','Week'], hint:['Dangos awgrym','Show a hint'], spec:['Manyleb','Specification'], marks:['marc','marks'],
+load:['Python yn llwytho (tua 12 MB y tro cyntaf)…','Loading Python (about 12 MB the first time)…'], noload:['Methu llwytho Python. Gwiriwch y cysylltiad, neu gofynnwch i\'ch athro am help os yw\'n digwydd eto.','Python couldn\'t load. Check the connection, and ask your teacher for help if it happens again.'],
+busy:['Yn rhedeg…','Running…'], ended:['Rhaglen wedi gorffen.','Program finished.'], winopen:['Mae\'r ffenestr ar agor uchod.','The window is open above.'],
+nofiles:['Dim ffeiliau ar gyfer y dasg hon eto.','No files for this task yet.'], nochecks:['Pwyswch Gwirio i weld pa ofynion sydd wedi\'u bodloni.','Press Check to see which requirements are met.'],
+notrace:['Pwyswch Olrhain i redeg y rhaglen a gweld pob newid yng ngwerth pob newidyn.','Press Trace to run the program and see every change in the value of each variable.'],
+step:['Cam','Step'], line:['Llinell','Line'], change:['Newid','Change'], infn:['yn','in'],
+all:['Da iawn, mae pob gofyniad wedi\'i fodloni.','Well done, every requirement is met.'], some:['Edrychwch ar y gofyniad cyntaf sydd heb ei fodloni.','Look at the first requirement that isn\'t met.'],
+copied:['Wedi\'i gopïo','Copied'], nocopy:['Methu copïo. Dewiswch y testun a phwyso Ctrl+C.','Couldn\'t copy. Select the text and press Ctrl+C.'],
+sure:['Pwyswch eto i ailosod y cod a\'r ffeiliau','Press again to reset the code and files'],
+points:['Dangos y pwyntiau marcio','Show the marking points'], write:['Ysgrifennwch eich ateb yn gyntaf.','Write your answer first.'], self:['Ticiwch bob pwynt sydd yn eich ateb. Byddwch yn onest: rhaid i\'r pwynt fod yn glir i rywun arall.','Tick each point that is in your answer. Be honest: the point must be clear to someone else.'], your:['Eich ateb','Your answer'],
+checktr:['Gwirio\'r tabl','Check the table'], start:['Cychwyn','Start'], days:['diwrnod tan yr arholiad, 19 Mai','days until the exam, 19 May'], today:['Mae\'r arholiad heddiw. Pob lwc!','The exam is today. Good luck!'], after:['Mae arholiad 19 Mai wedi bod.','The 19 May exam has taken place.'],
+close:['Cau','Close'], yes:['Ie','Yes'], no:['Na','No'], ok:['Iawn','OK'], cancel:['Canslo','Cancel'], retry:['Eto','Retry'], exam:['Arholiad<br>19 Mai','Exam<br>19 May']
+};
+const ERR = {
+SyntaxError:['Nid yw Python yn deall y llinell hon. Chwiliwch am golon, cromfach neu ddyfynnod sydd ar goll, yma neu ar y llinell cynt.','Python can\'t understand this line. Look for a missing colon, bracket or quote, here or on the line before.'],
+IndentationError:['Mae\'r mewnoliad yn anghywir. Dylai cod y tu mewn i if, dolen neu swyddogaeth fod 4 bwlch i mewn.','The indentation is wrong. Code inside an if, loop or function should be 4 spaces in.'],
+NameError:['Nid yw Python yn adnabod yr enw hwn. Gwiriwch y sillafu a\'r priflythrennau, ac a yw\'r newidyn wedi\'i greu yn gyntaf.','Python doesn\'t know this name. Check the spelling and capitals, and that the variable is created first.'],
+UnboundLocalError:['Mae\'r newidyn yn cael ei newid y tu mewn i\'r swyddogaeth cyn cael gwerth yno. Efallai fod angen global, neu ei basio fel paramedr.','The variable is changed inside the function before it has a value there. You may need global, or to pass it as a parameter.'],
+TypeError:['Mathau data anghywir gyda\'i gilydd, neu nifer anghywir o baramedrau. Cofiwch fod input() ac Entry.get() yn rhoi string.','The wrong data types together, or the wrong number of parameters. Remember that input() and Entry.get() give a string.'],
+ValueError:['Mae\'r math yn gywir ond nid y gwerth. Er enghraifft, ni all int() drosi "ten" na blwch gwag.','The type is right but the value isn\'t. For example, int() can\'t convert "ten" or an empty box.'],
+IndexError:['Nid oes eitem yn y safle hwn. Mae mynegai\'n dechrau ar 0 ac yn gorffen ar len - 1.','There is no item at this position. An index starts at 0 and ends at len - 1.'],
+KeyError:['Nid yw\'r allwedd hon yn y geiriadur. Gwiriwch gydag "in" yn gyntaf.','This key isn\'t in the dictionary. Check with "in" first.'],
+ZeroDivisionError:['Ni ellir rhannu â 0. Gwiriwch y gwerth cyn rhannu.','You can\'t divide by 0. Check the value before dividing.'],
+FileNotFoundError:['Nid yw\'r ffeil yn bod. Gwiriwch yr enw yn y tab Ffeiliau.','The file doesn\'t exist. Check its name in the Files tab.'],
+AttributeError:['Nid oes gan y gwerth hwn y nodwedd honno. Os yw\'n dweud NoneType, efallai fod grid() neu pack() ar yr un llinell â\'r teclyn.','This value has no such feature. If it says NoneType, grid() or pack() may be on the same line as the widget.'],
+TclError:['Problem gyda Tkinter. Gwiriwch enw\'r opsiwn, peidiwch â chymysgu grid a pack yn yr un ffenestr, a pheidiwch â defnyddio teclyn ar ôl cau ei ffenestr.','A Tkinter problem. Check the option name, don\'t mix grid and pack in one window, and don\'t use a widget after its window has closed.'],
+LoopStop:['Mae\'r ddolen wedi rhedeg filoedd o weithiau, felly cafodd ei stopio. A oes rhywbeth y tu mewn iddi yn newid yr amod?','The loop ran thousands of times, so it was stopped. Does something inside it change the condition?'],
+NeedInput:['Gofynnodd y rhaglen am fwy o fewnbwn nag a roddwyd.','The program asked for more input than it was given.'],
+Missing:['Ni ddaeth y gwiriad o hyd i hyn:','The check couldn\'t find this:'],
+other:['Stopiodd y rhaglen oherwydd gwall.','The program stopped because of an error.']
+};
+
+// ---------------------------------------------------------------- state
+const $ = id => document.getElementById(id);
+const KEY = 'gweithdy-uned2';
+let D = {lang:0, code:{}, best:{}, text:{}, ticks:{}, cells:{}};
+try { D = {...D, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch (e) {}
+const hot = window.claude?.hot;
+if (hot?.data?.code) D = {...D, ...hot.data};
+hot?.snapshot?.(() => D);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
+const L = pair => pair[D.lang];
+const t = key => L(S_[key]);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const byId = id => id === 'play' ? PLAY : TASKS.find(x => x.id === id);
+const total = x => x.kind === 'code' ? x.checks.length : x.kind === 'trace' ? x.rows.length + 1 : x.points.length;
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+let task = null;
+
+function toast(text) { $('toast').textContent = text; $('toast').hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').hidden = true, 2600); }
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast(t('copied')); } catch (e) { toast(t('nocopy')); } }
+
+// ---------------------------------------------------------------- editor
+let cm = null;
+if (window.CodeMirror) {
+  cm = CodeMirror.fromTextArea($('plain'), {mode:'python', lineNumbers:true, indentUnit:4, viewportMargin:50,
+    extraKeys:{Tab:c => c.somethingSelected() ? c.indentSelection('add') : c.replaceSelection('    '), 'Shift-Tab':c => c.indentSelection('subtract'),
+      'Ctrl-Enter':() => run(false), 'Cmd-Enter':() => run(false), F5:() => run(false), Esc:c => c.getInputField().blur()}});
+  cm.getInputField().setAttribute('aria-label', 'Python');
+  cm.on('change', () => edited());
+} else $('plain').addEventListener('input', () => edited());
+const getCode = () => cm ? cm.getValue() : $('plain').value;
+let quiet = false, marked = null;
+function setCode(text) { quiet = true; cm ? (cm.setValue(text), cm.clearHistory()) : $('plain').value = text; quiet = false; }
+function edited() { if (quiet || !task) return; D.code[task.id] = getCode(); unmark(); save(); }
+function unmark() { if (marked != null && cm) cm.removeLineClass(marked, 'background', 'badline'); marked = null; }
+function mark(line) { unmark(); if (cm && line) { marked = cm.addLineClass(line - 1, 'background', 'badline'); cm.scrollIntoView({line:line - 1, ch:0}, 80); } }
+
+// ---------------------------------------------------------------- drawing the page
+function steps() {
+  const now = task && task.id !== 'play' ? +task.id.slice(0, -1) : 0;
+  const box = $('steps');
+  box.innerHTML = WEEKS.map(([n]) => {
+    const mine = TASKS.filter(x => +x.id.slice(0, -1) === n), all = mine.reduce((s, x) => s + total(x), 0), got = mine.reduce((s, x) => s + (D.best[x.id] || 0), 0);
+    return `<button data-w="${n}" aria-current="${n === now}" aria-label="${t('week')} ${n}: ${got}/${all}" style="height:${48 + n * 5.6}px"><i style="height:${100 * got / all}%"></i><span>${n}</span></button>`;
+  }).join('') + `<b>${t('exam')}</b>`;
+  box.querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.w + 'a'));
+  const cur = box.querySelector('[aria-current=true]'); if (cur) box.scrollLeft = cur.offsetLeft - box.offsetLeft - box.clientWidth / 2;
+}
+function results(html) { $('p-res').innerHTML = html || `<p>${t('nochecks')}</p>`; }
+function tab(name) {
+  for (const k of ['out', 'res', 'files', 'tr']) { $('p-' + k).hidden = k !== name; $('t-' + k).setAttribute('aria-selected', k === name); }
+}
+for (const k of ['out', 'res', 'files', 'tr']) $('t-' + k).onclick = () => tab(k);
+function showFiles(files) {
+  const names = Object.keys(files), box = $('files'); box.textContent = '';
+  if (!names.length) box.append(el('p', '', t('nofiles')));
+  for (const n of names) box.append(el('b', '', n), el('pre', '', files[n]));
+}
+function show() {
+  document.documentElement.lang = D.lang ? 'en' : 'cy';
+  document.querySelectorAll('[data-t]').forEach(n => n.textContent = t(n.dataset.t));
+  $('lang').textContent = D.lang ? 'Cymraeg' : 'English';
+  const left = Math.round((day(EXAM) - today) / 864e5);
+  $('count').textContent = left > 0 ? `${left} ${t('days')}` : left === 0 ? t('today') : t('after');
+  steps();
+  const free = task.id === 'play', n = parseInt(task.id), w = WEEKS[n - 1], pair = $('pair');
+  $('wname').textContent = free ? L(task.title) : `${t('week')} ${n}: ${L(w[2])}`;
+  pair.innerHTML = '';
+  if (!free) for (const x of TASKS.filter(x => parseInt(x.id) === n)) {
+    const b = el('button', '', L(x.title) + ' '); b.setAttribute('aria-pressed', x === task);
+    b.append(el('small', '', `${D.best[x.id] || 0}/${total(x)}`)); b.onclick = () => go(x.id); pair.append(b);
+  }
+  const date = free ? '' : (d => d.getDate() + ' ' + (D.lang ? ['January','February','March','April','May'] : ['Ionawr','Chwefror','Mawrth','Ebrill','Mai'])[d.getMonth()])(day(w[1]));
+  $('brief').innerHTML = (free ? '' : `<h3>${L(task.title)}</h3><p class="meta">${total(task)} ${t('marks')} · ${t('spec')} ${task.spec} · ${date}</p>`) + L(task.brief) +
+    (task.hint ? `<p><button id="hintb" style="border:2px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 14px">${t('hint')}</button></p><p id="hint" hidden>${L(task.hint)}</p>` : '');
+  if (task.hint) $('hintb').onclick = () => { $('hint').hidden = false; $('hintb').parentNode.hidden = true; };
+  $('brief').querySelectorAll('table').forEach(x => { const d = el('div', 'scroll'); x.replaceWith(d); d.append(x); });
+  const code = task.kind === 'code';
+  $('tools').hidden = $('edit').hidden = !code; $('side').hidden = !code; $('written').hidden = task.kind !== 'written';
+  $('work').hidden = task.kind === 'written'; $('work').style.gridColumn = task.kind === 'trace' ? (innerWidth >= 680 ? 'auto/span 2' : '') : ''; $('tracetask').hidden = task.kind !== 'trace';
+  $('check').hidden = free; $('t-res').hidden = free;
+  if (task.kind === 'written') written();
+  if (task.kind === 'trace') traceTask();
+}
+async function go(id) {
+  await stop();
+  task = byId(id) || TASKS[0];
+  try { history.replaceState(null, '', '#' + task.id); } catch (e) {}
+  if (task.kind === 'code') { setCode(D.code[task.id] ?? task.starter); setTimeout(() => cm?.refresh(), 0); }
+  unmark(); clear(); results(''); $('p-tr').innerHTML = `<p>${t('notrace')}</p>`; showFiles(task.files || {}); tab('out'); show();
+  if (py && task.kind === 'code') py.engine.reset_files(task.id, JSON.stringify(task.files || {}));
+}
+function score(n) { if (n > (D.best[task.id] || 0)) { D.best[task.id] = n; } save(); }
+
+// ---------------------------------------------------------------- written and trace-table tasks
+function written() {
+  const box = $('written'), id = task.id, shown = D.ticks[id];
+  box.innerHTML = `<label for="answer" style="border:0;font-weight:600">${t('your')}</label><textarea id="answer" ${task.mono ? 'spellcheck="false" style="font-family:var(--mono);font-size:16px"' : ''}></textarea>
+    <div class="bar" style="margin-top:8px"><button class="chk" id="pts">${t('points')}</button><button id="cpy">${t('copy')}</button></div><div id="list"></div>`;
+  const a = $('answer'); a.value = D.text[id] ?? task.starter;
+  a.oninput = () => { D.text[id] = a.value; save(); };
+  $('cpy').onclick = () => copy(a.value);
+  const list = () => {
+    $('list').innerHTML = `<p>${t('self')}</p>` + task.points.map((p, i) => `<label><input type="checkbox" id="k${i}" ${D.ticks[id][i] ? 'checked' : ''}><span>${L(p)}</span></label>`).join('') + '<p class="score" id="sc"></p>';
+    const sum = () => $('sc').textContent = `${D.ticks[id].filter(Boolean).length} / ${task.points.length}`; sum();
+    task.points.forEach((p, i) => $('k' + i).onchange = e => { D.ticks[id][i] = e.target.checked; D.best[id] = D.ticks[id].filter(Boolean).length; save(); sum(); steps();
+      $('pair').querySelector('[aria-pressed=true] small').textContent = `${D.best[id]}/${total(task)}`; });
+  };
+  if (shown) list();
+  $('pts').onclick = () => { if (a.value.trim().length < task.starter.trim().length + 40) return toast(t('write')); D.ticks[id] ??= task.points.map(() => false); save(); list(); };
+}
+function traceTask() {
+  const box = $('tracetask'), id = task.id, c = D.cells[id] ??= {};
+  const cell = k => `<input id="c-${k}" aria-label="${k}" value="" autocomplete="off">`;
+  box.innerHTML = `<pre></pre><div class="scroll"><table><tr>${task.columns.map(x => `<th>${x}</th>`).join('')}</tr>${task.rows.map((r, i) => `<tr>${r.map((v, j) => `<td>${cell(i + '-' + j)}</td>`).join('')}</tr>`).join('')}</table></div>
+    <p><label for="c-end">${task.final[D.lang]}</label> <input id="c-end" style="min-height:44px;width:8em;border:2px solid var(--line);border-radius:4px;background:var(--bg);font-family:var(--mono);padding:0 8px"></p><div class="bar"><button class="chk" id="ctr">${t('checktr')}</button></div><p class="score" id="trs"></p>`;
+  box.querySelector('pre').textContent = task.code;
+  box.querySelectorAll('input').forEach(n => { n.value = c[n.id] || ''; n.oninput = () => { c[n.id] = n.value; n.classList.remove('good', 'badc'); save(); }; });
+  const norm = s => s.trim().replace(/[,\s]+/g, ' ');
+  $('ctr').onclick = () => {
+    let got = 0;
+    task.rows.forEach((r, i) => { let ok = true; r.forEach((v, j) => { const n = $(`c-${i}-${j}`), y = norm(n.value) === v; n.className = y ? 'good' : 'badc'; ok &&= y; }); got += ok; });
+    const y = norm($('c-end').value) === task.final[2]; $('c-end').className = y ? 'good' : 'badc'; got += y;
+    score(got); $('trs').textContent = `${got} / ${total(task)}`; steps();
+    $('pair').querySelector('[aria-pressed=true] small').textContent = `${D.best[id] || 0}/${total(task)}`;
+  };
+}
+
+// ---------------------------------------------------------------- output panel
+let pending = null, ended = null, aborted = false;
+function clear() { $('con').textContent = ''; $('screen').textContent = ''; $('oops').textContent = ''; }
+function out(text, kind) { const s = el('span', kind === 'err' ? 'err' : kind === 'typed' ? 'typed' : '', text); $('con').append(s); $('con').scrollTop = 1e9; }
+function oops(e) {
+  const box = el('div', 'oops'); const h = el('div'); h.append(el('b', '', e.type === 'LoopStop' || e.type === 'NeedInput' ? '' : e.type + ' '), e.line ? `${t('line')} ${e.line}` : ''); box.append(h);
+  box.append(el('div', '', L(ERR[e.type] || ERR.other))); if (e.text) box.append(el('code', '', e.text));
+  $('oops').append(box); mark(e.line);
+}
+const page = {
+  out, sleep:s => new Promise(r => setTimeout(r, s * 1000)),
+  ask:() => new Promise(done => {
+    if (aborted) return done(null);
+    const box = el('input'); box.setAttribute('aria-label', 'input'); box.autocomplete = 'off'; $('con').append(box); box.focus({preventScroll:true}); $('con').scrollTop = 1e9;
+    const finish = v => { pending = null; box.remove(); if (v != null) out(v + '\n', 'typed'); done(v); };
+    pending = () => finish(null); box.onkeydown = e => { if (e.key === 'Enter') finish(box.value); };
+  }),
+  queued:() => { const v = queue.shift(); if (v == null) return null; out(v + '\n', 'typed'); return v; },
+  dialog:(kind, title, text, buttons) => new Promise(done => {
+    const back = el('div', 'dlg'), d = el('div'); d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-label', title); d.append(el('h3', '', title), el('div', '', text)); back.append(d);
+    const finish = v => { pending = null; back.remove(); done(v); };
+    buttons.split(' ').forEach((b, i) => { const n = el('button', '', t(b)); n.onclick = () => finish(i === 0); d.append(n); if (!i) setTimeout(() => n.focus(), 0); });
+    pending = () => finish(false); document.body.append(back);
+  }),
+  untilClosed:() => new Promise(done => { ended = done; }),
+  closed:() => { const f = ended; ended = null; f?.(); },
+};
+let queue = [];
+
+// ---------------------------------------------------------------- Tkinter windows
+const W = new Map(), css = (n, k, v) => { if (v != null && v !== '') n.style[k] = v; };
+const colour = c => typeof c === 'string' ? c.replace(/\s+/g, '').replace(/^System.*/, '').replace(/^(\w*?)(gr[ae]y)(\d+)$/i, (m, a, b, n) => `rgb(${[1,1,1].map(() => Math.round(n * 2.55))})`) : '';
+const px = v => { const a = Array.isArray(v) ? v : [v, v]; return a.map(x => (parseFloat(x) || 0) + 'px'); };
+async function send(id, kind, value) {
+  if (!py) return;
+  const f = py.engine.page_event;
+  const r = JSON.parse(await (py.wait ? f.callPromising(id, kind, value) : f(id, kind, value)));
+  if (r.error) oops(r.error); if (r.files) showFiles(r.files);
+}
+const tkdraw = {
+  create(id, kind, parent) {
+    let n, box, w = {id, kind, parent, geo:null, kids:[], cols:{}, rows:{}, seq:W.size};
+    if (kind === 'window') {
+      n = el('div', 'win'); const cap = el('div', 'cap'), x = el('button', '', '×'); x.setAttribute('aria-label', t('close')); x.onclick = () => send(id, 'close', '');
+      cap.append(el('span'), x); box = el('div', 'body'); n.append(cap, box); $('screen').append(n); tab('out');
+    } else if (kind === 'frame') n = box = el('div');
+    else if (kind === 'labelframe') { n = el('fieldset'); n.append(el('legend')); box = el('div'); n.append(box); }
+    else if (kind === 'button') { n = el('button', 'b'); n.type = 'button'; n.onclick = () => send(id, 'click', ''); }
+    else if (kind === 'entry') { n = el('input', 'e'); n.autocomplete = 'off'; n.size = 20; n.oninput = () => send(id, 'input', n.value); }
+    else if (kind === 'spinbox') { n = el('input', 'e'); n.oninput = () => send(id, 'spin', n.value); }
+    else if (kind === 'text') { n = el('textarea', 'e'); n.oninput = () => send(id, 'input', n.value); }
+    else if (kind === 'checkbutton' || kind === 'radiobutton') { n = el('label'); const i = el('input'); i.type = kind === 'checkbutton' ? 'checkbox' : 'radio'; i.onclick = e => { e.preventDefault(); setTimeout(() => send(id, 'click', '')); }; n.append(i, el('span')); }
+    else if (kind === 'optionmenu') { n = el('select', 'b'); n.onchange = () => send(id, 'choose', n.value); }
+    else if (kind === 'listbox') { n = el('select', 'e'); n.size = 6; n.onchange = () => send(id, 'select', String(n.selectedIndex)); }
+    else if (kind === 'scale') { n = el('label'); const i = el('input'), o = el('span'); i.type = 'range'; i.oninput = () => { o.textContent = i.value; send(id, 'scale', i.value); }; n.append(o, i); }
+    else n = el('span');
+    n.dataset.tk = id; w.n = n; w.box = box; W.set(id, w);
+    if (parent) W.get(parent)?.kids.push(w);
+  },
+  update(id, json) {
+    const w = W.get(id); if (!w) return; const o = JSON.parse(json), n = w.n, k = w.kind, i = n.querySelector?.('input') || n;
+    const face = w.kind === 'window' ? w.box : n;
+    css(face, 'background', colour(o.bg)); css(face, 'color', colour(o.fg));
+    if (o.font) { const f = Array.isArray(o.font) ? o.font : String(o.font).split(' '); css(n, 'fontFamily', f[0]); if (parseInt(f[1])) n.style.fontSize = Math.round(Math.abs(parseInt(f[1])) * 1.33) + 'px'; const s = f.slice(2).join(' '); if (/bold/.test(s)) n.style.fontWeight = 700; if (/italic/.test(s)) n.style.fontStyle = 'italic'; if (/underline/.test(s)) n.style.textDecoration = 'underline'; }
+    if (o.relief && o.relief !== 'flat') n.style.border = `${o.bd || 1}px ${{sunken:'inset', raised:'outset', groove:'groove', ridge:'ridge', solid:'solid'}[o.relief]} #999`;
+    if (k === 'label' || k === 'button') { n.textContent = o.text ?? ''; n.style.whiteSpace = 'pre-wrap'; if (o.width) n.style.minWidth = o.width * .62 + 'em'; if (o.height > 1) n.style.minHeight = o.height * 1.4 + 'em'; if (o.wraplength) n.style.maxWidth = parseInt(o.wraplength) + 'px'; n.style.textAlign = o.justify || (/w/.test(o.anchor) ? 'left' : /e/.test(o.anchor || '') && o.anchor !== 'center' ? 'right' : 'center'); if (o.padx != null || o.pady != null) n.style.padding = `${parseInt(o.pady) || 0}px ${parseInt(o.padx) || 0}px`; n.disabled = o.state === 'disabled'; }
+    else if (k === 'entry' || k === 'spinbox' || k === 'text') {
+      if (n.value !== o.value) n.value = o.value; n.disabled = o.state === 'disabled'; n.readOnly = o.state === 'readonly';
+      if (k === 'text') { n.cols = o.width || 40; n.rows = o.height || 8; n.style.maxWidth = '100%'; }
+      else { n.size = o.width || 20; if (k === 'entry') { n.type = o.show ? 'password' : 'text'; n.autocomplete = o.show ? 'new-password' : 'off'; } else if (!o.values) { n.type = 'number'; n.min = o.from ?? ''; n.max = o.to ?? ''; n.step = o.increment || 1; } }
+      n.style.textAlign = o.justify || '';
+    } else if (k === 'checkbutton' || k === 'radiobutton') { n.lastChild.textContent = o.text || ''; i.checked = o.checked; i.disabled = o.state === 'disabled'; }
+    else if (k === 'optionmenu') { const v = o.values.includes(o.value) ? o.values : [o.value, ...o.values]; n.replaceChildren(...v.map(x => new Option(x, x))); n.value = o.value; }
+    else if (k === 'listbox') { n.replaceChildren(...o.items.map(x => new Option(x))); n.size = o.height || 8; n.selectedIndex = o.sel[0] ?? -1; }
+    else if (k === 'scale') { i.min = o.from ?? 0; i.max = o.to ?? 100; i.step = o.resolution || 1; i.value = o.value; n.firstChild.textContent = o.value; }
+    else if (k === 'labelframe') n.firstChild.textContent = o.text || '';
+    if ((k === 'frame' || k === 'window') && (o.width || o.height)) { css(w.box, 'minWidth', o.width && parseInt(o.width) + 'px'); css(w.box, 'minHeight', o.height && parseInt(o.height) + 'px'); }
+    if ((k === 'frame') && (o.padx || o.pady)) n.style.padding = `${parseInt(o.pady) || 0}px ${parseInt(o.padx) || 0}px`;
+  },
+  geom(id, manager, json) { const w = W.get(id); if (!w) return; w.geo = manager === 'none' ? null : {m:manager, ...JSON.parse(json), k:w.geo?.k ?? ++tkdraw.n}; tkdraw.lay(W.get(w.parent)); },
+  n:0,
+  tracks(id, json) { const w = W.get(id); [w.cols, w.rows] = JSON.parse(json); tkdraw.lay(w); },
+  lay(p) {
+    if (!p?.box) return;
+    const live = p.kids.filter(c => c.geo).sort((a, b) => a.geo.k - b.geo.k), focus = document.activeElement;
+    p.box.replaceChildren(); p.box.style.display = '';
+    const grids = live.filter(c => c.geo.m === 'grid'), packs = live.filter(c => c.geo.m === 'pack'), places = live.filter(c => c.geo.m === 'place');
+    if (grids.length) {
+      p.box.style.display = 'grid'; p.box.style.justifyContent = p.box.style.alignContent = 'start';
+      const make = (o, max) => Array.from({length:max}, (_, i) => o[i]?.[0] ? `minmax(${o[i][1] || 0}px,${o[i][0]}fr)` : o[i]?.[1] ? `minmax(${o[i][1]}px,auto)` : 'auto').join(' ');
+      const big = Math.max(...grids.map(c => (c.geo.column || 0) + (c.geo.columnspan || 1))), tall = Math.max(...grids.map(c => (c.geo.row || 0) + (c.geo.rowspan || 1)));
+      if (big < 60) p.box.style.gridTemplateColumns = make(p.cols, big); if (tall < 60) p.box.style.gridTemplateRows = make(p.rows, tall);
+      if (Object.values(p.cols).some(c => c[0])) p.box.style.justifyContent = 'stretch'; if (Object.values(p.rows).some(c => c[0])) p.box.style.alignContent = 'stretch';
+      for (const c of grids) {
+        const g = c.geo, s = c.n.style, st = String(g.sticky || '');
+        s.gridArea = `${(g.row || 0) + 1} / ${(g.column || 0) + 1} / span ${g.rowspan || 1} / span ${g.columnspan || 1}`;
+        s.justifySelf = /e/.test(st) && /w/.test(st) ? 'stretch' : /e/.test(st) ? 'end' : /w/.test(st) ? 'start' : 'center'; s.alignSelf = /n/.test(st) && /s/.test(st) ? 'stretch' : /n/.test(st) ? 'start' : /s/.test(st) ? 'end' : 'center';
+        const [l, r] = px(g.padx ?? 0), [a, b] = px(g.pady ?? 0); s.margin = `${a} ${r} ${b} ${l}`; p.box.append(c.n);
+      }
+    }
+    let cur = p.box;
+    if (packs.length) { cur.style.display = 'flex'; }
+    packs.forEach((c, i) => {
+      const g = c.geo, s = c.n.style, side = g.side || 'top', row = side === 'left' || side === 'right';
+      cur.style.flexDirection = {top:'column', bottom:'column-reverse', left:'row', right:'row-reverse'}[side];
+      const [l, r] = px(g.padx ?? 0), [a, b] = px(g.pady ?? 0); s.margin = `${a} ${r} ${b} ${l}`;
+      const f = g.fill || '', an = String(g.anchor || 'center');
+      s.alignSelf = f === 'both' || f === (row ? 'y' : 'x') ? 'stretch' : row ? (/n/.test(an) && an !== 'center' ? 'start' : /s/.test(an) ? 'end' : 'center') : (/w/.test(an) ? 'start' : an !== 'center' && /e/.test(an) ? 'end' : 'center');
+      s.flex = g.expand && g.expand !== 'no' ? '1' : 'none'; cur.append(c.n);
+      if (i < packs.length - 1 && packs[i + 1].geo.side !== g.side) { const rest = el('div', 'pk'); cur.append(rest); cur = rest; }
+    });
+    for (const c of places) { const g = c.geo, s = c.n.style; s.position = 'absolute'; s.left = `calc(${(g.relx || 0) * 100}% + ${g.x || 0}px)`; s.top = `calc(${(g.rely || 0) * 100}% + ${g.y || 0}px)`; css(s.parentNode, '', ''); if (g.width) s.width = g.width + 'px'; if (g.height) s.height = g.height + 'px'; const an = g.anchor || 'nw'; s.transform = `translate(${an === 'center' || an === 'n' || an === 's' ? -50 : /e/.test(an) ? -100 : 0}%,${an === 'center' || an === 'e' || an === 'w' ? -50 : /s/.test(an) ? -100 : 0}%)`; p.box.append(c.n); }
+    if (focus && p.box.contains(focus)) focus.focus();
+  },
+  remove(id) { const w = W.get(id); if (!w) return; w.n.remove(); W.delete(id); const p = W.get(w.parent); if (p) p.kids = p.kids.filter(c => c !== w); },
+  title(id, text) { const w = W.get(id); if (w) w.n.querySelector('.cap span').textContent = text; },
+  size(id, text) { const w = W.get(id), m = /^(\d+)x(\d+)/.exec(text); if (w && m) { w.box.style.width = m[1] + 'px'; w.box.style.maxWidth = '100%'; w.box.style.height = m[2] + 'px'; } },
+  bind(id, seq) {
+    const w = W.get(id); if (!w) return;
+    const m = /Button-1|ButtonPress/.test(seq) ? 'click' : /KeyRelease/.test(seq) ? 'keyup' : /Key|Return|Escape|Up|Down|Left|Right|space/.test(seq) ? 'keydown' : null; if (!m) return;
+    const want = /^<(Return|Escape|Up|Down|Left|Right|space)>$/.exec(seq)?.[1];
+    if (w.kind === 'window') w.n.tabIndex = -1;
+    w.n.addEventListener(m, e => { const key = {Enter:'Return', ArrowUp:'Up', ArrowDown:'Down', ArrowLeft:'Left', ArrowRight:'Right', ' ':'space'}[e.key] || e.key; if (want && want !== key) return; send(id, 'bind:' + seq, m === 'click' ? '' : key + '|' + (e.key?.length === 1 ? e.key : '')); });
+  },
+  focus(id) { setTimeout(() => W.get(id)?.n.focus(), 0); },
+  after(key, ms) { const mine = runNo; setTimeout(() => { if (mine === runNo) send(key, 'after', ''); }, ms); },
+};
+
+// ---------------------------------------------------------------- Python
+let py = null, loading = null, runNo = 0, current = null;
+function load() {
+  if (loading) return loading;
+  const job = (async () => {
+    await new Promise((ok, no) => { const s = el('script'); s.src = PYODIDE + 'pyodide.js'; s.onload = ok; s.onerror = () => no(new Error('pyodide.js')); document.head.append(s); });
+    const base = new URL(PYODIDE, document.baseURI).href;
+    const p = await loadPyodide({indexURL:base, stdLibURL:base + 'python_stdlib.zip'});
+    const src = id => $(id).textContent;
+    p.FS.mkdirTree('/u2lib/tkinter'); p.FS.writeFile('/u2lib/engine.py', src('py-engine')); p.FS.writeFile('/u2lib/tkinter/__init__.py', src('py-tk')); p.FS.writeFile('/u2lib/tkinter/messagebox.py', src('py-box'));
+    p.runPython('import sys\nsys.path.insert(0, "/u2lib")\nimport engine');
+    const engine = p.pyimport('engine'); page.tk = tkdraw; engine.st.page = page;
+    const can = p.runPython('def _can():\n    from pyodide.ffi import can_run_sync\n    return can_run_sync()\n_can');
+    const wait = !!(await can.callPromising()); engine.st.can_wait = wait; $('queuewrap').hidden = wait;
+    py = {engine, wait}; return py;
+  })();
+  loading = Promise.race([job, new Promise((ok, no) => setTimeout(() => no(new Error('90 s')), 90000))]);
+  loading.catch(() => {}); return loading = loading.catch(e => { loading = null; console.error(e); throw e; });
+}
+async function ready() {
+  if (py) return true;
+  clear(); tab('out'); out(t('load') + '\n');
+  try { await load(); clear(); return true; } catch (e) { clear(); const box = el('div', 'oops', t('noload')); box.append(el('br'), el('code', '', String(e?.message || e))); $('oops').append(box); return false; }
+}
+async function stop() {
+  runNo++; aborted = true; pending?.(); page.closed(); if (current) await current.catch(() => {}); aborted = false; W.clear(); $('screen').textContent = '';
+}
+async function run(record) {
+  if (!task || task.kind !== 'code') return;
+  if (!await ready()) return;
+  await stop(); clear(); unmark(); tab(record ? 'tr' : 'out'); if (record) $('p-tr').innerHTML = `<p>${t('busy')}</p>`;
+  queue = $('queue').value.split('/').map(s => s.trim()).filter(Boolean);
+  const f = py.engine.run_program, args = [getCode(), task.id, JSON.stringify(task.files || {}), !!record], mine = runNo;
+  if (record && /\binput\s*\(|tkinter/.test(getCode())) tab('out');
+  current = (async () => {
+    const r = JSON.parse(await (py.wait ? f.callPromising(...args) : f(...args)));
+    if (mine !== runNo) return;
+    showFiles(r.files); if (r.error) { oops(r.error); if (!record) tab('out'); }
+    else if (W.size === 0 && !$('con').textContent) out(t('ended') + '\n');
+    if (record) { traced(r.trace); tab('tr'); }
+  })();
+  await current; current = null;
+}
+function traced(rows) {
+  const box = $('p-tr'); box.textContent = ''; if (!rows?.length) return box.append(el('p', '', t('notrace')));
+  const wrap = el('div', 'scroll'), tb = el('table'), h = el('tr'); ['step', 'line', 'change'].forEach(k => h.append(el('th', '', t(k)))); tb.append(h);
+  rows.forEach(([line, where, changes], i) => { const r = el('tr'), b = el('button', '', line); b.style.cssText = 'border:0;background:none;color:var(--link);text-decoration:underline;min-height:32px;min-width:32px'; b.onclick = () => mark(line);
+    const c = el('td'); c.append(b); const v = el('td'); Object.entries(changes).forEach(([k, x]) => v.append(el('code', '', `${k} = ${x}`), el('br'))); if (where) v.append(el('small', '', `${t('infn')} ${where}()`)); r.append(el('td', '', i + 1), c, v); tb.append(r); });
+  wrap.append(tb); box.append(wrap);
+}
+async function check() {
+  if (!await ready()) return;
+  await stop(); unmark(); clear(); tab('res'); $('p-res').innerHTML = `<p>${t('busy')}</p>`; await new Promise(r => setTimeout(r, 30));
+  const r = JSON.parse(py.engine.run_checks(getCode(), JSON.stringify(task.checks.map(c => c[2])), JSON.stringify(task.files || {})));
+  const box = $('p-res'); box.textContent = '';
+  if (r.error) { tab('out'); clear(); return oops(r.error); }
+  const got = r.results.filter(x => x.ok).length; score(got);
+  box.append(el('p', 'score', `${got} / ${r.results.length}`), el('p', '', got === r.results.length ? t('all') : t('some')));
+  const ul = el('ul', 'res');
+  r.results.forEach((x, i) => { const li = el('li', x.ok ? 'y' : 'n', L(task.checks[i])); if (x.why) li.append(el('small', '', `${L(ERR[x.why.type] || ERR.other)} ${x.why.line ? `(${t('line')} ${x.why.line}) ` : ''}${x.why.text}`)); ul.append(li); });
+  box.append(ul); steps(); const s = $('pair').querySelector('[aria-pressed=true] small'); if (s) s.textContent = `${D.best[task.id] || 0}/${total(task)}`;
+}
+
+// ---------------------------------------------------------------- buttons and start
+$('run').onclick = () => run(false); $('trace').onclick = () => run(true); $('check').onclick = check; $('copy').onclick = () => copy(getCode());
+let armed = 0;
+$('reset').onclick = async () => { if (Date.now() - armed > 4000) { armed = Date.now(); return toast(t('sure')); } armed = 0; const id = task.id; delete D.code[id]; save(); await go(id); };
+$('play').onclick = () => go('play');
+$('lang').onclick = () => { D.lang = 1 - D.lang; save(); show(); results(''); };
+$('copyall').onclick = () => copy([`${t('title')} · ${new Date().toLocaleDateString('en-GB')}`, ...WEEKS.map(([n, , name]) => `${t('week')} ${n} ${L(name)}: ` + TASKS.filter(x => parseInt(x.id) === n).map(x => `${L(x.title)} ${D.best[x.id] || 0}/${total(x)}`).join('; '))].join('\n'));
+window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (byId(id) && id !== task.id) go(id); });
+const now = WEEKS.filter(w => day(w[1]) <= today).pop() || WEEKS[0];
+go(byId(location.hash.slice(1)) ? location.hash.slice(1) : now[0] + 'a');
+setTimeout(() => load().catch(() => {}), 1200);
+}
+</script>
+</body>
+</html>
