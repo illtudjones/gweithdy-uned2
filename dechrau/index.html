@@ -59,7 +59,7 @@ header h1 a+*{text-decoration:none}
 </style>
 </head>
 <body>
-<header><h1><a href="../">CSDT</a><span data-t="title"></span></h1><button id="lang"></button><button id="theme"><i></i><span id="themet"></span></button></header>
+<header><h1><a href="../">CSDT</a><span data-t="title"></span></h1><button id="work-open"></button><button id="lang"></button><button id="theme"><i></i><span id="themet"></span></button></header>
 
 <style>
 .hero{position:relative;overflow:hidden;padding:clamp(34px,4.5vw,64px) max(20px,4vw)}
@@ -4693,7 +4693,77 @@ async function route(keep) {
 addEventListener('hashchange', () => route());
 $('lang').onclick = () => { lang = 1 - lang; put('csdt-lang', lang); route(true); };
 route(); setTimeout(() => start().catch(() => {}), 800);
+window.workProgress = () => [`${t('title')} · ${new Date().toLocaleDateString('en-GB')}`, ...SECTIONS.map(s => `${L(s.name)}: ${count(s)}/${s.steps.length} ${t('steps')}${D.done[s.id + '-crynhoi'] ? `, ${t('recap')} ✓` : ''}`)].join('\n');
 }
+// "My work": keep everything in one file and open it on another computer. No account, nothing sent anywhere.
+// Used by every CSDT page. A page can set window.workProgress = () => text to offer "Copy my progress".
+{
+  const KEYS = ['csdt-dechrau', 'csdt-turtle', 'gweithdy-uned2'], cy = () => document.documentElement.lang !== 'en';
+  const W = {
+    name:['Fy ngwaith','My work'],
+    about:['Mae eich gwaith yn cael ei gadw yn y porwr hwn yn unig. I barhau ar gyfrifiadur arall, cadwch ffeil, yna agorwch hi yno. Does dim angen mewngofnodi.','Your work is kept only in this browser. To carry on at another computer, save a file, then open it there. You don\'t need to log in.'],
+    save:['Cadw fy ngwaith i ffeil','Save my work to a file'], open:['Agor fy ffeil','Open my file'], copy:['Copïo fy nghynnydd','Copy my progress'],
+    wipe:['Clirio\'r cyfrifiadur hwn','Clear this computer'], sure:['Pwyswch eto i ddileu\'r holl waith o\'r porwr hwn','Press again to delete all the work from this browser'],
+    shared:['Ydych chi\'n rhannu cyfrifiadur? Cadwch eich ffeil yn gyntaf, yna cliriwch y gwaith cyn gadael.','Sharing a computer? Save your file first, then clear the work before you leave.'],
+    saved:['Mae\'r ffeil yn eich ffolder Lawrlwythiadau. Cadwch hi yn eich Drive neu OneDrive.','The file is in your Downloads folder. Keep it in your Drive or OneDrive.'],
+    none:['Does dim gwaith i\'w gadw eto.','There is no work to save yet.'], bad:['Nid ffeil gwaith CSDT yw hon, neu mae hi wedi\'i difrodi. Does dim wedi newid.','This isn\'t a CSDT work file, or it is damaged. Nothing has changed.'],
+    full:['Methu cadw\'r gwaith yn y porwr hwn.','The work couldn\'t be kept in this browser.'],
+    swap:['Mae gwaith ar y cyfrifiadur hwn yn barod. Bydd y ffeil yn cymryd ei le. Cadwyd y ffeil:','There is already work on this computer. The file will replace it. The file was saved:'],
+    yes:['Defnyddio\'r ffeil','Use the file'], no:['Canslo','Cancel'], copied:['Wedi\'i gopïo. Gludwch ef yn Google Classroom neu Teams.','Copied. Paste it into Google Classroom or Teams.'], nocopy:['Methu copïo.','Couldn\'t copy.'], close:['Cau','Close']
+  }, w = k => W[k][cy() ? 0 : 1];
+  const style = document.createElement('style');
+  style.textContent = `#mywork{border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:26px 28px 24px;width:min(560px,calc(100vw - 32px));font-size:17px;line-height:1.5}#mywork::backdrop{background:#0009}
+#mywork h2{font-size:30px;letter-spacing:-.03em;margin:0 0 8px}#mywork p{margin:0 0 16px}#mywork .row{display:grid;gap:8px;margin:0 0 18px}
+#mywork button{min-height:46px;border:1px solid var(--edge,var(--line));border-radius:4px;background:none;color:inherit;font:inherit;font-weight:600;padding:6px 16px;cursor:pointer}#mywork button:hover{border-color:var(--acc)}
+#mywork .main{background:var(--acc);border-color:var(--acc);color:var(--onacc,#fff)}#mywork .say{border-left:4px solid var(--acc);padding:2px 0 2px 14px}#mywork small{display:block;font-size:16px;color:var(--mut);margin:0 0 10px}#mywork .end{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}`;
+  document.head.append(style);
+  const box = document.createElement('dialog'); box.id = 'mywork'; box.setAttribute('aria-labelledby', 'mywork-h'); document.body.append(box);
+  const pick = document.createElement('input'); pick.type = 'file'; pick.accept = '.json,application/json'; pick.hidden = true; document.body.append(pick);
+  const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const mine = () => Object.fromEntries(KEYS.map(k => [k, read(k)]).filter(([, v]) => v != null));
+  // Only what the pages themselves would have written is let in.
+  const plainObject = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+  const tidy = (k, v) => {
+    if (typeof v !== 'string' || v.length > 3e6) throw 0; if (k === 'csdt-turtle') return v;
+    const d = JSON.parse(v); if (!d || typeof d !== 'object' || Array.isArray(d)) throw 0;
+    const map = (o, f) => Object.fromEntries(Object.entries(plainObject(o)).filter(([id]) => /^[\w-]{1,40}$/.test(id)).map(([id, x]) => [id, f(x)]));
+    if (k === 'csdt-dechrau') return JSON.stringify({v:+d.v || 0, at:/^[a-z]+-(\d+|crynhoi)$/.test(d.at) ? d.at : '', done:map(d.done, () => 1), code:map(d.code, String)});
+    return JSON.stringify({v:+d.v || 0, lang:d.lang ? 1 : 0, code:map(d.code, String), text:map(d.text, String), best:map(d.best, x => +x || 0), ticks:map(d.ticks, x => Array.isArray(x) ? x.map(Boolean) : []), cells:map(d.cells, plainObject)});
+  };
+  const btn = (text, act, cls) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; if (cls) b.className = cls; b.onclick = act; return b; };
+  const para = (text, tag = 'p', cls = '') => { const p = document.createElement(tag); p.textContent = text; if (cls) p.className = cls; return p; };
+  const say = text => { let p = box.querySelector('.say'); if (!p) { p = para('', 'p', 'say'); p.setAttribute('role', 'status'); box.querySelector('.row').before(p); } p.textContent = text; };
+  function save() {
+    const work = mine(); if (!Object.keys(work).length) return say(w('none'));
+    const now = new Date(), two = n => String(n).padStart(2, '0'), a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({csdt:1, saved:now.toISOString(), work})], {type:'application/json'}));
+    a.download = `csdt-${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}-${two(now.getHours())}${two(now.getMinutes())}.json`;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); say(w('saved'));
+  }
+  function use(work) {
+    try { for (const k of KEYS) localStorage.removeItem(k); for (const k in work) localStorage.setItem(k, work[k]); } catch (e) { return say(w('full')); }
+    location.reload();
+  }
+  pick.onchange = async () => {
+    const f = pick.files[0]; pick.value = ''; if (!f) return; let file, work = {};
+    try { if (f.size > 8e6) throw 0; file = JSON.parse(await f.text()); if (file.csdt !== 1) throw 0; for (const k of KEYS) if (k in file.work) work[k] = tidy(k, file.work[k]); if (!Object.keys(work).length) throw 0; } catch (e) { return say(w('bad')); }
+    if (!Object.keys(mine()).length) return use(work);
+    const d = new Date(file.saved), when = isNaN(d) ? '?' : d.toLocaleString('en-GB', {day:'numeric', month:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit'});
+    const row = document.createElement('div'); row.className = 'end'; row.append(btn(w('yes'), () => use(work), 'main'), btn(w('no'), draw)); box.replaceChildren(head(), para(`${w('swap')} ${when}.`), row); row.firstChild.focus();
+  };
+  const head = () => { const h = para(w('name'), 'h2'); h.id = 'mywork-h'; return h; };
+  function draw() {
+    const row = document.createElement('div'); row.className = 'row'; row.append(btn(w('save'), save, 'main'), btn(w('open'), () => pick.click()));
+    if (window.workProgress) row.append(btn(w('copy'), async () => { try { await navigator.clipboard.writeText(window.workProgress()); say(w('copied')); } catch (e) { say(w('nocopy')); } }));
+    const end = document.createElement('div'); end.className = 'end'; let armed = 0;
+    const wipe = btn(w('wipe'), () => { if (Date.now() - armed > 6000) { armed = Date.now(); return say(w('sure')); } use({}); });
+    end.append(wipe, btn(w('close'), () => box.close())); box.replaceChildren(head(), para(w('about')), row, para(w('shared'), 'small'), end);
+  }
+  const label = () => { const b = document.getElementById('work-open'); if (b) b.textContent = w('name'); if (box.open) draw(); };
+  document.getElementById('work-open').onclick = () => { draw(); box.showModal(); };
+  new MutationObserver(label).observe(document.documentElement, {attributes:true, attributeFilter:['lang']}); label();
+}
+
 </script>
 </body>
 </html>
