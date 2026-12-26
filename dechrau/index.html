@@ -1407,20 +1407,20 @@ const SECTIONS = [
      "A variable in a sentence"
     ],
     "text": [
-     "<p>Rhowch <code>f<\/code> o flaen y dyfynodau a'r newidyn mewn bachau cyrliog <code>{ }<\/code>.<\/p><p>Yr enw ar hyn yw <b>f-string<\/b>.<\/p>",
-     "<p>Put <code>f<\/code> before the quotes and the variable in curly brackets <code>{ }<\/code>.<\/p><p>This is called an <b>f-string<\/b>.<\/p>"
+     "<p>Gall <code>print()<\/code> ddangos mwy nag un peth. Rhowch goma rhyngddyn nhw.<\/p><p>Mae Python yn rhoi bwlch rhwng pob un.<\/p>",
+     "<p><code>print()<\/code> can show more than one thing. Put a comma between them.<\/p><p>Python puts a space between each one.<\/p>"
     ],
     "do": [
      "Pwyswch Rhedeg. Yna newidiwch y frawddeg fel ei bod hefyd yn dangos <code>town<\/code>.",
      "Press Run. Then change the sentence so that it also shows <code>town<\/code>."
     ],
     "code": [
-     "name = \"Huw\"\ntown = \"Wrecsam\"\nprint(f\"Helo {name}\")\n",
-     "name = \"Huw\"\ntown = \"Wrecsam\"\nprint(f\"Hello {name}\")\n"
+     "name = \"Huw\"\ntown = \"Wrecsam\"\nprint(\"Helo\", name)\n",
+     "name = \"Huw\"\ntown = \"Wrecsam\"\nprint(\"Hello\", name)\n"
     ],
     "solution": [
-     "name = \"Huw\"\ntown = \"Wrecsam\"\nprint(f\"Helo {name} o {town}\")\n",
-     "name = \"Huw\"\ntown = \"Wrecsam\"\nprint(f\"Hello {name} from {town}\")\n"
+     "name = \"Huw\"\ntown = \"Wrecsam\"\nprint(\"Helo\", name, town)\n",
+     "name = \"Huw\"\ntown = \"Wrecsam\"\nprint(\"Hello\", name, town)\n"
     ],
     "checks": [
      [
@@ -1432,18 +1432,77 @@ const SECTIONS = [
       ]
      ],
      [
-      "Mae {town} yn y cod",
-      "{town} is in the code",
+      "Mae'r cod yn defnyddio'r newidyn town",
+      "The code uses the variable town",
       [
-       "'{town}' in p.src",
-       "'{town}' in p.src"
+       "p.src.count('town') >= 2",
+       "p.src.count('town') >= 2"
       ]
      ]
     ],
     "hints": [
      [
-      "Ychwanegwch {town} y tu mewn i'r dyfynodau.",
-      "Add {town} inside the quotes."
+      "Rhowch goma arall ar ôl name, ac yna town. Does dim dyfynodau o gwmpas town.",
+      "Put another comma after name, and then town. There are no quotes around town."
+     ]
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": [
+     "Uno testun gyda +",
+     "Join text with +"
+    ],
+    "text": [
+     "<p>Mae <code>+<\/code> yn uno darnau o destun i wneud un newydd. Nid yw'n ychwanegu bwlch.<\/p><p>Rhaid i bob darn fod yn destun. Mae <code>str()<\/code> yn troi rhif yn destun.<\/p>",
+     "<p><code>+<\/code> joins pieces of text to make a new one. It doesn't add a space.<\/p><p>Every piece must be text. <code>str()<\/code> turns a number into text.<\/p>"
+    ],
+    "do": [
+     "Rhif yw <code>age<\/code>, felly mae'r rhaglen yn stopio. Trwsiwch linell 2 i ddangos <b>Oed: 15<\/b>.",
+     "<code>age<\/code> is a number, so the program stops. Fix line 2 to show <b>Age: 15<\/b>."
+    ],
+    "code": [
+     "age = 15\nsentence = \"Oed: \" + age\nprint(sentence)\n",
+     "age = 15\nsentence = \"Age: \" + age\nprint(sentence)\n"
+    ],
+    "solution": [
+     "age = 15\nsentence = \"Oed: \" + str(age)\nprint(sentence)\n",
+     "age = 15\nsentence = \"Age: \" + str(age)\nprint(sentence)\n"
+    ],
+    "checks": [
+     [
+      "Yr allbwn yw Oed: 15",
+      "The output is Age: 15",
+      [
+       "p.run().split() == ['Oed:', '15']",
+       "p.run().split() == ['Age:', '15']"
+      ]
+     ],
+     [
+      "Mae sentence yn destun",
+      "sentence is text",
+      [
+       "isinstance(p.var('sentence'), str)",
+       "isinstance(p.var('sentence'), str)"
+      ]
+     ],
+     [
+      "Rhif yw age o hyd",
+      "age is still a number",
+      [
+       "p.var('age') == 15",
+       "p.var('age') == 15"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Pa ddarn o linell 2 sydd ddim yn destun?",
+      "Which piece of line 2 isn't text?"
+     ],
+     [
+      "Rhowch str( ) o gwmpas age.",
+      "Put str( ) around age."
      ]
     ]
    },
@@ -1466,8 +1525,8 @@ const SECTIONS = [
      ""
     ],
     "solution": [
-     "film = \"Y Ddraig\"\nstars = 4\nprint(f\"{film}: {stars} seren\")\n",
-     "film = \"The Dragon\"\nstars = 4\nprint(f\"{film}: {stars} stars\")\n"
+     "film = \"Y Ddraig\"\nstars = 4\nprint(film, stars, \"seren\")\n",
+     "film = \"The Dragon\"\nstars = 4\nprint(film, stars, \"stars\")\n"
     ],
     "checks": [
      [
@@ -1501,8 +1560,8 @@ const SECTIONS = [
       "film needs quotes. A number doesn't need quotes."
      ],
      [
-      "Edrychwch yn ôl ar y cam f-string. Rhowch {film} a {stars} yn y frawddeg.",
-      "Look back at the f-string step. Put {film} and {stars} in the sentence."
+      "Rhowch goma rhwng film a stars yn print().",
+      "Put a comma between film and stars in print()."
      ]
     ]
    }
@@ -1531,12 +1590,22 @@ const SECTIONS = [
     ],
     [
      [
-      "name = \"Mali\"\nprint(f\"Helo {name}\")",
-      "name = \"Mali\"\nprint(f\"Hello {name}\")"
+      "name = \"Mali\"\nprint(\"Helo\", name)",
+      "name = \"Mali\"\nprint(\"Hello\", name)"
      ],
      [
-      "Mae f-string yn rhoi newidyn mewn brawddeg.",
-      "An f-string puts a variable in a sentence."
+      "Mae coma yn dangos sawl peth, â bwlch rhyngddyn nhw.",
+      "A comma shows several things, with a space between them."
+     ]
+    ],
+    [
+     [
+      "age = 14\nsentence = \"Oed: \" + str(age)\nprint(sentence)",
+      "age = 14\nsentence = \"Age: \" + str(age)\nprint(sentence)"
+     ],
+     [
+      "Mae + yn uno testun. Mae str() yn troi rhif yn destun.",
+      "+ joins text. str() turns a number into text."
      ]
     ]
    ],
@@ -1684,8 +1753,8 @@ const SECTIONS = [
      "Press Run, type a name in the Output box and press Enter."
     ],
     "code": [
-     "name = input(\"Beth yw dy enw? \")\nprint(f\"Helo {name}\")\n",
-     "name = input(\"What is your name? \")\nprint(f\"Hello {name}\")\n"
+     "name = input(\"Beth yw dy enw? \")\nprint(\"Helo\", name)\n",
+     "name = input(\"What is your name? \")\nprint(\"Hello\", name)\n"
     ],
     "checks": [],
     "hints": [
@@ -1961,8 +2030,8 @@ const SECTIONS = [
      ""
     ],
     "solution": [
-     "name = input(\"Enw: \")\nhours = int(input(\"Oriau bob wythnos: \"))\ntotal = hours * 52\nprint(f\"{name}: {total} awr\")\n",
-     "name = input(\"Name: \")\nhours = int(input(\"Hours each week: \"))\ntotal = hours * 52\nprint(f\"{name}: {total} hours\")\n"
+     "name = input(\"Enw: \")\nhours = int(input(\"Oriau bob wythnos: \"))\ntotal = hours * 52\nprint(name, total, \"awr\")\n",
+     "name = input(\"Name: \")\nhours = int(input(\"Hours each week: \"))\ntotal = hours * 52\nprint(name, total, \"hours\")\n"
     ],
     "checks": [
      [
@@ -2141,8 +2210,8 @@ const SECTIONS = [
    "Calculations and money"
   ],
   "about": [
-   "Gwneud symiau a dangos prisiau yn daclus",
-   "Do sums and show prices neatly"
+   "Gwneud symiau a dangos prisiau",
+   "Do sums and show prices"
   ],
   "needs": [
    "newidynnau",
@@ -2305,39 +2374,39 @@ const SECTIONS = [
    {
     "kind": "gaps",
     "title": [
-     "Dau le degol",
-     "Two decimal places"
+     "Talgrynnu arian",
+     "Round money"
     ],
     "text": [
-     "<p>Mae Python yn dangos 7.5, ond rydym yn ysgrifennu arian fel £7.50.<\/p><p>Mewn f-string, mae <code>:.2f<\/code> ar ôl y newidyn yn rhoi 2 le degol.<\/p>",
-     "<p>Python shows 7.5, but we write money as £7.50.<\/p><p>In an f-string, <code>:.2f<\/code> after the variable gives 2 decimal places.<\/p>"
+     "<p>Mae 10 / 3 yn rhoi 3.3333333333333335. Mae <code>round(share, 2)<\/code> yn ei dalgrynnu i 2 le degol.<\/p><p>I uno'r £ â'r rhif gyda <code>+<\/code>, trowch y rhif yn destun gyda <code>str()<\/code>.<\/p>",
+     "<p>10 / 3 gives 3.3333333333333335. <code>round(share, 2)<\/code> rounds it to 2 decimal places.<\/p><p>To join the £ to the number with <code>+<\/code>, turn the number into text with <code>str()<\/code>.<\/p>"
     ],
     "do": [
-     "Llenwch y bylchau i ddangos <b>£7.50<\/b>.",
-     "Fill the gaps to show <b>£7.50<\/b>."
+     "Mae 3 ffrind yn rhannu bil o £10. Llenwch y bylchau i ddangos <b>£3.33<\/b>.",
+     "3 friends share a £10 bill. Fill the gaps to show <b>£3.33<\/b>."
     ],
     "code": [
-     "price = 2.5\ntotal = price [[*]] 3\nprint(f\"£{total[[:.2f]]}\")\n",
-     "price = 2.5\ntotal = price [[*]] 3\nprint(f\"£{total[[:.2f]]}\")\n"
+     "share = 10 / 3\nshare = [[round]](share, 2)\nprint(\"£\" + [[str]](share))\n",
+     "share = 10 / 3\nshare = [[round]](share, 2)\nprint(\"£\" + [[str]](share))\n"
     ],
     "checks": [
      [
-      "Yr allbwn yw £7.50",
-      "The output is £7.50",
+      "Yr allbwn yw £3.33",
+      "The output is £3.33",
       [
-       "p.run().strip() == '£7.50'",
-       "p.run().strip() == '£7.50'"
+       "p.run().strip() == '£3.33'",
+       "p.run().strip() == '£3.33'"
       ]
      ]
     ],
     "hints": [
      [
-      "Mae 3 o bethau sy'n costio 2.5. Pa symbol sy'n lluosi?",
-      "There are 3 things that cost 2.5. Which symbol multiplies?"
+      "Pa air sy'n talgrynnu? Mae yn y testun uchod.",
+      "Which word rounds? It is in the text above."
      ],
      [
-      "Copïwch y darn o'r testun: colon, dot, 2, f.",
-      "Copy the part from the text: colon, dot, 2, f."
+      "Pa air sy'n troi rhif yn destun?",
+      "Which word turns a number into text?"
      ]
     ]
    },
@@ -2369,8 +2438,8 @@ const SECTIONS = [
       "total = price * number"
      ],
      [
-      "print(f\"£{total:.2f}\")",
-      "print(f\"£{total:.2f}\")"
+      "print(\"£\" + str(total))",
+      "print(\"£\" + str(total))"
      ]
     ],
     "mix": [
@@ -2381,11 +2450,11 @@ const SECTIONS = [
     ],
     "checks": [
      [
-      "Mae 2 a 3 yn rhoi £6.00",
-      "2 and 3 give £6.00",
+      "Mae 2.5 a 3 yn rhoi £7.5",
+      "2.5 and 3 give £7.5",
       [
-       "'£6.00' in p.run(2, 3)",
-       "'£6.00' in p.run(2, 3)"
+       "'£7.5' in p.run(2.5, 3)",
+       "'£7.5' in p.run(2.5, 3)"
       ]
      ]
     ],
@@ -2411,12 +2480,12 @@ const SECTIONS = [
      "A bill of 25.5 should show <b>£2.55<\/b>. Fix the two errors."
     ],
     "code": [
-     "bill = input(\"Bil: \")\ntip = bill * 0.1\nprint(f\"£{tip:.1f}\")\n",
-     "bill = input(\"Bill: \")\ntip = bill * 0.1\nprint(f\"£{tip:.1f}\")\n"
+     "bill = input(\"Bil: \")\ntip = bill * 0.1\nprint(\"£\" + round(tip, 2))\n",
+     "bill = input(\"Bill: \")\ntip = bill * 0.1\nprint(\"£\" + round(tip, 2))\n"
     ],
     "solution": [
-     "bill = float(input(\"Bil: \"))\ntip = bill * 0.1\nprint(f\"£{tip:.2f}\")\n",
-     "bill = float(input(\"Bill: \"))\ntip = bill * 0.1\nprint(f\"£{tip:.2f}\")\n"
+     "bill = float(input(\"Bil: \"))\ntip = bill * 0.1\nprint(\"£\" + str(round(tip, 2)))\n",
+     "bill = float(input(\"Bill: \"))\ntip = bill * 0.1\nprint(\"£\" + str(round(tip, 2)))\n"
     ],
     "checks": [
      [
@@ -2428,11 +2497,11 @@ const SECTIONS = [
       ]
      ],
      [
-      "Mae 20 yn rhoi £2.00",
-      "20 gives £2.00",
+      "Mae 20 yn rhoi £2.0",
+      "20 gives £2.0",
       [
-       "'£2.00' in p.run(20)",
-       "'£2.00' in p.run(20)"
+       "'£' in p.run(20) and 2 in nums(p.cap.text())",
+       "'£' in p.run(20) and 2 in nums(p.cap.text())"
       ]
      ]
     ],
@@ -2442,8 +2511,8 @@ const SECTIONS = [
       "Line 1: bill is text. A bill can be a decimal, so which word do you need?"
      ],
      [
-      "Llinell 3: sawl lle degol sydd mewn arian?",
-      "Line 3: how many decimal places does money have?"
+      "Llinell 3: mae round() yn rhoi rhif. Beth sydd ei angen i'w uno â \"£\"?",
+      "Line 3: round() gives a number. What do you need to join it to \"£\"?"
      ]
     ]
    },
@@ -2458,32 +2527,32 @@ const SECTIONS = [
      "<p>A cinema has an offer: £5 off the total.<\/p>"
     ],
     "do": [
-     "Gofynnwch am bris un tocyn, ac yna am nifer y bobl. Tynnwch 5 o'r cyfanswm a'i ddangos gyda £ a 2 le degol.",
-     "Ask for the price of one ticket, and then for the number of people. Take 5 off the total and show it with £ and 2 decimal places."
+     "Gofynnwch am bris un tocyn, ac yna am nifer y bobl. Tynnwch 5 o'r cyfanswm a'i ddangos gyda £.",
+     "Ask for the price of one ticket, and then for the number of people. Take 5 off the total and show it with £."
     ],
     "code": [
      "",
      ""
     ],
     "solution": [
-     "price = float(input(\"Pris: \"))\npeople = int(input(\"Faint o bobl? \"))\ntotal = price * people - 5\nprint(f\"£{total:.2f}\")\n",
-     "price = float(input(\"Price: \"))\npeople = int(input(\"How many people? \"))\ntotal = price * people - 5\nprint(f\"£{total:.2f}\")\n"
+     "price = float(input(\"Pris: \"))\npeople = int(input(\"Faint o bobl? \"))\ntotal = price * people - 5\nprint(\"£\" + str(total))\n",
+     "price = float(input(\"Price: \"))\npeople = int(input(\"How many people? \"))\ntotal = price * people - 5\nprint(\"£\" + str(total))\n"
     ],
     "checks": [
      [
-      "Mae 6.5 a 4 yn rhoi £21.00",
-      "6.5 and 4 give £21.00",
+      "Mae 6.5 a 4 yn rhoi £21.0",
+      "6.5 and 4 give £21.0",
       [
-       "'£21.00' in p.run(6.5, 4)",
-       "'£21.00' in p.run(6.5, 4)"
+       "21 in nums(p.run(6.5, 4)) and '£' in p.cap.text()",
+       "21 in nums(p.run(6.5, 4)) and '£' in p.cap.text()"
       ]
      ],
      [
-      "Mae 7.25 a 2 yn rhoi £9.50",
-      "7.25 and 2 give £9.50",
+      "Mae 7.25 a 2 yn rhoi £9.5",
+      "7.25 and 2 give £9.5",
       [
-       "'£9.50' in p.run(7.25, 2)",
-       "'£9.50' in p.run(7.25, 2)"
+       "9.5 in nums(p.run(7.25, 2)) and '£' in p.cap.text()",
+       "9.5 in nums(p.run(7.25, 2)) and '£' in p.cap.text()"
       ]
      ]
     ],
@@ -2523,12 +2592,22 @@ const SECTIONS = [
     ],
     [
      [
+      "share = 10 / 3\nprint(\"£\" + str(round(share, 2)))",
+      "share = 10 / 3\nprint(\"£\" + str(round(share, 2)))"
+     ],
+     [
+      "Mae round() yn talgrynnu i 2 le degol. Mae str() yn ei droi'n destun: £3.33.",
+      "round() rounds to 2 decimal places. str() turns it into text: £3.33."
+     ]
+    ],
+    [
+     [
       "total = 7.5\nprint(f\"£{total:.2f}\")",
       "total = 7.5\nprint(f\"£{total:.2f}\")"
      ],
      [
-      "Mae :.2f yn dangos 2 le degol: £7.50.",
-      ":.2f shows 2 decimal places: £7.50."
+      "Dewisol: gelwir hwn yn f-string. Mae'n dangos £7.50 yn lle £7.5. Does dim rhaid i chi ei ddefnyddio.",
+      "Optional: this is called an f-string. It shows £7.50 instead of £7.5. You don't have to use it."
      ]
     ]
    ],
@@ -2604,27 +2683,27 @@ const SECTIONS = [
        "What will be on the screen?"
       ],
       "code": [
-       "cost = 3.5\nprint(f\"{cost:.2f}\")\n",
-       "cost = 3.5\nprint(f\"{cost:.2f}\")\n"
+       "cost = 4.6789\nprint(round(cost, 2))\n",
+       "cost = 4.6789\nprint(round(cost, 2))\n"
       ],
       "options": [
        [
-        "3.5",
-        "3.5"
+        "4.67",
+        "4.67"
        ],
        [
-        "3.50",
-        "3.50"
+        "4.68",
+        "4.68"
        ],
        [
-        "4",
-        "4"
+        "5",
+        "5"
        ]
       ],
       "answer": 1,
       "why": [
-       "Mae <code>.2f<\/code> bob amser yn dangos 2 le degol.",
-       "<code>.2f<\/code> always shows 2 decimal places."
+       "Mae 2 yn golygu 2 le degol. Mae 4.6789 yn nes at 4.68 nag at 4.67.",
+       "2 means 2 decimal places. 4.6789 is closer to 4.68 than to 4.67."
       ]
      },
      4
@@ -4377,7 +4456,7 @@ const TIPS = [
 [/name '(Print|Input|Int|Float|Str|Forward|Backward|Left|Right|Color|Goto|Circle|Speed)' is not/, ['Mae Python yn gweld priflythrennau a llythrennau bach yn wahanol. Defnyddiwch lythyren fach.', 'Python treats capital and small letters as different. Use a small letter.']],
 [/name 'colour'|attribute '\w*colour'/, ['Mae turtle yn defnyddio\'r sillafu Americanaidd: color', 'Turtle uses the American spelling: color']],
 [/name 'turtle' is not/, ['Gyda from turtle import *, ysgrifennwch forward(100) yn unig, heb turtle. o\'i flaen.', 'With from turtle import *, just write forward(100), without turtle. in front.']],
-[/can only concatenate str|unsupported operand.*'str'/, ['Testun yw un gwerth a rhif yw\'r llall. Defnyddiwch int( ) neu float( ) i droi\'r testun yn rhif.', 'One value is text and the other is a number. Use int( ) or float( ) to turn the text into a number.']],
+[/can only concatenate str|unsupported operand.*'str'/, ['Testun yw un gwerth a rhif yw\'r llall. I adio, defnyddiwch int( ) neu float( ). I\'w huno yn un testun, defnyddiwch str( ) o gwmpas y rhif.', 'One value is text and the other is a number. To add them, use int( ) or float( ). To join them as text, put str( ) around the number.']],
 [/multiply sequence by non-int/, ['Rhif sydd ei angen yma, nid testun. Tynnwch y dyfynodau, neu defnyddiwch float( ).', 'This needs a number, not text. Take away the quotes, or use float( ).']],
 [/missing \d+ required positional/, ['Mae gwerth ar goll yn y cromfachau.', 'A value is missing from the brackets.']],
 ];
@@ -4462,6 +4541,11 @@ async function ready() {
 
 let D = {done:{}, code:{}, at:''}; try { D = {...D, ...JSON.parse(get('csdt-dechrau') || '{}')}; } catch (e) {}
 const save = () => put('csdt-dechrau', JSON.stringify(D));
+if (D.v !== 2) { // these steps changed from f-strings to commas and +, so old saved code no longer fits them
+  for (const k of ['newidynnau-7', 'newidynnau-8', 'mewnbwn-1', 'mewnbwn-7', 'cyfrifo-4', 'cyfrifo-5', 'cyfrifo-6', 'cyfrifo-7']) delete D.code[k];
+  if (D.done['newidynnau-8']) { delete D.done['newidynnau-8']; D.done['newidynnau-9'] = 1; }
+  D.v = 2;
+}
 const html = (n, s) => { n.innerHTML = s; return n; }; // only for text written in this page
 const link = (href, cls, text) => { const a = el('a', cls, text); a.href = href; return a; };
 let sec = null, n = 0, step = null, now = {}; // now: hints used, order of lines, answers in gaps
