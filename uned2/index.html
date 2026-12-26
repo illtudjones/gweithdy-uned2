@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <title>Gweithdy Uned 2</title>
-<meta name="claude:search" content="A bilingual Welsh and English Python practice workshop for WJEC GCSE Computer Science Unit 2. Pupils write and run real Python in the browser, open working Tkinter windows, save files, trace variables and check their answers over 16 weekly steps. Teal staircase header, code editor and output panel. Also known as: Unit 2 workshop, online Python IDE, Tkinter in the browser.">
+<meta name="claude:search" content="A bilingual Welsh and English Python practice workshop for WJEC GCSE Computer Science Unit 2. Pupils write and run real Python in the browser, open working Tkinter windows, save files, trace variables and check their answers over 16 weekly steps. Slate grey and purple, light or dark, with a week list, code editor and output panel. Also known as: Unit 2 workshop, online Python IDE, Tkinter in the browser.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../lib/codemirror.css">
+<script>try{const t=localStorage.getItem('dysgu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1a);--ink:light-dark(#0d2222,#e6f2f1);--soft:light-dark(#eef6f5,#132828);--line:light-dark(#b9d3d1,#2c4a49);--teal:#099996;--on:#041c1c;--hot:light-dark(#c2331a,#ff8b70);--ok:light-dark(#056b5f,#5fe0c8);--link:light-dark(#006a69,#5fd6d2);--mono:"Atkinson Hyperlegible Mono",ui-monospace,Consolas,monospace}
+:root{color-scheme:light dark;--bg:light-dark(#e6e8ec,#16181d);--soft:light-dark(#f6f7f9,#1c1f25);--strip:light-dark(#eef0f3,#1a1d22);--ink:light-dark(#22252d,#eceef2);--mut:light-dark(#4c515d,#adb3bf);--line:light-dark(#bcc1ca,#363b45);--edge:light-dark(#7d8492,#6b7280);--acc:light-dark(#7a4fc0,#b093ec);--onacc:light-dark(#fff,#1a1426);--txt:light-dark(#5f35a3,#c4abf5);--track:light-dark(#c9cdd6,#363b45);--sel:light-dark(#22252d,#2b2f38);--hot:light-dark(#a8261b,#ff9d93);--link:var(--txt);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:600}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px}
-:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scroll,pre{overflow-x:auto}
-code,pre{font-family:var(--mono);font-size:.94em}
+code,pre{font-family:var(--mono);font-size:.9em}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -25,80 +27,72 @@ code,pre{font-family:var(--mono);font-size:.94em}
 <body>
 
 <style>
-header{background:var(--teal);color:var(--on);padding:14px max(16px,2.5vw) 0}
-.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-.top h1{font-size:clamp(26px,3.4vw,38px);font-weight:800}
-.top p{margin:0;flex:1 1 200px}
-.top a{color:var(--on);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.top button{background:none;border:2px solid var(--on);border-radius:6px;padding:4px 14px;font-weight:600}
-.top button:hover{background:var(--on);color:#fff}
-.steps{display:flex;align-items:flex-end;gap:3px;margin-top:8px;overflow-x:auto;padding:5px 5px 0}
-.steps button{flex:1 0 46px;position:relative;border:0;padding:0;background:#067472;color:#fff;border-radius:4px 4px 0 0;overflow:hidden;font-weight:800;font-size:18px;min-height:44px}
-.steps button i{position:absolute;inset:auto 0 0 0;background:#ffd84d;display:block}
-.steps button span{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#045756;border-radius:4px;padding:0 6px}
-.steps button[aria-current=true]{background:var(--bg);color:var(--ink)}
-.steps button[aria-current=true] span{background:var(--bg);color:var(--ink);box-shadow:inset 0 -4px 0 var(--hot)}
-.steps b{flex:0 0 auto;align-self:flex-end;padding:0 6px 8px 10px;font-size:15px;line-height:1.15;height:140px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 24px;border-bottom:1px solid var(--line);color:var(--mut)}
+header h1{font-size:23px;letter-spacing:-.03em;color:var(--ink);margin-right:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
+header h1 a{text-decoration:none;font-weight:700}header h1 a:hover{text-decoration:underline}header h1 a+span{font-size:18px;font-weight:400;letter-spacing:0;color:var(--mut)}
+header p{margin:0 14px 0 0}
+header button{border:0;background:none;padding:4px 10px;border-radius:4px}header button:hover{background:var(--soft);color:var(--ink)}
+header #theme{border:1px solid var(--edge);color:var(--ink);font-weight:600;display:inline-flex;align-items:center;gap:9px;padding:0 14px;margin-left:6px}
+#theme i{width:17px;height:17px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 </style>
 <header>
-  <div class="top">
-    <h1 data-t="title"></h1>
-    <p id="count"></p>
-    <a href="../" data-t="home"></a>
-    <button id="copyall" data-t="summary"></button>
-    <button id="play" data-t="play"></button>
-    <button id="lang"></button>
-  </div>
-  <nav class="steps" id="steps" aria-label="Wythnosau / Weeks"></nav>
+  <h1><a href="../">Dysgu</a><span data-t="title"></span></h1>
+  <p id="count"></p>
+  <button id="copyall" data-t="summary"></button>
+  <button id="play" data-t="play"></button>
+  <button id="lang"></button>
+  <button id="theme"><i></i><span id="themet"></span></button>
 </header>
 
 <style>
-main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 26px;padding:18px max(16px,2.5vw) 40px}
-.week{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;grid-column:1/-1}
-.week h2{font-size:22px;font-weight:800;margin-right:auto}
-.week button{border:2px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 14px;text-align:start}
-.week button[aria-pressed=true]{border-color:var(--teal);background:var(--soft);font-weight:600}
-.week small{font-size:14px;opacity:.85}
-#brief h3{font-size:clamp(26px,2.6vw,34px);font-weight:800;margin-bottom:4px}
-#brief .meta{margin:0 0 10px;font-size:15px}
-#brief ul,#brief ol{padding-inline-start:22px;margin:8px 0}
-#brief li{margin:3px 0}
-#brief code{background:var(--soft);padding:1px 4px;border-radius:3px}
-#brief pre{background:var(--soft);padding:12px;border-radius:6px}
-table{border-collapse:collapse;font-size:16px}
-th,td{border-bottom:1px solid var(--line);padding:5px 14px 5px 0;text-align:start;vertical-align:top}
-#hint{border-top:2px solid var(--teal);padding-top:8px;margin-top:14px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.bar button{border:2px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 14px;font-weight:600}
-.bar button:hover{border-color:var(--teal)}
-.bar .go{background:var(--teal);border-color:var(--teal);color:var(--on)}
-.bar .chk{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.bar button:disabled{opacity:.5;cursor:default}
-.CodeMirror,#plain{border:2px solid var(--line);border-radius:6px;height:430px;width:100%;font:16px/1.5 var(--mono);background:var(--bg);color:var(--ink)}
-#plain{padding:10px;resize:vertical;tab-size:4}
-.CodeMirror-gutters{background:var(--soft);border-color:var(--line)}
-.CodeMirror-linenumber{color:var(--ink);opacity:.65}
+main{display:grid;grid-template-columns:332px minmax(0,400px) minmax(0,1fr);min-height:calc(100vh - 66px)}
+#steps{border-right:1px solid var(--line);padding:10px 0}
+#steps button{display:flex;gap:12px;align-items:center;width:100%;min-height:46px;padding:4px 22px 4px 24px;border:0;background:none;color:var(--mut);font-size:16px;text-align:start;line-height:1.2}
+#steps button:hover{color:var(--ink);background:var(--soft)}
+#steps span{width:20px;flex:none;font-size:14px}#steps i{margin-left:auto;width:34px;height:9px;background:var(--track);flex:none}#steps i b{display:block;height:100%;background:var(--acc)}
+#steps button[aria-current=true]{background:var(--sel);color:#fff;font-weight:600}#steps [aria-current=true] i{background:#5b616e}#steps [aria-current=true] i b{background:#c4abf5}
+#wksel{display:none;width:100%;min-height:52px;border:0;border-radius:0;background:#22252d;color:#fff;font-weight:600;padding:0 16px}
+.task{border-right:1px solid var(--line);padding:24px 28px 34px}
+#wname{margin:0 0 12px;color:var(--mut);font-size:16px}
+#pair{display:flex;border:1px solid var(--edge);border-radius:4px;overflow:hidden}#pair:empty{display:none}
+#pair button{flex:1;border:0;background:none;color:var(--mut);padding:6px 10px;font-size:15px;line-height:1.25}#pair button+button{border-left:1px solid var(--edge)}#pair button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}#pair small{font-size:14px;white-space:nowrap}
+#brief h3{font-size:clamp(28px,2.5vw,37px);letter-spacing:-.035em;margin:20px 0 6px}
+#brief .meta{margin:0 0 12px;font-size:15px;color:var(--mut)}
+#brief ul{list-style:none;padding:0;margin:14px 0}#brief ul li{padding:10px 0;border-top:1px solid var(--line)}
+#brief ol{padding-inline-start:24px;margin:12px 0}#brief ol li{margin:6px 0}
+#brief code{color:var(--txt)}#brief pre,#tracetask pre,#files pre{background:var(--soft);padding:12px 14px;border-radius:4px;margin:6px 0 12px}
+table{border-collapse:collapse;font-size:16px}th,td{border-bottom:1px solid var(--line);padding:6px 14px 6px 0;text-align:start;vertical-align:top}
+#hint{border-top:1px solid var(--acc);padding-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.bar button{border:1px solid var(--edge);background:none;border-radius:4px;padding:4px 15px;font-weight:600}.bar button:hover{border-color:var(--acc);color:var(--txt)}
+.bar .go{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.bar .go:hover{color:var(--onacc);filter:brightness(1.08)}
+.bar .chk{background:var(--ink);border-color:var(--ink);color:var(--bg)}.bar .chk:hover{color:var(--bg)}
+#tools{padding:10px 20px;border-bottom:1px solid var(--line);background:var(--strip)}
+.CodeMirror,#plain{border:0;height:max(400px,calc(100vh - 430px));width:100%;font:16px/1.6 var(--mono);background:var(--soft);color:var(--ink)}
+#plain{padding:14px;resize:vertical;tab-size:4;display:block}
+.CodeMirror-lines{padding:12px 0}.CodeMirror pre.CodeMirror-line{padding-left:14px}
+.CodeMirror-gutters{background:var(--soft);border:0}.CodeMirror-linenumber{color:var(--mut);padding-left:14px}
 .CodeMirror-cursor{border-color:var(--ink)}
-.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:light-dark(#bfe6e4,#1f5a59)}
-.cm-s-default .cm-keyword,.cm-s-default .cm-operator.cm-word{color:light-dark(#9b2411,#ff9c84);font-weight:600}
-.cm-s-default .cm-string{color:light-dark(#0b6b2e,#8fdc9f)}
-.cm-s-default .cm-comment{color:light-dark(#5a6463,#a3b5b3)}
-.cm-s-default .cm-number{color:light-dark(#6a3fa0,#ccb0f5)}
-.cm-s-default .cm-def,.cm-s-default .cm-builtin{color:light-dark(#00538a,#8fcaf5)}
-.cm-s-default .cm-variable-2,.cm-s-default .cm-variable-3,.cm-s-default .cm-meta{color:inherit}
-.badline{background:light-dark(#ffe0d8,#4d2118)}
-@media(min-width:1000px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr) minmax(0,5fr)}}
-@media(max-width:600px){.top button{padding:4px 10px}.steps button{flex-basis:38px}}
-@media(min-width:680px) and (max-width:999px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#brief{grid-column:1/-1}}
+.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:light-dark(#d9cdf0,#44356a)}
+.cm-s-default .cm-keyword{color:var(--txt);font-weight:600}
+.cm-s-default .cm-string{color:light-dark(#2f5594,#9dc0f5)}
+.cm-s-default .cm-comment{color:var(--mut)}
+.cm-s-default .cm-number{color:light-dark(#8a3f86,#eba6e4)}
+.cm-s-default .cm-def,.cm-s-default .cm-builtin,.cm-s-default .cm-variable-2,.cm-s-default .cm-variable-3,.cm-s-default .cm-meta{color:inherit}
+.badline{background:light-dark(#f8d9d5,#4d2320)}
+#work>p,#tracetask{padding:0 20px}#tracetask{padding-block:20px}#written{padding:20px 24px 34px}
+@media(max-width:1180px){main{grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-rows:auto 1fr}#steps{display:none}#wksel{display:block;grid-column:1/-1}}
+@media(max-width:760px){main{display:block}.task{border:0;padding:20px 16px 24px}header{padding:10px 16px}header p{width:100%;order:9;margin:0}header button{padding:4px 7px}#tools{padding:10px 16px;border-top:1px solid var(--line)}.CodeMirror,#plain{height:380px}#written,#tracetask{padding-inline:16px}}
 </style>
 <main>
-  <div class="week"><h2 id="wname"></h2><div id="pair" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
-  <section id="brief" aria-live="polite"></section>
-
+  <nav id="steps" aria-label="Wythnosau / Weeks"></nav>
+  <select id="wksel" aria-label="Wythnos / Week"></select>
+  <div class="task"><p id="wname"></p><div id="pair"></div><section id="brief" aria-live="polite"></section></div>
+  <div class="ed">
   <section id="work">
     <div class="bar" id="tools">
       <button class="go" id="run" data-t="run"></button>
-      <button class="chk" id="check" data-t="check"></button>
+      <button id="check" data-t="check"></button>
       <button id="trace" data-t="trace"></button>
       <button id="copy" data-t="copy"></button>
       <button id="reset" data-t="reset"></button>
@@ -109,22 +103,23 @@ th,td{border-bottom:1px solid var(--line);padding:5px 14px 5px 0;text-align:star
   </section>
 
   <style>
-  .tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
-  .tabs button{border:0;border-bottom:4px solid transparent;background:none;padding:4px 10px;font-weight:600}
-  .tabs button[aria-selected=true]{border-color:var(--teal)}
-  #screen{background:light-dark(#dceeed,#102f2e);border-radius:6px;min-height:160px;padding:14px;overflow:auto;position:relative}
-  #screen:empty{display:none}
-  .con{background:light-dark(#0d2222,#061010);color:#e9f5f4;border-radius:6px;padding:12px;min-height:190px;max-height:430px;overflow:auto;font:15px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
-  .con .err{color:#ffab98}.con .typed{color:#ffd84d}
-  .con input{background:#1c3b3b;color:#ffd84d;border:0;border-bottom:2px solid #ffd84d;font:16px var(--mono);width:min(16em,90%);padding:4px 6px}
-  .oops{border:2px solid var(--hot);border-radius:6px;padding:10px 12px;margin-top:8px}
-  .oops b{color:var(--hot)}
+  #side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));border-top:1px solid var(--line)}
+  #side>div{padding:14px 20px 26px}#side>div+div{border-left:1px solid var(--line)}
+  #side h4{margin:0;font-weight:600;min-height:44px;display:flex;align-items:center}
+  .tabs{display:flex;flex-wrap:wrap;gap:4px 18px}
+  .tabs button{border:0;border-bottom:3px solid transparent;background:none;padding:4px 0;color:var(--mut)}
+  .tabs button[aria-selected=true]{border-color:var(--acc);color:var(--ink);font-weight:600}
+  #screen{overflow:auto;padding:4px 0}#screen:empty{display:none}
+  .con{background:var(--soft);border-radius:4px;padding:12px 14px;min-height:120px;max-height:380px;overflow:auto;font:15px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+  .con .err{color:var(--hot)}.con .typed{color:var(--txt)}
+  .con input{background:var(--bg);border:0;border-bottom:2px solid var(--acc);font:16px var(--mono);width:min(16em,90%);padding:4px 6px}
+  .oops{border:1px solid var(--hot);border-radius:4px;padding:10px 14px;margin-top:10px}.oops b{color:var(--hot)}
   .res{list-style:none;padding:0;margin:0}
-  .res li{padding:8px 0 8px 34px;border-bottom:1px solid var(--line);position:relative}
-  .res li::before{position:absolute;left:4px;font-weight:800;font-size:20px;line-height:1.2}
-  .res .y::before{content:"✓";color:var(--ok)}.res .n::before{content:"✗";color:var(--hot)}
-  .res small{display:block;font-size:14px}
-  .score{font-size:30px;font-weight:800;margin:0 0 6px}
+  .res li{padding:9px 0 9px 32px;border-top:1px solid var(--line);position:relative}
+  .res li::before{position:absolute;left:2px;font-weight:700;font-size:18px;line-height:1.4}
+  .res .y::before{content:"✓";color:var(--txt)}.res .n::before{content:"✗";color:var(--hot)}
+  .res small{display:block;font-size:14px;color:var(--mut)}
+  .score{font-size:32px;font-weight:600;letter-spacing:-.03em;margin:8px 0 4px}
   .win{background:#f0f0f0;color:#000;color-scheme:light;border:1px solid #777;border-radius:6px;box-shadow:0 3px 0 #0003;display:inline-block;margin:0 12px 12px 0;max-width:100%;vertical-align:top;font:14px/1.3 system-ui,sans-serif}
   .win>.cap{display:flex;align-items:center;gap:10px;background:#fff;border-radius:6px 6px 0 0;border-bottom:1px solid #ccc;padding-left:10px;font-size:14px}
   .win>.cap span{flex:1}
@@ -133,40 +128,41 @@ th,td{border-bottom:1px solid var(--line);padding:5px 14px 5px 0;text-align:star
   .body{position:relative;overflow:auto;padding:1px;min-width:180px;min-height:24px}
   .win button,.win select{min-height:0;cursor:default}
   .win .b{border:1px solid #8a8a8a;background:#e6e6e6;border-radius:3px;padding:4px 10px;font-size:14px}
-  .win .b:hover:not(:disabled){background:#d4e8e7}
+  .win .b:hover:not(:disabled){background:#ddd6ea}
   .win .e{border:1px solid #8a8a8a;background:#fff;color:#000;padding:3px 4px;font-size:14px;border-radius:0}
   .win .e:disabled{background:#eee}
   .win label{display:inline-flex;gap:5px;align-items:center;padding:2px}
   .win fieldset{border:1px solid #aaa;margin:0;padding:4px}
   .pk{display:flex;flex:1}
-  .dlg{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:9;padding:16px}
-  .dlg>div{background:#fff;color:#000;border-radius:8px;max-width:420px;width:100%;padding:18px}
+  .dlg{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:9;padding:16px}
+  .dlg>div{background:#fff;color:#22252d;border-radius:6px;max-width:420px;width:100%;padding:18px}
   .dlg h3{font-size:20px;margin-bottom:6px}
-  .dlg button{border:2px solid #099996;background:#fff;border-radius:6px;padding:4px 20px;margin:12px 8px 0 0;font-weight:600}
-  @media(min-width:680px){#written{grid-column:auto/span 2}}
-  #written textarea{width:100%;min-height:330px;border:2px solid var(--line);border-radius:6px;padding:12px;background:var(--bg)}
-  #written label{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-  #written label input{width:24px;height:24px;flex:none;accent-color:var(--teal)}
-  #tracetask td input{width:5em;min-height:44px;border:2px solid var(--line);border-radius:4px;background:var(--bg);text-align:center;font-family:var(--mono)}
-  #tracetask .good{border-color:var(--ok)!important}#tracetask .badc{border-color:var(--hot)!important;border-style:dashed!important}
-  #tracetask pre,#files pre{background:var(--soft);padding:12px;border-radius:6px;margin:4px 0 12px}
-  footer{background:var(--teal);color:var(--on);padding:18px max(16px,2.5vw)}
-  footer p{margin:4px 0;max-width:75ch}
-  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;z-index:10}
+  .dlg button{border:1px solid #7a4fc0;background:#fff;border-radius:4px;padding:4px 20px;margin:12px 8px 0 0;font-weight:600}
+  #written textarea{width:100%;min-height:360px;border:1px solid var(--edge);border-radius:4px;padding:12px;background:var(--soft)}
+  #written label{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  #written label input{width:24px;height:24px;flex:none;accent-color:var(--acc)}
+  #tracetask td input{width:5em;min-height:44px;border:1px solid var(--edge);border-radius:4px;background:var(--soft);text-align:center;font-family:var(--mono)}
+  #tracetask .good{border:2px solid var(--acc)!important}#tracetask .badc{border:2px dashed var(--hot)!important}
+  footer{border-top:1px solid var(--line);color:var(--mut);padding:18px 24px 26px;font-size:16px}
+  footer p{margin:4px 0;max-width:80ch}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:4px;z-index:10}
+  @media(max-width:760px){#side>div+div{border-left:0;border-top:1px solid var(--line)}#side>div{padding-inline:16px}}
   </style>
   <section id="side">
-    <div class="tabs" role="tablist">
-      <button role="tab" id="t-out" data-t="tout"></button>
-      <button role="tab" id="t-res" data-t="tres"></button>
-      <button role="tab" id="t-files" data-t="tfiles"></button>
-      <button role="tab" id="t-tr" data-t="ttr"></button>
+    <div id="p-out"><h4 data-t="tout"></h4><div id="screen"></div><div class="con" id="con" role="log"></div><div id="oops"></div></div>
+    <div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-res" data-t="tres"></button>
+        <button role="tab" id="t-files" data-t="tfiles"></button>
+        <button role="tab" id="t-tr" data-t="ttr"></button>
+      </div>
+      <div id="p-res"></div>
+      <div id="p-files" hidden><div id="files"></div></div>
+      <div id="p-tr" hidden></div>
     </div>
-    <div id="p-out"><div id="screen"></div><div class="con" id="con" role="log"></div><div id="oops"></div></div>
-    <div id="p-res" hidden></div>
-    <div id="p-files" hidden><div id="files"></div></div>
-    <div id="p-tr" hidden></div>
   </section>
   <section id="written" hidden></section>
+  </div>
 </main>
 <footer><p data-t="foot1"></p><p data-t="foot2"></p></footer>
 <div id="toast" role="status" hidden></div>
@@ -363,8 +359,10 @@ def listing(path):
 
 def reset_files(task_id, files):
     path = folder(task_id)
+    os.makedirs(ROOT, exist_ok=True)
+    os.chdir(ROOT)  # a folder can't be removed while the program is still in it
     shutil.rmtree(path, ignore_errors=True)
-    os.makedirs(path)
+    os.makedirs(path, exist_ok=True)
     for name, text in json.loads(files).items():
         with open(os.path.join(path, name), "w", encoding="utf-8") as h:
             h.write(text)
@@ -1518,7 +1516,7 @@ window.mainloop()
  '<p>Try out any idea here. Real Python runs in your browser: you can open Tkinter windows, ask for input and save text files. There are no checks.</p>']};
 
 const S_ = {
-title:['Gweithdy Uned 2','Unit 2 Workshop'], home:['Pob adnodd','All resources'], play:['Maes chwarae','Playground'], summary:['Copïo fy nghynnydd','Copy my progress'],
+title:['Gweithdy Uned 2','Unit 2 Workshop'], light:['Golau','Light'], dark:['Tywyll','Dark'], home:['Pob adnodd','All resources'], play:['Maes chwarae','Playground'], summary:['Copïo fy nghynnydd','Copy my progress'],
 run:['Rhedeg','Run'], check:['Gwirio','Check'], trace:['Olrhain','Trace'], copy:['Copïo','Copy'], reset:['Ailosod','Reset'],
 tout:['Allbwn','Output'], tres:['Gwiriadau','Checks'], tfiles:['Ffeiliau','Files'], ttr:['Olrhain','Trace'],
 queue:['Mewnbwn y rhaglen, wedi\'i wahanu â / (nid yw\'r porwr hwn yn gallu oedi am fewnbwn)','Program input, separated by / (this browser can\'t pause for input)'],
@@ -1597,19 +1595,20 @@ function mark(line) { unmark(); if (cm && line) { marked = cm.addLineClass(line 
 // ---------------------------------------------------------------- drawing the page
 function steps() {
   const now = task && task.id !== 'play' ? +task.id.slice(0, -1) : 0;
-  const box = $('steps');
-  box.innerHTML = WEEKS.map(([n]) => {
+  $('steps').innerHTML = WEEKS.map(([n, , name]) => {
     const mine = TASKS.filter(x => +x.id.slice(0, -1) === n), all = mine.reduce((s, x) => s + total(x), 0), got = mine.reduce((s, x) => s + (D.best[x.id] || 0), 0);
-    return `<button data-w="${n}" aria-current="${n === now}" aria-label="${t('week')} ${n}: ${got}/${all}" style="height:${48 + n * 5.6}px"><i style="height:${100 * got / all}%"></i><span>${n}</span></button>`;
-  }).join('') + `<b>${t('exam')}</b>`;
-  box.querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.w + 'a'));
-  const cur = box.querySelector('[aria-current=true]'); if (cur) box.scrollLeft = cur.offsetLeft - box.offsetLeft - box.clientWidth / 2;
+    return `<button data-w="${n}" aria-current="${n === now}" aria-label="${t('week')} ${n}, ${L(name)}: ${got}/${all}"><span>${n}</span>${L(name)}<i><b style="width:${100 * got / all}%"></b></i></button>`;
+  }).join('');
+  $('steps').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.w + 'a'));
+  $('wksel').innerHTML = (now ? '' : `<option value="">${t('play')}</option>`) + WEEKS.map(([n, , name]) => `<option value="${n}" ${n === now ? 'selected' : ''}>${n}. ${L(name)}</option>`).join('');
 }
+$('wksel').onchange = e => { if (e.target.value) go(e.target.value + 'a'); };
 function results(html) { $('p-res').innerHTML = html || `<p>${t('nochecks')}</p>`; }
 function tab(name) {
-  for (const k of ['out', 'res', 'files', 'tr']) { $('p-' + k).hidden = k !== name; $('t-' + k).setAttribute('aria-selected', k === name); }
+  if (name === 'out') return;
+  for (const k of ['res', 'files', 'tr']) { $('p-' + k).hidden = k !== name; $('t-' + k).setAttribute('aria-selected', k === name); }
 }
-for (const k of ['out', 'res', 'files', 'tr']) $('t-' + k).onclick = () => tab(k);
+for (const k of ['res', 'files', 'tr']) $('t-' + k).onclick = () => tab(k);
 function showFiles(files) {
   const names = Object.keys(files), box = $('files'); box.textContent = '';
   if (!names.length) box.append(el('p', '', t('nofiles')));
@@ -1631,12 +1630,13 @@ function show() {
   }
   const date = free ? '' : (d => d.getDate() + ' ' + (D.lang ? ['January','February','March','April','May'] : ['Ionawr','Chwefror','Mawrth','Ebrill','Mai'])[d.getMonth()])(day(w[1]));
   $('brief').innerHTML = (free ? '' : `<h3>${L(task.title)}</h3><p class="meta">${total(task)} ${t('marks')} · ${t('spec')} ${task.spec} · ${date}</p>`) + L(task.brief) +
-    (task.hint ? `<p><button id="hintb" style="border:2px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 14px">${t('hint')}</button></p><p id="hint" hidden>${L(task.hint)}</p>` : '');
+    (task.hint ? `<p><button id="hintb" style="border:1px solid var(--edge);background:none;border-radius:4px;padding:4px 14px;font-weight:600">${t('hint')}</button></p><p id="hint" hidden>${L(task.hint)}</p>` : '');
   if (task.hint) $('hintb').onclick = () => { $('hint').hidden = false; $('hintb').parentNode.hidden = true; };
   $('brief').querySelectorAll('table').forEach(x => { const d = el('div', 'scroll'); x.replaceWith(d); d.append(x); });
+  $('themet').textContent = t(document.documentElement.dataset.theme ? (document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark') : matchMedia('(prefers-color-scheme:dark)').matches ? 'light' : 'dark');
   const code = task.kind === 'code';
   $('tools').hidden = $('edit').hidden = !code; $('side').hidden = !code; $('written').hidden = task.kind !== 'written';
-  $('work').hidden = task.kind === 'written'; $('work').style.gridColumn = task.kind === 'trace' ? (innerWidth >= 680 ? 'auto/span 2' : '') : ''; $('tracetask').hidden = task.kind !== 'trace';
+  $('work').hidden = task.kind === 'written'; $('tracetask').hidden = task.kind !== 'trace';
   $('check').hidden = free; $('t-res').hidden = free;
   if (task.kind === 'written') written();
   if (task.kind === 'trace') traceTask();
@@ -1646,7 +1646,7 @@ async function go(id) {
   task = byId(id) || TASKS[0];
   try { history.replaceState(null, '', '#' + task.id); } catch (e) {}
   if (task.kind === 'code') { setCode(D.code[task.id] ?? task.starter); setTimeout(() => cm?.refresh(), 0); }
-  unmark(); clear(); results(''); $('p-tr').innerHTML = `<p>${t('notrace')}</p>`; showFiles(task.files || {}); tab('out'); show();
+  unmark(); clear(); results(''); $('p-tr').innerHTML = `<p>${t('notrace')}</p>`; showFiles(task.files || {}); tab(task.id === 'play' ? 'files' : 'res'); show();
   if (py && task.kind === 'code') py.engine.reset_files(task.id, JSON.stringify(task.files || {}));
 }
 function score(n) { if (n > (D.best[task.id] || 0)) { D.best[task.id] = n; } save(); }
@@ -1672,7 +1672,7 @@ function traceTask() {
   const box = $('tracetask'), id = task.id, c = D.cells[id] ??= {};
   const cell = k => `<input id="c-${k}" aria-label="${k}" value="" autocomplete="off">`;
   box.innerHTML = `<pre></pre><div class="scroll"><table><tr>${task.columns.map(x => `<th>${x}</th>`).join('')}</tr>${task.rows.map((r, i) => `<tr>${r.map((v, j) => `<td>${cell(i + '-' + j)}</td>`).join('')}</tr>`).join('')}</table></div>
-    <p><label for="c-end">${task.final[D.lang]}</label> <input id="c-end" style="min-height:44px;width:8em;border:2px solid var(--line);border-radius:4px;background:var(--bg);font-family:var(--mono);padding:0 8px"></p><div class="bar"><button class="chk" id="ctr">${t('checktr')}</button></div><p class="score" id="trs"></p>`;
+    <p><label for="c-end">${task.final[D.lang]}</label> <input id="c-end" style="min-height:44px;width:8em;border:1px solid var(--edge);border-radius:4px;background:var(--soft);font-family:var(--mono);padding:0 8px"></p><div class="bar"><button class="chk" id="ctr">${t('checktr')}</button></div><p class="score" id="trs"></p>`;
   box.querySelector('pre').textContent = task.code;
   box.querySelectorAll('input').forEach(n => { n.value = c[n.id] || ''; n.oninput = () => { c[n.id] = n.value; n.classList.remove('good', 'badc'); save(); }; });
   const norm = s => s.trim().replace(/[,\s]+/g, ' ');
@@ -1881,6 +1881,10 @@ $('run').onclick = () => run(false); $('trace').onclick = () => run(true); $('ch
 let armed = 0;
 $('reset').onclick = async () => { if (Date.now() - armed > 4000) { armed = Date.now(); return toast(t('sure')); } armed = 0; const id = task.id; delete D.code[id]; save(); await go(id); };
 $('play').onclick = () => go('play');
+const dark = () => { const r = document.documentElement; return r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; };
+const themeText = () => $('themet').textContent = t(dark() ? 'light' : 'dark');
+$('theme').onclick = () => { const v = dark() ? 'light' : 'dark'; document.documentElement.dataset.theme = v; try { localStorage.setItem('dysgu-theme', v); } catch (e) {} themeText(); };
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', themeText);
 $('lang').onclick = () => { D.lang = 1 - D.lang; save(); try { localStorage.setItem('dysgu-lang', D.lang); } catch (e) {} show(); results(''); };
 $('copyall').onclick = () => copy([`${t('title')} · ${new Date().toLocaleDateString('en-GB')}`, ...WEEKS.map(([n, , name]) => `${t('week')} ${n} ${L(name)}: ` + TASKS.filter(x => parseInt(x.id) === n).map(x => `${L(x.title)} ${D.best[x.id] || 0}/${total(x)}`).join('; '))].join('\n'));
 window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (byId(id) && id !== task.id) go(id); });
