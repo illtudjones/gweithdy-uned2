@@ -54,11 +54,22 @@ footer{padding:22px max(20px,4vw) 40px;color:var(--mut);font-size:16px}
 // ---- To add a resource, copy one block in RESOURCES and change it. ----
 // Text is always [Welsh, English]. A section appears once it has a resource in it.
 const SECTIONS = {
+  python: ['Python', 'Python'],
   gcse_cs: ['TGAU Cyfrifiadureg', 'GCSE Computer Science'],
   gcse_dt: ['TGAU Technoleg Ddigidol', 'GCSE Digital Technology'],
   a_cs: ['Safon Uwch Cyfrifiadureg', 'A Level Computer Science'],
 };
 const RESOURCES = [
+  {
+    section: 'python', link: 'dechrau/',
+    title: ['Dechrau Python', 'Start Python'],
+    text: ['Camau bach i ddechreuwyr, neu i adolygu', 'Small steps for beginners, or for a recap'],
+  },
+  {
+    section: 'python', link: 'turtle/',
+    title: ['Celf Turtle', 'Turtle Art'],
+    text: ['Tynnwch luniau gyda chod Python', 'Draw pictures with Python code'],
+  },
   {
     section: 'gcse_cs', link: 'uned2/',
     title: ['Gweithdy Uned 2', 'Unit 2 Workshop'],
