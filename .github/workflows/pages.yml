@@ -19,8 +19,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Add Python and the code editor
         run: |
-          mkdir -p site/lib site/pyodide py cm
+          mkdir site
           cp index.html site/
+          for page in */index.html; do [ "$page" = site/index.html ] || cp -r "$(dirname "$page")" site/; done
+          mkdir -p site/lib site/pyodide py cm
           npm pack pyodide@314.0.8 codemirror@5.65.16
           tar xzf pyodide-314.0.8.tgz -C py
           tar xzf codemirror-5.65.16.tgz -C cm
