@@ -1,0 +1,2966 @@
+<!DOCTYPE html>
+<html lang="cy">
+<head>
+<meta charset="utf-8">
+<title>Dechrau Python</title>
+<meta name="claude:search" content="A bilingual Welsh and English starter and recap site for Python beginners. Four sections (output, variables, input, selection) of small steps: run, predict, put lines in order, fill gaps, fix and write real Python in the browser, with hints and a short recap for each. Slate grey and purple, light or dark. Also known as: learn Python from scratch, beginner coding course.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../lib/codemirror.css">
+<script>try{const t=localStorage.getItem('csdt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6e8ec,#16181d);--soft:light-dark(#f6f7f9,#1c1f25);--strip:light-dark(#eef0f3,#1a1d22);--ink:light-dark(#22252d,#eceef2);--mut:light-dark(#4c515d,#adb3bf);--line:light-dark(#bcc1ca,#363b45);--edge:light-dark(#7d8492,#6b7280);--acc:light-dark(#7a4fc0,#b093ec);--onacc:light-dark(#fff,#1a1426);--txt:light-dark(#5f35a3,#c4abf5);--track:light-dark(#c9cdd6,#363b45);--sel:light-dark(#22252d,#2b2f38);--hot:light-dark(#a8261b,#ff9d93);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+--g1:light-dark(#b7bdc8,#262a32);--g2:light-dark(#c6cbd4,#2e333d);--g3:light-dark(#8f97a6,#3a404c);--g4:light-dark(#a7aebb,#474e5c);--p1:light-dark(#4d3a78,#5b3f99);--p2:light-dark(#644a99,#7450c0);--p3:light-dark(#7a4fc0,#9a76e2);--p4:light-dark(#8d6fc4,#b79bf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:600}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}button:disabled{opacity:.45;cursor:default}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+code,pre{font-family:var(--mono);font-size:.9em}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 24px;border-bottom:1px solid var(--line);color:var(--mut)}
+header h1{font-size:23px;letter-spacing:-.03em;color:var(--ink);margin-right:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
+header h1 a{text-decoration:none;font-weight:700}header h1 a:hover{text-decoration:underline}header h1 a+*{font-size:18px;font-weight:400;letter-spacing:0;color:var(--mut)}
+header button{border:0;background:none;padding:4px 10px;border-radius:4px}header button:hover{background:var(--soft);color:var(--ink)}
+header #theme{border:1px solid var(--edge);color:var(--ink);font-weight:600;display:inline-flex;align-items:center;gap:9px;padding:0 14px;margin-left:6px}
+#theme i{width:17px;height:17px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.bar button,.btn{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--edge);background:none;border-radius:4px;padding:4px 15px;font-weight:600;text-decoration:none}.bar button:hover:enabled,.btn:hover{border-color:var(--acc);color:var(--txt)}
+.bar .go,.btn.go{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.bar .go:hover:enabled,.btn.go:hover{color:var(--onacc);filter:brightness(1.08)}
+.CodeMirror,.plain{border:0;width:100%;font:16px/1.6 var(--mono);background:var(--soft);color:var(--ink)}
+.plain{padding:14px;resize:vertical;tab-size:4;display:block}
+.CodeMirror-lines{padding:12px 0}.CodeMirror pre.CodeMirror-line{padding-left:14px}
+.CodeMirror-gutters{background:var(--soft);border:0}.CodeMirror-linenumber{color:var(--mut);padding-left:14px}
+.CodeMirror-cursor{border-color:var(--ink)}
+.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:light-dark(#d9cdf0,#44356a)}
+.cm-keyword{color:var(--txt);font-weight:600}.cm-string{color:light-dark(#2f5594,#9dc0f5)}.cm-comment{color:var(--mut)}.cm-number{color:light-dark(#8a3f86,#eba6e4)}
+.cm-s-default .cm-keyword{color:var(--txt)}.cm-s-default .cm-string{color:light-dark(#2f5594,#9dc0f5)}.cm-s-default .cm-comment{color:var(--mut)}.cm-s-default .cm-number{color:light-dark(#8a3f86,#eba6e4)}
+.cm-s-default .cm-def,.cm-s-default .cm-builtin,.cm-s-default .cm-variable-2,.cm-s-default .cm-variable-3,.cm-s-default .cm-meta{color:inherit}
+.badline{background:light-dark(#f8d9d5,#4d2320)}
+.con{background:var(--soft);border-radius:4px;padding:12px 14px;min-height:92px;max-height:340px;overflow:auto;font:16px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.con .err{color:var(--hot)}.con .typed{color:var(--txt)}
+.con input{background:var(--bg);border:0;border-bottom:2px solid var(--acc);font:16px var(--mono);width:min(16em,90%);padding:4px 6px}
+.oops{border:1px solid var(--hot);border-radius:4px;padding:10px 14px;margin-top:10px}.oops b{color:var(--hot)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:4px;z-index:10}
+.dlg{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:9;padding:16px}
+.dlg form{background:var(--soft);border-radius:6px;max-width:420px;width:100%;padding:18px}
+.dlg h3{font-size:20px;margin-bottom:6px}.dlg p{margin:0 0 8px;white-space:pre-wrap}.dlg input{width:100%;min-height:44px;border:1px solid var(--edge);border-radius:4px;background:var(--bg);padding:0 10px;margin-bottom:12px}
+footer{border-top:1px solid var(--line);color:var(--mut);padding:18px 24px 26px;font-size:16px}footer p{margin:4px 0;max-width:80ch}
+@media(max-width:760px){header{padding:10px 16px}header button{padding:4px 7px}footer{padding-inline:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header h1 a+*{text-decoration:none}
+</style>
+</head>
+<body>
+<header><h1><a href="../">CSDT</a><span data-t="title"></span></h1><button id="lang"></button><button id="theme"><i></i><span id="themet"></span></button></header>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:clamp(34px,4.5vw,64px) max(20px,4vw)}
+.hero h2{font-size:clamp(44px,6.2vw,88px);line-height:1;letter-spacing:-.05em;max-width:8em}
+.hero p{font-size:20px;color:var(--mut);max-width:30em;margin:22px 0 24px}
+.hero .btn{padding:8px 22px}
+#sl{position:absolute;right:0;top:0;height:100%;width:39%}#sl path{transition:fill .5s}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:20px max(20px,4vw);border-top:1px solid var(--line)}
+.sec h3{font-size:27px;letter-spacing:-.025em}.sec p{margin:3px 0 0;color:var(--mut)}
+@media(max-width:800px){#sl{position:static;width:calc(100% + 40px);height:120px;margin:0 -20px 28px;display:block}.hero{padding-top:0}.sec{grid-template-columns:auto 1fr}.sec div{grid-column:1/-1}.sec .btn{justify-self:start}}
+</style>
+<section id="home" hidden>
+  <div class="hero"><svg id="sl" viewBox="0 0 560 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg><h2 data-t="hero"></h2><p data-t="intro"></p><a class="btn go" id="first"></a></div>
+  <div id="secs"></div>
+</section>
+
+<style>
+#lesson{display:grid;grid-template-columns:290px minmax(0,430px) minmax(0,1fr);min-height:calc(100vh - 66px)}
+#nav{border-right:1px solid var(--line);padding:14px 0}
+#nav a{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 20px 4px 24px;text-decoration:none;color:var(--mut);font-size:16px;line-height:1.2}
+#nav a:hover{background:var(--soft);color:var(--ink)}#nav .s{color:var(--ink);font-weight:600;font-size:17px}
+#nav a[aria-current]{background:var(--sel);color:#fff;font-weight:600}
+#nav i{width:16px;height:9px;flex:none;background:var(--track)}#nav i.y{background:var(--acc)}
+#pick{display:none;width:100%;min-height:52px;border:0;border-radius:0;background:#22252d;color:#fff;font-weight:600;padding:0 16px}
+#task{border-right:1px solid var(--line);padding:24px 28px 34px}
+#where{margin:0;color:var(--mut);font-size:16px}
+#task h2{font-size:clamp(28px,2.6vw,38px);letter-spacing:-.035em;margin:8px 0 14px}
+#text{font-size:18px}#text p{margin:0 0 12px}#task code{color:var(--txt);white-space:pre-wrap}
+#do{font-size:18px;font-weight:600;border-top:1px solid var(--line);padding-top:14px;margin:16px 0}#do code{font-weight:600}
+#help{margin:18px 0}#help ol{padding-left:22px;margin:0 0 12px}#help li{margin:8px 0}
+#help pre{background:var(--soft);border-radius:4px;padding:12px 14px}
+#terms{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;font-size:16px}#terms h3{font-size:16px;margin-bottom:6px}#terms div{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 0}#terms span+span{color:var(--mut)}
+#work{padding:20px 24px 34px}
+#edit{border:1px solid var(--line);border-radius:4px;overflow:hidden}#edit .CodeMirror,.plain{height:auto;min-height:150px}.CodeMirror-scroll{min-height:150px}
+.show{background:var(--soft);border-radius:4px;padding:14px 18px;margin:0;font-size:17px;line-height:1.7}
+.show input{font:inherit;border:0;border-bottom:2px solid var(--acc);background:var(--bg);min-height:40px;padding:0 6px;text-align:center}
+#lines{list-style:none;padding:0;margin:0}#lines li{display:flex;align-items:center;gap:6px;background:var(--soft);border-bottom:2px solid var(--bg);padding:4px 6px 4px 16px}#lines code{flex:1;white-space:pre;overflow-x:auto;font-size:16px}
+#lines button{width:44px;border:1px solid var(--edge);background:none;border-radius:4px;font-size:19px}
+#ask{font-size:18px;font-weight:600;margin:20px 0 10px}
+.opts{display:grid;gap:8px}.opts button{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--edge);border-radius:4px;background:none;padding:9px 16px;font-family:var(--mono);font-size:16px;white-space:pre-wrap}
+.opts button:hover:enabled{border-color:var(--acc);background:var(--soft)}.opts button:disabled{opacity:1}.opts .right{border:2px solid var(--acc);background:var(--soft)}.opts .wrong{border-style:dashed;color:var(--mut)}
+.opts button::after{margin-left:auto;font-weight:700}.opts .right::after{content:"✓";color:var(--txt)}.opts .wrong::after{content:"✗";color:var(--hot)}
+#work>.bar{margin:14px 0 20px}#work h3{font-size:17px;margin:0 0 8px}
+#say{margin:18px 0 0}#say:empty{display:none}
+.good{background:var(--acc);color:var(--onacc);border-radius:4px;padding:16px 18px}.good b{font-size:24px;letter-spacing:-.02em;display:block}.good p{margin:4px 0 12px}.good code{color:inherit}.good .btn{background:var(--onacc);color:var(--acc);border:0}.good .btn:hover{color:var(--acc);text-decoration:underline}
+.res{list-style:none;padding:0;margin:0}.res li{padding:9px 0 9px 32px;border-top:1px solid var(--line);position:relative}.res li::before{position:absolute;left:2px;font-weight:700;font-size:18px;line-height:1.4}.res .y::before{content:"✓";color:var(--txt)}.res .n::before{content:"✗";color:var(--hot)}.res small{display:block;font-size:15px;color:var(--mut)}
+@media(max-width:1180px){#lesson{grid-template-columns:minmax(0,380px) minmax(0,1fr);grid-template-rows:auto 1fr}#nav{display:none}#pick{display:block;grid-column:1/-1}}
+@media(max-width:760px){#lesson{display:block}#task{border:0;padding:20px 16px 8px}#work{padding:8px 16px 28px}}
+</style>
+<main id="lesson" hidden>
+  <nav id="nav" aria-label="Camau / Steps"></nav>
+  <select id="pick" aria-label="Cam / Step"></select>
+  <section id="task"><p id="where"></p><h2 id="title" tabindex="-1"></h2><div id="text"></div><p id="do"></p><div id="help"></div><div id="terms"></div></section>
+  <section id="work">
+    <div id="edit"><textarea class="plain" id="code" spellcheck="false" autocapitalize="off" aria-label="Python"></textarea></div>
+    <div id="area"></div>
+    <p id="queuewrap" hidden><label for="queue" data-t="queue"></label><br><input id="queue" style="width:100%;min-height:44px"></p>
+    <div class="bar" id="tools"><button class="go" id="run" data-t="run"></button><button id="check" data-t="check"></button><button id="reset" data-t="reset"></button></div>
+    <div id="screen"><h3 data-t="out"></h3><div class="con" id="con" role="log"></div><div id="oops"></div></div>
+    <div id="say" role="status"></div>
+  </section>
+</main>
+
+<style>
+#recap{max-width:1080px;margin:0 auto;padding:30px 20px 50px}#recap>h2{font-size:clamp(34px,4.4vw,56px);letter-spacing:-.045em;margin:4px 0 8px}#recap>p{margin:0;color:var(--mut)}
+.pt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 28px;align-items:center;border-top:1px solid var(--line);padding:16px 0}.pt p{font-size:19px;margin:0}
+#recap h3{font-size:27px;letter-spacing:-.025em;margin:40px 0 14px}
+.qz{border-top:1px solid var(--line);padding:18px 0 22px}.qz>p{font-weight:600;font-size:18px;margin:0 0 10px}.qz .show{margin-bottom:12px}.qz .note{margin:10px 0 0}
+@media(max-width:700px){.pt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="recap" hidden></main>
+<footer><p data-t="kept"></p></footer>
+<div id="toast" role="status" hidden></div>
+<script src="../lib/codemirror.js"></script>
+<script src="../lib/python.js"></script>
+<script type="text/plain" id="py-engine">"""Runs pupils' programs and the automatic checks. Works in the browser (Pyodide)
+and in ordinary Python, so every task can be tested outside the browser too."""
+import ast
+import builtins
+import json
+import os
+import re
+import shutil
+import sys
+import time
+import traceback
+import types
+
+PROG = "program.py"
+LINE_LIMIT = 400_000
+ROOT = os.path.join(os.environ.get("U2_ROOT", "/tmp"), "u2work")
+
+bridge = types.ModuleType("_tkbridge")
+bridge.backend = None
+sys.modules["_tkbridge"] = bridge
+real_input, real_sleep = builtins.input, time.sleep
+
+
+class LoopStop(BaseException):
+    pass
+
+
+class NeedInput(BaseException):
+    pass
+
+
+class CheckFail(Exception):
+    pass
+
+
+class State:
+    lines = 0
+    record = None
+    last = {}
+    page = None        # the browser side, or None
+    can_wait = False   # True when the browser can pause Python
+
+
+st = State()
+
+
+# ------------------------------------------------------------ line counter and trace table
+def _short(value):
+    text = repr(value)
+    return text if len(text) <= 60 else text[:57] + "..."
+
+
+def _note(frame, line):
+    if st.record is None or len(st.record) >= 300:
+        return
+    old = st.last.setdefault(id(frame), {})
+    changed = {}
+    for name, value in frame.f_locals.items():
+        if name.startswith("__") or isinstance(value, (types.ModuleType, types.FunctionType, type)):
+            continue
+        text = _short(value)
+        if old.get(name) != text:
+            old[name] = changed[name] = text
+    if changed:
+        where = frame.f_code.co_name
+        st.record.append([line, "" if where == "<module>" else where, changed])
+
+
+def tracer(frame, event, arg):
+    if frame.f_code.co_filename != PROG:
+        return None
+    st.lines += 1
+    if st.lines > LINE_LIMIT:
+        raise LoopStop()
+    if st.record is not None:
+        key = ("line", id(frame))
+        if event in ("line", "return"):
+            _note(frame, st.last.get(key, frame.f_lineno))
+            st.last[key] = frame.f_lineno
+        elif event == "call":
+            st.last.pop(id(frame), None)
+            st.last[key] = frame.f_lineno
+    return tracer
+
+
+class _SaferExcept(ast.NodeTransformer):
+    """A bare except would also swallow the signal that stops an endless loop."""
+
+    def visit_ExceptHandler(self, node):
+        self.generic_visit(node)
+        if node.type is None or (isinstance(node.type, ast.Name) and node.type.id == "BaseException"):
+            node.type = ast.copy_location(ast.Name("Exception", ast.Load()), node)
+        return node
+
+
+def compiled(code):
+    tree = ast.parse(code, PROG)
+    return compile(ast.fix_missing_locations(_SaferExcept().visit(tree)), PROG, "exec")
+
+
+def fresh_tk():
+    for name in [n for n in sys.modules if n == "tkinter" or n.startswith("tkinter.")]:
+        del sys.modules[name]
+
+
+def explain(exc):
+    """Return the parts the page needs to show a readable error."""
+    if isinstance(exc, LoopStop):
+        return {"type": "LoopStop", "line": _line(exc), "text": ""}
+    if isinstance(exc, SyntaxError):
+        return {"type": type(exc).__name__, "line": exc.lineno, "text": exc.msg}
+    return {"type": type(exc).__name__, "line": _line(exc), "text": str(exc)}
+
+
+def _line(exc):
+    lines = [f.lineno for f in traceback.extract_tb(exc.__traceback__) if f.filename == PROG]
+    return lines[-1] if lines else None
+
+
+# ------------------------------------------------------------ running a program for the pupil
+class PageOut:
+    encoding = "utf-8"
+
+    def __init__(self, kind):
+        self.kind, self.sent = kind, 0
+
+    def write(self, text):
+        self.sent += len(text)
+        if self.sent < 200_000:
+            st.page.out(str(text), self.kind)
+        return len(text)
+
+    def flush(self):
+        pass
+
+
+def _wait(promise):
+    from pyodide.ffi import run_sync
+    counted = st.lines
+    result = run_sync(promise)
+    st.lines = 0 if counted < LINE_LIMIT else counted
+    sys.settrace(tracer)
+    return result
+
+
+def page_input(prompt=""):
+    st.page.out(str(prompt), "prompt")
+    if not st.can_wait:
+        value = st.page.queued()
+    else:
+        value = _wait(st.page.ask())
+    if value is None or type(value).__name__ in ("JsNull", "JsUndefined"):
+        raise NeedInput()
+    return str(value)
+
+
+def page_sleep(seconds):
+    if st.can_wait:
+        _wait(st.page.sleep(float(seconds)))
+
+
+def page_dialog(kind, title, message, buttons):
+    if st.can_wait:
+        return bool(_wait(st.page.dialog(kind, title, message, buttons)))
+    st.page.dialog(kind, title, message, buttons)
+    return True
+
+
+def page_mainloop():
+    import tkinter
+    if st.can_wait and tkinter._roots:
+        _wait(st.page.untilClosed())
+
+
+def folder(name):
+    return os.path.join(ROOT, re.sub(r"\W", "_", name))
+
+
+def listing(path):
+    out = {}
+    for f in sorted(os.listdir(path)):
+        full = os.path.join(path, f)
+        if os.path.isfile(full) and os.path.getsize(full) < 50_000:
+            with open(full, encoding="utf-8", errors="replace") as h:
+                out[f] = h.read()
+    return out
+
+
+def reset_files(task_id, files):
+    path = folder(task_id)
+    os.makedirs(ROOT, exist_ok=True)
+    os.chdir(ROOT)  # a folder can't be removed while the program is still in it
+    shutil.rmtree(path, ignore_errors=True)
+    os.makedirs(path, exist_ok=True)
+    for name, text in json.loads(files).items():
+        with open(os.path.join(path, name), "w", encoding="utf-8") as h:
+            h.write(text)
+
+
+def run_program(code, task_id, files, record):
+    path = folder(task_id)
+    if not os.path.isdir(path):
+        reset_files(task_id, files)
+    os.chdir(path)
+    fresh_tk()
+    st.lines, st.last, st.record = 0, {}, [] if record else None
+    bridge.backend, bridge.dialog, bridge.mainloop = st.page.tk, page_dialog, page_mainloop
+    bridge.quit = lambda: st.page.closed()
+    builtins.input, time.sleep = page_input, page_sleep
+    sys.stdout, sys.stderr = PageOut("out"), PageOut("err")
+    error = None
+    try:
+        body = compiled(code)
+        sys.settrace(tracer)
+        exec(body, {"__name__": "__main__", "__builtins__": builtins})
+    except SystemExit:
+        pass
+    except NeedInput:
+        error = {"type": "NeedInput", "line": None, "text": ""}
+    except BaseException as exc:
+        error = explain(exc)
+    finally:
+        sys.settrace(None)
+        rows, st.record = st.record, None
+    return json.dumps({"error": error, "files": listing(path), "trace": rows})
+
+
+def page_event(ident, kind, value):
+    tk = sys.modules.get("tkinter")
+    if tk is None:
+        return "{}"
+    st.lines = 0
+    error = None
+    try:
+        sys.settrace(tracer)
+        tk._event(ident, kind, value)
+    except SystemExit:
+        pass
+    except NeedInput:
+        error = {"type": "NeedInput", "line": None, "text": ""}
+    except BaseException as exc:
+        error = explain(exc)
+    finally:
+        sys.settrace(None)
+    try:
+        files = listing(os.getcwd())
+    except OSError:
+        files = {}
+    return json.dumps({"error": error, "files": files})
+
+
+# ------------------------------------------------------------ automatic checks
+class Capture:
+    encoding = "utf-8"
+
+    def __init__(self):
+        self.parts = []
+
+    def write(self, text):
+        if len(self.parts) < 20_000:
+            self.parts.append(str(text))
+        return len(text)
+
+    def flush(self):
+        pass
+
+    def text(self):
+        return "".join(self.parts)
+
+
+class Gui:
+    def __init__(self, tk):
+        self.tk = tk
+
+    def _live(self, kind):
+        return [w for w in self.tk._widgets.values() if type(w).__name__ in kind]
+
+    @property
+    def windows(self):
+        return self._live(("Tk", "Toplevel"))
+
+    @property
+    def titles(self):
+        return [w._title for w in self.windows]
+
+    @property
+    def entries(self):
+        return [w for w in self._live(("Entry", "Spinbox")) if w._manager]
+
+    @property
+    def buttons(self):
+        return [str(w.cget("text")) for w in self._live(("Button",)) if w._manager]
+
+    @property
+    def labels(self):
+        return [str(w.cget("text")) for w in self._live(("Label",)) if w._manager]
+
+    @property
+    def msgs(self):
+        return self.tk._msgs
+
+    @property
+    def said(self):
+        return " | ".join(self.labels + [f"{t} {m}" for _, t, m in self.msgs])
+
+    def fill(self, *values):
+        boxes = self.entries
+        if len(boxes) < len(values):
+            raise CheckFail(f"entry boxes: {len(boxes)}/{len(values)}")
+        for box, value in zip(boxes, values):
+            box._put(str(value))
+
+    def click(self, word):
+        for w in self._live(("Button",)):
+            if w._manager and word.lower() in str(w.cget("text")).lower():
+                w.invoke()
+                return self
+        raise CheckFail(f'button "{word}"')
+
+
+class Program:
+    """What a check can use: run(), fn(), gui(), read(), src, out()."""
+
+    def __init__(self, code, files):
+        self.src, self.files, self.ns = code, files, None
+        self.queue, self.cap, self.asked = [], Capture(), 0
+
+    def _load(self, inputs, name="__main__", strict=True):
+        self.queue = [str(i) for i in inputs]
+        self.cap = Capture()
+        sys.stdout = self.cap
+        self.ns = {"__name__": name, "__builtins__": builtins}
+        try:
+            exec(compiled(self.src), self.ns)
+        except SystemExit:
+            pass
+        except NeedInput:
+            if strict:
+                raise
+        return self.cap.text()
+
+    def ask(self, prompt=""):
+        self.asked += 1
+        self.cap.write(str(prompt))
+        if not self.queue:
+            raise NeedInput()
+        self.cap.write("\n")
+        return self.queue.pop(0)
+
+    def run(self, *inputs):
+        return self._load(inputs)
+
+    def fn(self, name):
+        if self.ns is None:
+            self._load([], strict=False)
+        found = self.ns.get(name)
+        if not callable(found):
+            raise CheckFail(f"{name}()")
+        return found
+
+    def var(self, name):
+        if self.ns is None:
+            self._load([], strict=False)
+        if name not in self.ns:
+            raise CheckFail(name)
+        return self.ns[name]
+
+    def gui(self):
+        self._load([])
+        import tkinter
+        return Gui(tkinter)
+
+    def read(self, name):
+        if not os.path.exists(name):
+            raise CheckFail(name)
+        with open(name, encoding="utf-8") as h:
+            return h.read()
+
+    def calls(self, name):
+        return any(isinstance(n, ast.Call) and getattr(n.func, "id", getattr(n.func, "attr", "")) == name
+                   for n in ast.walk(ast.parse(self.src)))
+
+    def defines(self):
+        return [n.name for n in ast.walk(ast.parse(self.src)) if isinstance(n, ast.FunctionDef)]
+
+    def comments(self):
+        import io
+        import tokenize
+        return [t.string.lstrip("# ") for t in tokenize.generate_tokens(io.StringIO(self.src).readline)
+                if t.type == tokenize.COMMENT]
+
+
+def nums(text):
+    return [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", str(text).replace(",", ""))]
+
+
+def run_checks(code, checks, files):
+    """checks: [[python, ...]]. Each runs on a fresh copy of the program and files."""
+    checks, files = json.loads(checks), json.loads(files)
+    keep_out, keep_err = sys.stdout, sys.stderr
+    try:
+        compiled(code)
+    except SyntaxError as exc:
+        return json.dumps({"error": explain(exc), "results": []})
+    here = folder("__check__")
+    results = []
+    bridge.backend = None
+    bridge.dialog = lambda *a: True
+    bridge.mainloop = bridge.quit = lambda: None
+    time.sleep = lambda s: None
+    st.record = None
+    for test in checks:
+        os.makedirs(ROOT, exist_ok=True)
+        os.chdir(ROOT)
+        reset_files("__check__", json.dumps(files))
+        os.chdir(here)
+        fresh_tk()
+        p = Program(code, files)
+        builtins.input = p.ask
+        st.lines = 0
+        space = {"p": p, "nums": nums, "re": re, "CheckFail": CheckFail, "sys": sys}
+        ok, why = False, None
+        try:
+            sys.settrace(tracer)
+            if "\n" in test:
+                exec(test, space)
+                ok = bool(space.get("ok"))
+            else:
+                ok = bool(eval(test, space))
+        except CheckFail as exc:
+            why = {"type": "Missing", "line": None, "text": str(exc)}
+        except NeedInput:
+            why = {"type": "NeedInput", "line": None, "text": ""}
+        except BaseException as exc:
+            why = explain(exc)
+        finally:
+            sys.settrace(None)
+            sys.stdout, sys.stderr = keep_out, keep_err
+        results.append({"ok": ok, "why": why})
+    return json.dumps({"error": None, "results": results})
+</script>
+<script>
+{
+const PYODIDE = '../pyodide/';
+const SECTIONS = [
+ {
+  "id": "allbwn",
+  "name": [
+   "Allbwn",
+   "Output"
+  ],
+  "about": [
+   "Dangos testun a rhifau gyda print()",
+   "Show text and numbers with print()"
+  ],
+  "words": [
+   [
+    "allbwn",
+    "output"
+   ],
+   [
+    "dyfynodau",
+    "quotes"
+   ],
+   [
+    "cromfachau",
+    "brackets"
+   ],
+   [
+    "gwall",
+    "error"
+   ]
+  ],
+  "steps": [
+   {
+    "kind": "try",
+    "title": [
+     "Eich rhaglen gyntaf",
+     "Your first program"
+    ],
+    "text": [
+     "<p>Mae <code>print()<\/code> yn dangos testun ar y sgrin.<\/p><p>Mae'r testun yn mynd rhwng <b>dyfynodau<\/b>, y tu mewn i'r <b>cromfachau<\/b>.<\/p>",
+     "<p><code>print()<\/code> shows text on the screen.<\/p><p>The text goes between <b>quotes<\/b>, inside the <b>brackets<\/b>.<\/p>"
+    ],
+    "do": [
+     "Pwyswch Rhedeg. Yna newidiwch y neges a rhedeg y cod eto.",
+     "Press Run. Then change the message and run the code again."
+    ],
+    "code": [
+     "print(\"Shwmae!\")\n",
+     "print(\"Hello!\")\n"
+    ],
+    "solution": [
+     "print(\"Bore da!\")\n",
+     "print(\"Good morning!\")\n"
+    ],
+    "checks": [
+     [
+      "Mae neges newydd ar y sgrin",
+      "There is a new message on the screen",
+      [
+       "p.run().strip() not in ('', 'Shwmae!')",
+       "p.run().strip() not in ('', 'Hello!')"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Newidiwch y gair rhwng y dyfynodau yn unig.",
+      "Only change the word between the quotes."
+     ],
+     [
+      "Rhaid cael dyfynnod o flaen y neges ac un arall ar ei hôl.",
+      "There must be a quote before the message and another after it."
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Dwy linell",
+     "Two lines"
+    ],
+    "text": [
+     "<p>Mae Python yn darllen y cod o'r top i'r gwaelod, un llinell ar y tro.<\/p>",
+     "<p>Python reads the code from top to bottom, one line at a time.<\/p>"
+    ],
+    "ask": [
+     "Beth fydd ar y sgrin?",
+     "What will be on the screen?"
+    ],
+    "code": [
+     "print(\"Cath\")\nprint(\"Ci\")\n",
+     "print(\"Cat\")\nprint(\"Dog\")\n"
+    ],
+    "options": [
+     [
+      "Cath Ci",
+      "Cat Dog"
+     ],
+     [
+      "Cath\nCi",
+      "Cat\nDog"
+     ],
+     [
+      "Ci\nCath",
+      "Dog\nCat"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "Mae pob <code>print()<\/code> yn dechrau llinell newydd.",
+     "Each <code>print()<\/code> starts a new line."
+    ],
+    "hints": [
+     [
+      "Mae dwy linell o god. Pa un mae Python yn ei rhedeg gyntaf?",
+      "There are two lines of code. Which one does Python run first?"
+     ]
+    ]
+   },
+   {
+    "kind": "order",
+    "title": [
+     "Cyfri i lawr",
+     "Countdown"
+    ],
+    "text": [
+     "<p>Mae trefn y llinellau yn bwysig.<\/p>",
+     "<p>The order of the lines matters.<\/p>"
+    ],
+    "do": [
+     "Rhowch y llinellau mewn trefn i gyfri i lawr o 3 i Go!",
+     "Put the lines in order to count down from 3 to Go!"
+    ],
+    "lines": [
+     [
+      "print(\"3\")",
+      "print(\"3\")"
+     ],
+     [
+      "print(\"2\")",
+      "print(\"2\")"
+     ],
+     [
+      "print(\"1\")",
+      "print(\"1\")"
+     ],
+     [
+      "print(\"Go!\")",
+      "print(\"Go!\")"
+     ]
+    ],
+    "mix": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "checks": [
+     [
+      "Yr allbwn yw 3, 2, 1, Go!",
+      "The output is 3, 2, 1, Go!",
+      [
+       "p.run().split() == ['3', '2', '1', 'Go!']",
+       "p.run().split() == ['3', '2', '1', 'Go!']"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Pa rif ddylai ymddangos gyntaf? Symudwch hwnnw i'r top.",
+      "Which number should appear first? Move that one to the top."
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Testun neu sym?",
+     "Text or a sum?"
+    ],
+    "text": [
+     "<p>Mae Python yn copïo beth bynnag sydd mewn dyfynodau yn union fel y mae.<\/p><p>Heb ddyfynodau, mae'n gallu gwneud sym.<\/p>",
+     "<p>Python copies whatever is in quotes exactly as it is.<\/p><p>Without quotes, it can do a sum.<\/p>"
+    ],
+    "ask": [
+     "Beth fydd ar y sgrin?",
+     "What will be on the screen?"
+    ],
+    "code": [
+     "print(\"2 + 3\")\nprint(2 + 3)\n",
+     "print(\"2 + 3\")\nprint(2 + 3)\n"
+    ],
+    "options": [
+     [
+      "5\n5",
+      "5\n5"
+     ],
+     [
+      "2 + 3\n2 + 3",
+      "2 + 3\n2 + 3"
+     ],
+     [
+      "2 + 3\n5",
+      "2 + 3\n5"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "Mae'r llinell gyntaf mewn dyfynodau, felly testun yw hi. Mae'r ail yn sym, felly mae Python yn dangos yr ateb.",
+     "The first line is in quotes, so it is text. The second is a sum, so Python shows the answer."
+    ],
+    "hints": [
+     [
+      "Edrychwch am y dyfynodau. Pa linell sydd â nhw?",
+      "Look for the quotes. Which line has them?"
+     ]
+    ]
+   },
+   {
+    "kind": "gaps",
+    "title": [
+     "Llenwi'r bylchau",
+     "Fill the gaps"
+    ],
+    "text": [
+     "<p>Mae darnau ar goll o'r cod hwn.<\/p>",
+     "<p>Some parts are missing from this code.<\/p>"
+    ],
+    "do": [
+     "Llenwch y bylchau fel bod y rhaglen yn dangos <b>Bore da<\/b> ac yna <b>Nos da<\/b>.",
+     "Fill the gaps so that the program shows <b>Good morning<\/b> and then <b>Good night<\/b>."
+    ],
+    "code": [
+     "[[print]](\"Bore da\")\nprint([[\"]]Nos da\")\n",
+     "[[print]](\"Good morning\")\nprint([[\"]]Good night\")\n"
+    ],
+    "checks": [
+     [
+      "Mae'r ddwy neges yn ymddangos mewn trefn",
+      "Both messages appear in order",
+      [
+       "p.run().split('\\n')[:2] == ['Bore da', 'Nos da']",
+       "p.run().split('\\n')[:2] == ['Good morning', 'Good night']"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Pa air sy'n dangos testun ar y sgrin?",
+      "Which word shows text on the screen?"
+     ],
+     [
+      "Mae dyfynnod ar ddiwedd Nos da. Beth sydd ei angen ar y dechrau?",
+      "There is a quote at the end of Good night. What does it need at the start?"
+     ]
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": [
+     "Trwsio'r cod",
+     "Fix the code"
+    ],
+    "text": [
+     "<p>Mae pawb sy'n codio yn gwneud camgymeriadau. Mae Python yn dweud pa linell i edrych arni.<\/p>",
+     "<p>Everyone who codes makes mistakes. Python tells you which line to look at.<\/p>"
+    ],
+    "do": [
+     "Mae gwall ar bob llinell. Pwyswch Rhedeg, darllenwch y neges, a thrwsiwch un gwall ar y tro.",
+     "There is an error on each line. Press Run, read the message, and fix one error at a time."
+    ],
+    "code": [
+     "print(\"Helo)\nPrint(\"Hwyl\")\n",
+     "print(\"Hello)\nPrint(\"Bye\")\n"
+    ],
+    "solution": [
+     "print(\"Helo\")\nprint(\"Hwyl\")\n",
+     "print(\"Hello\")\nprint(\"Bye\")\n"
+    ],
+    "checks": [
+     [
+      "Mae Helo a Hwyl ar y sgrin",
+      "Hello and Bye are on the screen",
+      [
+       "p.run().split() == ['Helo', 'Hwyl']",
+       "p.run().split() == ['Hello', 'Bye']"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Llinell 1: cyfrwch y dyfynodau. Dylai fod dau.",
+      "Line 1: count the quotes. There should be two."
+     ],
+     [
+      "Llinell 2: mae Python yn gweld P ac p yn wahanol.",
+      "Line 2: Python sees P and p as different."
+     ]
+    ]
+   },
+   {
+    "kind": "write",
+    "title": [
+     "Eich tro chi",
+     "Your turn"
+    ],
+    "text": [
+     "<p>Rydych chi'n barod i ysgrifennu rhaglen fach eich hun.<\/p>",
+     "<p>You are ready to write a small program of your own.<\/p>"
+    ],
+    "do": [
+     "Dangoswch eich enw ar y llinell gyntaf. Ar yr ail linell, gofynnwch i Python gyfrifo 12 * 4.",
+     "Show your name on the first line. On the second line, make Python work out 12 * 4."
+    ],
+    "code": [
+     "# * yw'r symbol lluosi\n",
+     "# * means multiply\n"
+    ],
+    "solution": [
+     "print(\"Cari\")\nprint(12 * 4)\n",
+     "print(\"Cari\")\nprint(12 * 4)\n"
+    ],
+    "checks": [
+     [
+      "Mae testun ar y llinell gyntaf",
+      "There is text on the first line",
+      [
+       "bool(re.search('[A-Za-z]', p.run().split('\\n')[0]))",
+       "bool(re.search('[A-Za-z]', p.run().split('\\n')[0]))"
+      ]
+     ],
+     [
+      "Mae 48 ar yr ail linell",
+      "48 is on the second line",
+      [
+       "p.run().split('\\n')[1].strip() == '48'",
+       "p.run().split('\\n')[1].strip() == '48'"
+      ]
+     ],
+     [
+      "Python sy'n gwneud y sym",
+      "Python does the sum",
+      [
+       "'48' not in p.src and any('*' in line for line in p.src.split('\\n') if not line.strip().startswith('#'))",
+       "'48' not in p.src and any('*' in line for line in p.src.split('\\n') if not line.strip().startswith('#'))"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Bydd angen print() ddwywaith.",
+      "You will need print() twice."
+     ],
+     [
+      "Mae eich enw yn destun, felly mae angen dyfynodau. Does dim angen dyfynodau ar sym.",
+      "Your name is text, so it needs quotes. A sum doesn't need quotes."
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "points": [
+    [
+     [
+      "print(\"Helo\")",
+      "print(\"Hello\")"
+     ],
+     [
+      "Mae testun mewn dyfynodau.",
+      "Text goes in quotes."
+     ]
+    ],
+    [
+     [
+      "print(7 * 2)",
+      "print(7 * 2)"
+     ],
+     [
+      "Does dim dyfynodau ar sym. Mae Python yn dangos yr ateb.",
+      "A sum has no quotes. Python shows the answer."
+     ]
+    ],
+    [
+     [
+      "print(\"Un\")\nprint(\"Dau\")",
+      "print(\"One\")\nprint(\"Two\")"
+     ],
+     [
+      "Mae pob print() yn dechrau llinell newydd.",
+      "Each print() starts a new line."
+     ]
+    ]
+   ],
+   "quiz": [
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "print(10 - 4)\n",
+       "print(10 - 4)\n"
+      ],
+      "options": [
+       [
+        "10 - 4",
+        "10 - 4"
+       ],
+       [
+        "6",
+        "6"
+       ],
+       [
+        "Neges gwall",
+        "An error message"
+       ]
+      ],
+      "answer": 1,
+      "why": [
+       "Sym yw hon, heb ddyfynodau.",
+       "This is a sum, with no quotes."
+      ]
+     },
+     4
+    ],
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "print(\"A\")\nprint(\"B\")\n",
+       "print(\"A\")\nprint(\"B\")\n"
+      ],
+      "options": [
+       [
+        "AB",
+        "AB"
+       ],
+       [
+        "A B",
+        "A B"
+       ],
+       [
+        "A\nB",
+        "A\nB"
+       ]
+      ],
+      "answer": 2,
+      "why": [
+       "Dau <code>print()<\/code>, dwy linell.",
+       "Two <code>print()<\/code>s, two lines."
+      ]
+     },
+     2
+    ],
+    [
+     {
+      "ask": [
+       "Pa linell sy'n gywir?",
+       "Which line is correct?"
+      ],
+      "code": null,
+      "options": [
+       [
+        "Print(\"Haia\")",
+        "Print(\"Hi\")"
+       ],
+       [
+        "print(\"Haia\")",
+        "print(\"Hi\")"
+       ],
+       [
+        "print(\"Haia)",
+        "print(\"Hi)"
+       ]
+      ],
+      "answer": 1,
+      "why": [
+       "p fach, a dyfynnod bob ochr i'r testun.",
+       "A small p, and a quote on both sides of the text."
+      ]
+     },
+     6
+    ]
+   ]
+  }
+ },
+ {
+  "id": "newidynnau",
+  "name": [
+   "Newidynnau",
+   "Variables"
+  ],
+  "about": [
+   "Cofio gwerth a'i ddefnyddio eto",
+   "Remember a value and use it again"
+  ],
+  "words": [
+   [
+    "newidyn",
+    "variable"
+   ],
+   [
+    "gwerth",
+    "value"
+   ],
+   [
+    "aseinio",
+    "assign"
+   ],
+   [
+    "tanlinell _",
+    "underscore _"
+   ]
+  ],
+  "steps": [
+   {
+    "kind": "try",
+    "title": [
+     "Blwch â label",
+     "A labelled box"
+    ],
+    "text": [
+     "<p>Mae <b>newidyn<\/b> fel blwch â label. Mae'n cofio gwerth.<\/p><p>Mae <code>name = \"Cari\"<\/code> yn rhoi Cari yn y blwch o'r enw name.<\/p>",
+     "<p>A <b>variable<\/b> is like a box with a label. It remembers a value.<\/p><p><code>name = \"Cari\"<\/code> puts Cari in the box called name.<\/p>"
+    ],
+    "do": [
+     "Pwyswch Rhedeg. Yna rhowch eich enw chi yn y newidyn a rhedeg y cod eto.",
+     "Press Run. Then put your own name in the variable and run the code again."
+    ],
+    "code": [
+     "name = \"Cari\"\nprint(name)\n",
+     "name = \"Cari\"\nprint(name)\n"
+    ],
+    "solution": [
+     "name = \"Tomos\"\nprint(name)\n",
+     "name = \"Tomos\"\nprint(name)\n"
+    ],
+    "checks": [
+     [
+      "Mae gwerth newydd yn y newidyn name",
+      "The variable name has a new value",
+      [
+       "p.var('name') not in ('', 'Cari')",
+       "p.var('name') not in ('', 'Cari')"
+      ]
+     ],
+     [
+      "Mae'r gwerth ar y sgrin",
+      "The value is on the screen",
+      [
+       "str(p.var('name')) in p.cap.text()",
+       "str(p.var('name')) in p.cap.text()"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Newidiwch Cari ar linell 1. Gadewch linell 2 fel y mae.",
+      "Change Cari on line 1. Leave line 2 as it is."
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Label neu destun?",
+     "Label or text?"
+    ],
+    "text": [
+     "<p>Does dim dyfynodau o gwmpas enw newidyn.<\/p>",
+     "<p>There are no quotes around the name of a variable.<\/p>"
+    ],
+    "ask": [
+     "Beth fydd ar y sgrin?",
+     "What will be on the screen?"
+    ],
+    "code": [
+     "pet = \"cath\"\nprint(\"pet\")\nprint(pet)\n",
+     "pet = \"cat\"\nprint(\"pet\")\nprint(pet)\n"
+    ],
+    "options": [
+     [
+      "pet\ncath",
+      "pet\ncat"
+     ],
+     [
+      "cath\ncath",
+      "cat\ncat"
+     ],
+     [
+      "pet\npet",
+      "pet\npet"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "Mae <code>\"pet\"<\/code> yn destun. Mae <code>pet<\/code> yn agor y blwch ac yn dangos cath.",
+     "<code>\"pet\"<\/code> is text. <code>pet<\/code> opens the box and shows cat."
+    ],
+    "hints": [
+     [
+      "Beth sydd mewn dyfynodau ar linell 2? Mae Python yn copïo hynny'n union.",
+      "What is in quotes on line 2? Python copies that exactly."
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Newid y gwerth",
+     "Change the value"
+    ],
+    "text": [
+     "<p>Mae newidyn yn cofio un gwerth ar y tro.<\/p>",
+     "<p>A variable remembers one value at a time.<\/p>"
+    ],
+    "ask": [
+     "Beth fydd ar y sgrin?",
+     "What will be on the screen?"
+    ],
+    "code": [
+     "score = 5\nscore = 8\nprint(score)\n",
+     "score = 5\nscore = 8\nprint(score)\n"
+    ],
+    "options": [
+     [
+      "5",
+      "5"
+     ],
+     [
+      "8",
+      "8"
+     ],
+     [
+      "13",
+      "13"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "Mae 8 yn cymryd lle 5. Dydy Python ddim yn cofio'r hen werth.",
+     "8 replaces 5. Python doesn't remember the old value."
+    ],
+    "hints": [
+     [
+      "Darllenwch o'r top i'r gwaelod. Beth yw'r peth olaf sy'n mynd i mewn i score?",
+      "Read from top to bottom. What is the last thing to go into score?"
+     ]
+    ]
+   },
+   {
+    "kind": "order",
+    "title": [
+     "Cost y tocynnau",
+     "Ticket cost"
+    ],
+    "text": [
+     "<p>Rhaid creu newidyn <b>cyn<\/b> ei ddefnyddio.<\/p>",
+     "<p>You must create a variable <b>before<\/b> you use it.<\/p>"
+    ],
+    "do": [
+     "Rhowch y llinellau mewn trefn i ddangos y cyfanswm.",
+     "Put the lines in order to show the total."
+    ],
+    "lines": [
+     [
+      "price = 3",
+      "price = 3"
+     ],
+     [
+      "tickets = 4",
+      "tickets = 4"
+     ],
+     [
+      "total = price * tickets",
+      "total = price * tickets"
+     ],
+     [
+      "print(total)",
+      "print(total)"
+     ]
+    ],
+    "mix": [
+     3,
+     2,
+     0,
+     1
+    ],
+    "checks": [
+     [
+      "Yr allbwn yw 12",
+      "The output is 12",
+      [
+       "p.run().strip() == '12'",
+       "p.run().strip() == '12'"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Pa ddau newidyn sydd eu hangen cyn cyfrifo total?",
+      "Which two variables are needed before working out total?"
+     ],
+     [
+      "Mae print(total) yn olaf.",
+      "print(total) goes last."
+     ]
+    ]
+   },
+   {
+    "kind": "gaps",
+    "title": [
+     "Colli bywyd",
+     "Lose a life"
+    ],
+    "text": [
+     "<p>Gallwch ddefnyddio'r hen werth i wneud un newydd.<\/p><p>Mae <code>lives = lives + 1<\/code> yn adio un.<\/p>",
+     "<p>You can use the old value to make a new one.<\/p><p><code>lives = lives + 1<\/code> adds one.<\/p>"
+    ],
+    "do": [
+     "Mae'r chwaraewr yn colli un bywyd. Llenwch y bylchau i ddangos 2.",
+     "The player loses one life. Fill the gaps to show 2."
+    ],
+    "code": [
+     "lives = 3\nlives = lives [[-]] 1\nprint([[lives]])\n",
+     "lives = 3\nlives = lives [[-]] 1\nprint([[lives]])\n"
+    ],
+    "checks": [
+     [
+      "Yr allbwn yw 2",
+      "The output is 2",
+      [
+       "p.run().strip() == '2'",
+       "p.run().strip() == '2'"
+      ]
+     ],
+     [
+      "Mae print() yn defnyddio'r newidyn",
+      "print() uses the variable",
+      [
+       "'print(lives' in p.src.replace(' ', '')",
+       "'print(lives' in p.src.replace(' ', '')"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Pa symbol sy'n tynnu un rhif o'r llall?",
+      "Which symbol takes one number away from another?"
+     ],
+     [
+      "Rhowch enw'r newidyn yn print(), heb ddyfynodau.",
+      "Put the name of the variable in print(), without quotes."
+     ]
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": [
+     "Enwau da",
+     "Good names"
+    ],
+    "text": [
+     "<p>Ni all enw newidyn gynnwys bwlch. Defnyddiwch danlinell: <code>high_score<\/code>.<\/p><p>Rhaid sillafu'r enw yr un fath bob tro.<\/p>",
+     "<p>A variable name can't have a space. Use an underscore: <code>high_score<\/code>.<\/p><p>You must spell the name the same way every time.<\/p>"
+    ],
+    "do": [
+     "Trwsiwch y ddau wall fel bod Eli yn ymddangos.",
+     "Fix the two errors so that Eli appears."
+    ],
+    "code": [
+     "first name = \"Eli\"\nprint(First_name)\n",
+     "first name = \"Eli\"\nprint(First_name)\n"
+    ],
+    "solution": [
+     "first_name = \"Eli\"\nprint(first_name)\n",
+     "first_name = \"Eli\"\nprint(first_name)\n"
+    ],
+    "checks": [
+     [
+      "Mae Eli ar y sgrin",
+      "Eli is on the screen",
+      [
+       "p.run().strip() == 'Eli'",
+       "p.run().strip() == 'Eli'"
+      ]
+     ],
+     [
+      "Mae newidyn yn cael ei ddefnyddio",
+      "A variable is used",
+      [
+       "p.src.count('Eli') == 1 and 'Eli' in [v for v in (p.run() and p.ns).values() if isinstance(v, str)]",
+       "p.src.count('Eli') == 1 and 'Eli' in [v for v in (p.run() and p.ns).values() if isinstance(v, str)]"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Llinell 1: beth sydd rhwng first a name?",
+      "Line 1: what is between first and name?"
+     ],
+     [
+      "Llinell 2: cymharwch y llythyren gyntaf â llinell 1.",
+      "Line 2: compare the first letter with line 1."
+     ]
+    ]
+   },
+   {
+    "kind": "try",
+    "title": [
+     "Newidyn mewn brawddeg",
+     "A variable in a sentence"
+    ],
+    "text": [
+     "<p>Rhowch <code>f<\/code> o flaen y dyfynodau a'r newidyn mewn bachau cyrliog <code>{ }<\/code>.<\/p><p>Enw hyn yw <b>f-string<\/b>.<\/p>",
+     "<p>Put <code>f<\/code> before the quotes and the variable in curly brackets <code>{ }<\/code>.<\/p><p>This is called an <b>f-string<\/b>.<\/p>"
+    ],
+    "do": [
+     "Pwyswch Rhedeg. Yna newidiwch y frawddeg fel ei bod hefyd yn dangos <code>town<\/code>.",
+     "Press Run. Then change the sentence so that it also shows <code>town<\/code>."
+    ],
+    "code": [
+     "name = \"Huw\"\ntown = \"Wrecsam\"\nprint(f\"Helo {name}\")\n",
+     "name = \"Huw\"\ntown = \"Wrecsam\"\nprint(f\"Hello {name}\")\n"
+    ],
+    "solution": [
+     "name = \"Huw\"\ntown = \"Wrecsam\"\nprint(f\"Helo {name} o {town}\")\n",
+     "name = \"Huw\"\ntown = \"Wrecsam\"\nprint(f\"Hello {name} from {town}\")\n"
+    ],
+    "checks": [
+     [
+      "Mae'r enw a'r dref yn yr allbwn",
+      "The name and the town are in the output",
+      [
+       "str(p.var('name')) in p.cap.text() and str(p.var('town')) in p.cap.text()",
+       "str(p.var('name')) in p.cap.text() and str(p.var('town')) in p.cap.text()"
+      ]
+     ],
+     [
+      "Mae {town} yn y cod",
+      "{town} is in the code",
+      [
+       "'{town}' in p.src",
+       "'{town}' in p.src"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Ychwanegwch {town} y tu mewn i'r dyfynodau.",
+      "Add {town} inside the quotes."
+     ]
+    ]
+   },
+   {
+    "kind": "write",
+    "title": [
+     "Eich tro chi",
+     "Your turn"
+    ],
+    "text": [
+     "<p>Defnyddiwch ddau newidyn mewn un frawddeg.<\/p>",
+     "<p>Use two variables in one sentence.<\/p>"
+    ],
+    "do": [
+     "Crëwch newidyn <code>film<\/code> ag enw ffilm, a newidyn <code>stars<\/code> â rhif o 1 i 5. Yna dangoswch y ddau mewn un frawddeg.",
+     "Create a variable <code>film<\/code> with the name of a film, and a variable <code>stars<\/code> with a number from 1 to 5. Then show both in one sentence."
+    ],
+    "code": [
+     "",
+     ""
+    ],
+    "solution": [
+     "film = \"Y Ddraig\"\nstars = 4\nprint(f\"{film}: {stars} seren\")\n",
+     "film = \"The Dragon\"\nstars = 4\nprint(f\"{film}: {stars} stars\")\n"
+    ],
+    "checks": [
+     [
+      "Mae testun yn film",
+      "film has text in it",
+      [
+       "isinstance(p.var('film'), str) and p.var('film') != ''",
+       "isinstance(p.var('film'), str) and p.var('film') != ''"
+      ]
+     ],
+     [
+      "Mae rhif o 1 i 5 yn stars",
+      "stars has a number from 1 to 5",
+      [
+       "1 <= p.var('stars') <= 5",
+       "1 <= p.var('stars') <= 5"
+      ]
+     ],
+     [
+      "Mae'r ddau ar yr un llinell yn yr allbwn",
+      "Both are on the same line of the output",
+      [
+       "p.var('film') and any(p.ns['film'] in line and str(p.ns['stars']) in line.replace(p.ns['film'], '', 1) for line in p.cap.text().split('\\n'))",
+       "p.var('film') and any(p.ns['film'] in line and str(p.ns['stars']) in line.replace(p.ns['film'], '', 1) for line in p.cap.text().split('\\n'))"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Mae film angen dyfynodau. Does dim angen dyfynodau ar rif.",
+      "film needs quotes. A number doesn't need quotes."
+     ],
+     [
+      "Edrychwch yn ôl ar y cam f-string. Rhowch {film} a {stars} yn y frawddeg.",
+      "Look back at the f-string step. Put {film} and {stars} in the sentence."
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "points": [
+    [
+     [
+      "age = 14\nprint(age)",
+      "age = 14\nprint(age)"
+     ],
+     [
+      "Mae = yn rhoi gwerth yn y newidyn. Does dim dyfynodau o gwmpas yr enw.",
+      "= puts a value in the variable. There are no quotes around the name."
+     ]
+    ],
+    [
+     [
+      "coins = 10\ncoins = coins + 5\nprint(coins)",
+      "coins = 10\ncoins = coins + 5\nprint(coins)"
+     ],
+     [
+      "Mae gwerth newydd yn cymryd lle'r hen un.",
+      "A new value replaces the old one."
+     ]
+    ],
+    [
+     [
+      "name = \"Mali\"\nprint(f\"Helo {name}\")",
+      "name = \"Mali\"\nprint(f\"Hello {name}\")"
+     ],
+     [
+      "Mae f-string yn rhoi newidyn mewn brawddeg.",
+      "An f-string puts a variable in a sentence."
+     ]
+    ]
+   ],
+   "quiz": [
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "x = 4\nx = x + 3\nprint(x)\n",
+       "x = 4\nx = x + 3\nprint(x)\n"
+      ],
+      "options": [
+       [
+        "4",
+        "4"
+       ],
+       [
+        "7",
+        "7"
+       ],
+       [
+        "x + 3",
+        "x + 3"
+       ]
+      ],
+      "answer": 1,
+      "why": [
+       "4 + 3 yw'r gwerth newydd.",
+       "4 + 3 is the new value."
+      ]
+     },
+     5
+    ],
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "city = \"Bangor\"\nprint(\"city\")\n",
+       "city = \"Bangor\"\nprint(\"city\")\n"
+      ],
+      "options": [
+       [
+        "Bangor",
+        "Bangor"
+       ],
+       [
+        "city",
+        "city"
+       ],
+       [
+        "Neges gwall",
+        "An error message"
+       ]
+      ],
+      "answer": 1,
+      "why": [
+       "Mae <code>\"city\"<\/code> mewn dyfynodau, felly testun yw e.",
+       "<code>\"city\"<\/code> is in quotes, so it is text."
+      ]
+     },
+     2
+    ],
+    [
+     {
+      "ask": [
+       "Pa enw newidyn sy'n gywir?",
+       "Which variable name is correct?"
+      ],
+      "code": null,
+      "options": [
+       [
+        "high score",
+        "high score"
+       ],
+       [
+        "high_score",
+        "high_score"
+       ],
+       [
+        "2nd_score",
+        "2nd_score"
+       ]
+      ],
+      "answer": 1,
+      "why": [
+       "Dim bylchau, a dim rhif ar y dechrau.",
+       "No spaces, and no number at the start."
+      ]
+     },
+     6
+    ]
+   ]
+  }
+ },
+ {
+  "id": "mewnbwn",
+  "name": [
+   "Mewnbwn",
+   "Input"
+  ],
+  "about": [
+   "Gofyn cwestiwn a defnyddio'r ateb",
+   "Ask a question and use the answer"
+  ],
+  "words": [
+   [
+    "mewnbwn",
+    "input"
+   ],
+   [
+    "string (testun)",
+    "string (text)"
+   ],
+   [
+    "cyfanrif",
+    "integer"
+   ],
+   [
+    "rhif degol",
+    "decimal number"
+   ]
+  ],
+  "steps": [
+   {
+    "kind": "try",
+    "title": [
+     "Gofyn cwestiwn",
+     "Ask a question"
+    ],
+    "text": [
+     "<p>Mae <code>input()<\/code> yn gofyn cwestiwn ac yn aros am ateb.<\/p><p>Mae'r ateb yn mynd i mewn i'r newidyn.<\/p>",
+     "<p><code>input()<\/code> asks a question and waits for an answer.<\/p><p>The answer goes into the variable.<\/p>"
+    ],
+    "do": [
+     "Pwyswch Rhedeg, teipiwch enw yn y blwch Allbwn a phwyso Enter.",
+     "Press Run, type a name in the Output box and press Enter."
+    ],
+    "code": [
+     "name = input(\"Beth yw dy enw? \")\nprint(f\"Helo {name}\")\n",
+     "name = input(\"What is your name? \")\nprint(f\"Hello {name}\")\n"
+    ],
+    "checks": [],
+    "hints": [
+     [
+      "Cliciwch yn y blwch Allbwn os nad yw'r cyrchwr yno.",
+      "Click in the Output box if the cursor isn't there."
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Mae mewnbwn yn destun",
+     "Input is text"
+    ],
+    "text": [
+     "<p>Mae <code>input()<\/code> bob amser yn rhoi <b>testun<\/b> (string), hyd yn oed os ydych chi'n teipio rhif.<\/p>",
+     "<p><code>input()<\/code> always gives <b>text<\/b> (a string), even if you type a number.<\/p>"
+    ],
+    "ask": [
+     "Beth fydd ar y sgrin?",
+     "What will be on the screen?"
+    ],
+    "code": [
+     "number = input(\"Rhif: \")\nprint(number + number)\n",
+     "number = input(\"Number: \")\nprint(number + number)\n"
+    ],
+    "options": [
+     [
+      "10",
+      "10"
+     ],
+     [
+      "55",
+      "55"
+     ],
+     [
+      "number + number",
+      "number + number"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "Mae + yn gludo dau destun at ei gilydd: \"5\" a \"5\" yw \"55\".",
+     "+ joins two pieces of text: \"5\" and \"5\" make \"55\"."
+    ],
+    "typed": "5",
+    "hints": [
+     [
+      "Meddyliwch am ddau gerdyn â 5 ar bob un. Rhowch nhw ochr yn ochr.",
+      "Think of two cards with 5 on each. Put them side by side."
+     ]
+    ]
+   },
+   {
+    "kind": "gaps",
+    "title": [
+     "Troi testun yn rhif",
+     "Turn text into a number"
+    ],
+    "text": [
+     "<p>Mae <code>int()<\/code> yn troi testun yn gyfanrif, fel 6 neu 20.<\/p>",
+     "<p><code>int()<\/code> turns text into a whole number, such as 6 or 20.<\/p>"
+    ],
+    "do": [
+     "Llenwch y bylchau i ddyblu'r rhif.",
+     "Fill the gaps to double the number."
+    ],
+    "code": [
+     "number = [[int]](input(\"Rhif: \"))\nprint(number [[*]] 2)\n",
+     "number = [[int]](input(\"Number: \"))\nprint(number [[*]] 2)\n"
+    ],
+    "checks": [
+     [
+      "Mae mewnbwn o 6 yn rhoi 12",
+      "An input of 6 gives 12",
+      [
+       "nums(p.run(6))[-1] == 12",
+       "nums(p.run(6))[-1] == 12"
+      ]
+     ],
+     [
+      "Mae mewnbwn o 10 yn rhoi 20",
+      "An input of 10 gives 20",
+      [
+       "nums(p.run(10))[-1] == 20",
+       "nums(p.run(10))[-1] == 20"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Pa air sy'n troi testun yn gyfanrif? Mae yn y testun uchod.",
+      "Which word turns text into a whole number? It is in the text above."
+     ],
+     [
+      "Y symbol lluosi yw *",
+      "The multiply symbol is *"
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Rhifau degol",
+     "Decimal numbers"
+    ],
+    "text": [
+     "<p>Mae <code>int()<\/code> yn deall cyfanrifau yn unig.<\/p><p>Mae <code>float()<\/code> yn deall rhifau degol, fel 2.50.<\/p>",
+     "<p><code>int()<\/code> only understands whole numbers.<\/p><p><code>float()<\/code> understands decimal numbers, such as 2.50.<\/p>"
+    ],
+    "ask": [
+     "Beth sy'n digwydd?",
+     "What happens?"
+    ],
+    "code": [
+     "price = int(input(\"Pris: \"))\nprint(price)\n",
+     "price = int(input(\"Price: \"))\nprint(price)\n"
+    ],
+    "options": [
+     [
+      "Mae'n dangos 2",
+      "It shows 2"
+     ],
+     [
+      "Mae'n dangos 2.5",
+      "It shows 2.5"
+     ],
+     [
+      "Neges gwall",
+      "An error message"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "Ni all <code>int()<\/code> droi \"2.50\". Defnyddiwch <code>float()<\/code> ar gyfer arian.",
+     "<code>int()<\/code> can't convert \"2.50\". Use <code>float()<\/code> for money."
+    ],
+    "typed": "2.50",
+    "hints": [
+     [
+      "A yw 2.50 yn gyfanrif?",
+      "Is 2.50 a whole number?"
+     ]
+    ]
+   },
+   {
+    "kind": "order",
+    "title": [
+     "Arwynebedd",
+     "Area"
+    ],
+    "text": [
+     "<p>Mae llawer o raglenni yn dilyn yr un patrwm: mewnbwn, prosesu, allbwn.<\/p>",
+     "<p>Many programs follow the same pattern: input, process, output.<\/p>"
+    ],
+    "do": [
+     "Rhowch y llinellau mewn trefn i gyfrifo arwynebedd petryal.",
+     "Put the lines in order to work out the area of a rectangle."
+    ],
+    "lines": [
+     [
+      "length = int(input(\"Hyd: \"))",
+      "length = int(input(\"Length: \"))"
+     ],
+     [
+      "width = int(input(\"Lled: \"))",
+      "width = int(input(\"Width: \"))"
+     ],
+     [
+      "area = length * width",
+      "area = length * width"
+     ],
+     [
+      "print(area)",
+      "print(area)"
+     ]
+    ],
+    "mix": [
+     2,
+     3,
+     1,
+     0
+    ],
+    "checks": [
+     [
+      "Mae 3 a 4 yn rhoi 12",
+      "3 and 4 give 12",
+      [
+       "nums(p.run(3, 4))[-1] == 12",
+       "nums(p.run(3, 4))[-1] == 12"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Dechreuwch â'r ddau fewnbwn.",
+      "Start with the two inputs."
+     ],
+     [
+      "Yna'r cyfrifiad, ac yna print.",
+      "Then the calculation, and then print."
+     ]
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": [
+     "Pen-blwydd nesaf",
+     "Next birthday"
+    ],
+    "text": [
+     "<p>Dyma un o'r gwallau mwyaf cyffredin.<\/p>",
+     "<p>This is one of the most common errors.<\/p>"
+    ],
+    "do": [
+     "Rhedwch y rhaglen a theipio 15. Yna trwsiwch y cod fel ei fod yn dangos 16.",
+     "Run the program and type 15. Then fix the code so that it shows 16."
+    ],
+    "code": [
+     "age = input(\"Oed: \")\nprint(age + 1)\n",
+     "age = input(\"Age: \")\nprint(age + 1)\n"
+    ],
+    "solution": [
+     "age = int(input(\"Oed: \"))\nprint(age + 1)\n",
+     "age = int(input(\"Age: \"))\nprint(age + 1)\n"
+    ],
+    "checks": [
+     [
+      "Mae 15 yn rhoi 16",
+      "15 gives 16",
+      [
+       "nums(p.run(15))[-1] == 16",
+       "nums(p.run(15))[-1] == 16"
+      ]
+     ],
+     [
+      "Mae 9 yn rhoi 10",
+      "9 gives 10",
+      [
+       "nums(p.run(9))[-1] == 10",
+       "nums(p.run(9))[-1] == 10"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Testun yw age. Ni all Python adio 1 at destun.",
+      "age is text. Python can't add 1 to text."
+     ],
+     [
+      "Rhowch int( ) o gwmpas input(). Cyfrwch y cromfachau ar y diwedd.",
+      "Put int( ) around input(). Count the brackets at the end."
+     ]
+    ]
+   },
+   {
+    "kind": "write",
+    "title": [
+     "Eich tro chi",
+     "Your turn"
+    ],
+    "text": [
+     "<p>Ysgrifennwch raglen sy'n gofyn dau gwestiwn.<\/p>",
+     "<p>Write a program that asks two questions.<\/p>"
+    ],
+    "do": [
+     "Gofynnwch am enw, ac yna am nifer yr oriau o ymarfer bob wythnos. Dangoswch frawddeg â'r enw a'r oriau mewn 52 wythnos.",
+     "Ask for a name, and then for the number of hours of practice each week. Show a sentence with the name and the hours in 52 weeks."
+    ],
+    "code": [
+     "",
+     ""
+    ],
+    "solution": [
+     "name = input(\"Enw: \")\nhours = int(input(\"Oriau bob wythnos: \"))\ntotal = hours * 52\nprint(f\"{name}: {total} awr\")\n",
+     "name = input(\"Name: \")\nhours = int(input(\"Hours each week: \"))\ntotal = hours * 52\nprint(f\"{name}: {total} hours\")\n"
+    ],
+    "checks": [
+     [
+      "Mae'r enw yn yr allbwn",
+      "The name is in the output",
+      [
+       "'Mali' in p.run('Mali', 3)",
+       "'Mali' in p.run('Mali', 3)"
+      ]
+     ],
+     [
+      "Mae 3 awr yr wythnos yn rhoi 156",
+      "3 hours a week gives 156",
+      [
+       "156 in nums(p.run('Mali', 3))",
+       "156 in nums(p.run('Mali', 3))"
+      ]
+     ],
+     [
+      "Mae 5 awr yr wythnos yn rhoi 260",
+      "5 hours a week gives 260",
+      [
+       "260 in nums(p.run('Ifan', 5))",
+       "260 in nums(p.run('Ifan', 5))"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Mae enw yn destun. Pa un o'r ddau ateb sydd angen int()?",
+      "A name is text. Which of the two answers needs int()?"
+     ],
+     [
+      "Defnyddiwch newidyn arall: total = hours * 52",
+      "Use another variable: total = hours * 52"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "points": [
+    [
+     [
+      "name = input(\"Enw: \")\nprint(name)",
+      "name = input(\"Name: \")\nprint(name)"
+     ],
+     [
+      "Mae input() yn gofyn, yn aros, ac yn rhoi testun.",
+      "input() asks, waits, and gives text."
+     ]
+    ],
+    [
+     [
+      "age = int(input(\"Oed: \"))\nprint(age + 1)",
+      "age = int(input(\"Age: \"))\nprint(age + 1)"
+     ],
+     [
+      "int() ar gyfer cyfanrifau.",
+      "int() for whole numbers."
+     ]
+    ],
+    [
+     [
+      "price = float(input(\"Pris: \"))\nprint(price * 2)",
+      "price = float(input(\"Price: \"))\nprint(price * 2)"
+     ],
+     [
+      "float() ar gyfer rhifau degol, fel arian.",
+      "float() for decimal numbers, such as money."
+     ]
+    ]
+   ],
+   "quiz": [
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "n = input(\"Rhif: \")\nprint(n + n)\n",
+       "n = input(\"Number: \")\nprint(n + n)\n"
+      ],
+      "options": [
+       [
+        "6",
+        "6"
+       ],
+       [
+        "33",
+        "33"
+       ],
+       [
+        "9",
+        "9"
+       ]
+      ],
+      "answer": 1,
+      "why": [
+       "Heb <code>int()<\/code>, mae + yn gludo testun.",
+       "Without <code>int()<\/code>, + joins text."
+      ],
+      "typed": "3"
+     },
+     2
+    ],
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "n = int(input(\"Rhif: \"))\nprint(n + n)\n",
+       "n = int(input(\"Number: \"))\nprint(n + n)\n"
+      ],
+      "options": [
+       [
+        "6",
+        "6"
+       ],
+       [
+        "33",
+        "33"
+       ],
+       [
+        "Neges gwall",
+        "An error message"
+       ]
+      ],
+      "answer": 0,
+      "why": [
+       "Mae <code>int()<\/code> yn rhoi rhif, felly mae + yn adio.",
+       "<code>int()<\/code> gives a number, so + adds."
+      ],
+      "typed": "3"
+     },
+     3
+    ],
+    [
+     {
+      "ask": [
+       "Beth sydd orau ar gyfer pris fel 4.75?",
+       "What is best for a price such as 4.75?"
+      ],
+      "code": null,
+      "options": [
+       [
+        "int(input())",
+        "int(input())"
+       ],
+       [
+        "float(input())",
+        "float(input())"
+       ],
+       [
+        "input()",
+        "input()"
+       ]
+      ],
+      "answer": 1,
+      "why": [
+       "Rhif degol yw pris.",
+       "A price is a decimal number."
+      ]
+     },
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "id": "detholiad",
+  "name": [
+   "Detholiad",
+   "Selection"
+  ],
+  "about": [
+   "Gwneud penderfyniad gydag if",
+   "Make a decision with if"
+  ],
+  "words": [
+   [
+    "detholiad",
+    "selection"
+   ],
+   [
+    "amod",
+    "condition"
+   ],
+   [
+    "mewnoliad",
+    "indentation"
+   ],
+   [
+    "cymharu",
+    "compare"
+   ]
+  ],
+  "steps": [
+   {
+    "kind": "try",
+    "title": [
+     "Os...",
+     "If..."
+    ],
+    "text": [
+     "<p>Mae <code>if<\/code> yn gofyn: a yw hyn yn wir?<\/p><p>Os yw'n wir, mae Python yn rhedeg y llinellau sydd <b>4 bwlch i mewn<\/b>. Os nad yw, mae'n eu hosgoi.<\/p>",
+     "<p><code>if<\/code> asks: is this true?<\/p><p>If it is true, Python runs the lines that are <b>4 spaces in<\/b>. If not, it skips them.<\/p>"
+    ],
+    "do": [
+     "Pwyswch Rhedeg. Yna newidiwch y tymheredd fel nad yw <b>Poeth<\/b> yn ymddangos.",
+     "Press Run. Then change the temperature so that <b>Hot<\/b> doesn't appear."
+    ],
+    "code": [
+     "temperature = 25\nif temperature > 20:\n    print(\"Poeth\")\nprint(\"Wedi gorffen\")\n",
+     "temperature = 25\nif temperature > 20:\n    print(\"Hot\")\nprint(\"Finished\")\n"
+    ],
+    "solution": [
+     "temperature = 12\nif temperature > 20:\n    print(\"Poeth\")\nprint(\"Wedi gorffen\")\n",
+     "temperature = 12\nif temperature > 20:\n    print(\"Hot\")\nprint(\"Finished\")\n"
+    ],
+    "checks": [
+     [
+      "Nid yw Poeth yn ymddangos",
+      "Hot doesn't appear",
+      [
+       "'Poeth' not in p.run() and 'Poeth' in p.src",
+       "'Hot' not in p.run() and 'Hot' in p.src"
+      ]
+     ],
+     [
+      "Mae Wedi gorffen yn dal i ymddangos",
+      "Finished still appears",
+      [
+       "'Wedi gorffen' in p.run()",
+       "'Finished' in p.run()"
+      ]
+     ],
+     [
+      "Dim ond y tymheredd sydd wedi newid",
+      "Only the temperature has changed",
+      [
+       "'if temperature > 20:' in p.src",
+       "'if temperature > 20:' in p.src"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Mae > yn golygu mwy na. Pa rif sydd ddim yn fwy nag 20?",
+      "> means greater than. Which number isn't greater than 20?"
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Os nad...",
+     "Otherwise..."
+    ],
+    "text": [
+     "<p>Mae <code>else<\/code> yn rhedeg pan nad yw'r amod yn wir.<\/p><p>Mae <code>&gt;=<\/code> yn golygu mwy na <b>neu'n hafal i<\/b>.<\/p>",
+     "<p><code>else<\/code> runs when the condition isn't true.<\/p><p><code>&gt;=<\/code> means greater than <b>or equal to<\/b>.<\/p>"
+    ],
+    "ask": [
+     "Beth fydd ar y sgrin?",
+     "What will be on the screen?"
+    ],
+    "code": [
+     "age = 12\nif age >= 12:\n    print(\"Tocyn llawn\")\nelse:\n    print(\"Tocyn plentyn\")\n",
+     "age = 12\nif age >= 12:\n    print(\"Full ticket\")\nelse:\n    print(\"Child ticket\")\n"
+    ],
+    "options": [
+     [
+      "Tocyn llawn",
+      "Full ticket"
+     ],
+     [
+      "Tocyn plentyn",
+      "Child ticket"
+     ],
+     [
+      "Tocyn llawn\nTocyn plentyn",
+      "Full ticket\nChild ticket"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "Mae 12 yn hafal i 12, felly mae'r amod yn wir. Dim ond un o'r ddau sy'n rhedeg.",
+     "12 is equal to 12, so the condition is true. Only one of the two runs."
+    ],
+    "hints": [
+     [
+      "A yw 12 yn fwy na 12, neu'n hafal i 12?",
+      "Is 12 greater than 12, or equal to 12?"
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Un = neu ddau?",
+     "One = or two?"
+    ],
+    "text": [
+     "<p>Mae <code>=<\/code> yn rhoi gwerth mewn newidyn.<\/p><p>Mae <code>==<\/code> yn gofyn a yw dau beth yn hafal.<\/p>",
+     "<p><code>=<\/code> puts a value in a variable.<\/p><p><code>==<\/code> asks whether two things are equal.<\/p>"
+    ],
+    "ask": [
+     "Pa linell sy'n gofyn a yw answer yn 5?",
+     "Which line asks whether answer is 5?"
+    ],
+    "code": null,
+    "options": [
+     [
+      "if answer = 5:",
+      "if answer = 5:"
+     ],
+     [
+      "if answer == 5:",
+      "if answer == 5:"
+     ],
+     [
+      "if answer == 5",
+      "if answer == 5"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "Dau = i gymharu, a cholon ar y diwedd.",
+     "Two = signs to compare, and a colon at the end."
+    ],
+    "hints": [
+     [
+      "Mae pob llinell if yn gorffen â cholon.",
+      "Every if line ends with a colon."
+     ]
+    ]
+   },
+   {
+    "kind": "gaps",
+    "title": [
+     "Y gair cudd",
+     "The secret word"
+    ],
+    "text": [
+     "<p>Gallwch gymharu testun hefyd. Rhowch y testun mewn dyfynodau.<\/p>",
+     "<p>You can compare text too. Put the text in quotes.<\/p>"
+    ],
+    "do": [
+     "Llenwch y bylchau. Dim ond <b>draig<\/b> sy'n gywir.",
+     "Fill the gaps. Only <b>dragon<\/b> is correct."
+    ],
+    "code": [
+     "word = input(\"Gair: \")\nif word [[==]] \"draig\":\n    print(\"Cywir\")\n[[else]]:\n    print(\"Anghywir\")\n",
+     "word = input(\"Word: \")\nif word [[==]] \"dragon\":\n    print(\"Correct\")\n[[else]]:\n    print(\"Wrong\")\n"
+    ],
+    "checks": [
+     [
+      "Mae draig yn rhoi Cywir",
+      "dragon gives Correct",
+      [
+       "'Cywir' in p.run('draig') and 'Anghywir' not in p.cap.text()",
+       "'Correct' in p.run('dragon') and 'Wrong' not in p.cap.text()"
+      ]
+     ],
+     [
+      "Mae gair arall yn rhoi Anghywir",
+      "Another word gives Wrong",
+      [
+       "'Anghywir' in p.run('cath')",
+       "'Wrong' in p.run('cat')"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Pa symbol sy'n gofyn a yw dau beth yn hafal?",
+      "Which symbol asks whether two things are equal?"
+     ],
+     [
+      "Pa air sy'n golygu os nad?",
+      "Which word means otherwise?"
+     ]
+    ]
+   },
+   {
+    "kind": "order",
+    "title": [
+     "Pasio'r cwis",
+     "Pass the quiz"
+    ],
+    "text": [
+     "<p>Edrychwch ar y bylchau ar ddechrau pob llinell.<\/p>",
+     "<p>Look at the spaces at the start of each line.<\/p>"
+    ],
+    "do": [
+     "Rhowch y llinellau mewn trefn. Mae 50 neu fwy yn pasio.",
+     "Put the lines in order. 50 or more is a pass."
+    ],
+    "lines": [
+     [
+      "score = int(input(\"Sgôr: \"))",
+      "score = int(input(\"Score: \"))"
+     ],
+     [
+      "if score >= 50:",
+      "if score >= 50:"
+     ],
+     [
+      "    print(\"Pasio\")",
+      "    print(\"Pass\")"
+     ],
+     [
+      "else:",
+      "else:"
+     ],
+     [
+      "    print(\"Rho gynnig arall\")",
+      "    print(\"Try again\")"
+     ]
+    ],
+    "mix": [
+     3,
+     2,
+     0,
+     4,
+     1
+    ],
+    "checks": [
+     [
+      "Mae 50 yn rhoi Pasio",
+      "50 gives Pass",
+      [
+       "'Pasio' in p.run(50)",
+       "'Pass' in p.run(50)"
+      ]
+     ],
+     [
+      "Mae 49 yn rhoi Rho gynnig arall",
+      "49 gives Try again",
+      [
+       "'Rho gynnig' in p.run(49)",
+       "'Try again' in p.run(49)"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Rhaid cael y sgôr cyn gallu ei gwirio.",
+      "You need the score before you can check it."
+     ],
+     [
+      "Mae llinell â bylchau yn dod yn syth ar ôl llinell sy'n gorffen â cholon.",
+      "A line with spaces comes straight after a line that ends with a colon."
+     ]
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": [
+     "Colon a bylchau",
+     "Colons and spaces"
+    ],
+    "text": [
+     "<p>Mae angen colon ar ddiwedd llinell <code>if<\/code>, a 4 bwlch ar y llinell nesaf.<\/p>",
+     "<p>An <code>if<\/code> line needs a colon at the end, and the next line needs 4 spaces.<\/p>"
+    ],
+    "do": [
+     "Trwsiwch y ddau wall. Gall pobl 17 oed neu hŷn yrru.",
+     "Fix the two errors. People aged 17 or over can drive."
+    ],
+    "code": [
+     "age = int(input(\"Oed: \"))\nif age >= 17\nprint(\"Gallwch yrru\")\nelse:\n    print(\"Rhy ifanc\")\n",
+     "age = int(input(\"Age: \"))\nif age >= 17\nprint(\"You can drive\")\nelse:\n    print(\"Too young\")\n"
+    ],
+    "solution": [
+     "age = int(input(\"Oed: \"))\nif age >= 17:\n    print(\"Gallwch yrru\")\nelse:\n    print(\"Rhy ifanc\")\n",
+     "age = int(input(\"Age: \"))\nif age >= 17:\n    print(\"You can drive\")\nelse:\n    print(\"Too young\")\n"
+    ],
+    "checks": [
+     [
+      "Mae 17 yn rhoi Gallwch yrru",
+      "17 gives You can drive",
+      [
+       "'Gallwch yrru' in p.run(17)",
+       "'You can drive' in p.run(17)"
+      ]
+     ],
+     [
+      "Mae 16 yn rhoi Rhy ifanc",
+      "16 gives Too young",
+      [
+       "'Rhy ifanc' in p.run(16) and 'Gallwch' not in p.cap.text()",
+       "'Too young' in p.run(16) and 'You can' not in p.cap.text()"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Cymharwch linell 2 â llinell 4. Beth sydd ar goll?",
+      "Compare line 2 with line 4. What is missing?"
+     ],
+     [
+      "Cliciwch ar ddechrau llinell 3 a phwyso Tab.",
+      "Click at the start of line 3 and press Tab."
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Mwy na dau ddewis",
+     "More than two choices"
+    ],
+    "text": [
+     "<p>Mae <code>elif<\/code> yn ychwanegu dewis arall.<\/p><p>Mae Python yn stopio wrth y <b>cyntaf<\/b> sy'n wir.<\/p>",
+     "<p><code>elif<\/code> adds another choice.<\/p><p>Python stops at the <b>first<\/b> one that is true.<\/p>"
+    ],
+    "ask": [
+     "Beth fydd ar y sgrin?",
+     "What will be on the screen?"
+    ],
+    "code": [
+     "points = 95\nif points >= 90:\n    print(\"Aur\")\nelif points >= 70:\n    print(\"Arian\")\nelse:\n    print(\"Efydd\")\n",
+     "points = 95\nif points >= 90:\n    print(\"Gold\")\nelif points >= 70:\n    print(\"Silver\")\nelse:\n    print(\"Bronze\")\n"
+    ],
+    "options": [
+     [
+      "Aur\nArian",
+      "Gold\nSilver"
+     ],
+     [
+      "Arian",
+      "Silver"
+     ],
+     [
+      "Aur",
+      "Gold"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "Mae 95 yn pasio'r amod cyntaf, felly dydy Python ddim yn edrych ar y lleill.",
+     "95 passes the first condition, so Python doesn't look at the others."
+    ],
+    "hints": [
+     [
+      "Dechreuwch ar y top. A yw'r amod cyntaf yn wir?",
+      "Start at the top. Is the first condition true?"
+     ]
+    ]
+   },
+   {
+    "kind": "write",
+    "title": [
+     "Eich tro chi",
+     "Your turn"
+    ],
+    "text": [
+     "<p>Defnyddiwch <code>if<\/code>, <code>elif<\/code> ac <code>else<\/code>.<\/p>",
+     "<p>Use <code>if<\/code>, <code>elif<\/code> and <code>else<\/code>.<\/p>"
+    ],
+    "do": [
+     "Gofynnwch am dymheredd (cyfanrif). Dangoswch <b>Rhew<\/b> os yw'n is na 0, <b>Oer<\/b> os yw'n is na 15, neu <b>Cynnes<\/b> fel arall.",
+     "Ask for a temperature (a whole number). Show <b>Ice<\/b> if it is below 0, <b>Cold<\/b> if it is below 15, or <b>Warm<\/b> otherwise."
+    ],
+    "code": [
+     "",
+     ""
+    ],
+    "solution": [
+     "temperature = int(input(\"Tymheredd: \"))\nif temperature < 0:\n    print(\"Rhew\")\nelif temperature < 15:\n    print(\"Oer\")\nelse:\n    print(\"Cynnes\")\n",
+     "temperature = int(input(\"Temperature: \"))\nif temperature < 0:\n    print(\"Ice\")\nelif temperature < 15:\n    print(\"Cold\")\nelse:\n    print(\"Warm\")\n"
+    ],
+    "checks": [
+     [
+      "Mae -3 yn rhoi Rhew yn unig",
+      "-3 gives only Ice",
+      [
+       "'Rhew' in p.run(-3) and 'Oer' not in p.cap.text() and 'Cynnes' not in p.cap.text()",
+       "'Ice' in p.run(-3) and 'Cold' not in p.cap.text() and 'Warm' not in p.cap.text()"
+      ]
+     ],
+     [
+      "Mae 0 yn rhoi Oer",
+      "0 gives Cold",
+      [
+       "'Oer' in p.run(0) and 'Rhew' not in p.cap.text()",
+       "'Cold' in p.run(0) and 'Ice' not in p.cap.text()"
+      ]
+     ],
+     [
+      "Mae 14 yn rhoi Oer",
+      "14 gives Cold",
+      [
+       "'Oer' in p.run(14) and 'Cynnes' not in p.cap.text()",
+       "'Cold' in p.run(14) and 'Warm' not in p.cap.text()"
+      ]
+     ],
+     [
+      "Mae 15 yn rhoi Cynnes",
+      "15 gives Warm",
+      [
+       "'Cynnes' in p.run(15) and 'Oer' not in p.cap.text()",
+       "'Warm' in p.run(15) and 'Cold' not in p.cap.text()"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Dechreuwch â temperature = int(input(\"Tymheredd: \"))",
+      "Start with temperature = int(input(\"Temperature: \"))"
+     ],
+     [
+      "Mae < yn golygu llai na. Gwiriwch y tymheredd isaf yn gyntaf.",
+      "< means less than. Check the lowest temperature first."
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "points": [
+    [
+     [
+      "age = 15\nif age >= 12:\n    print(\"Tocyn llawn\")\nelse:\n    print(\"Tocyn plentyn\")",
+      "age = 15\nif age >= 12:\n    print(\"Full ticket\")\nelse:\n    print(\"Child ticket\")"
+     ],
+     [
+      "Colon ar ddiwedd y llinell, yna 4 bwlch.",
+      "A colon at the end of the line, then 4 spaces."
+     ]
+    ],
+    [
+     [
+      "colour = \"coch\"\nif colour == \"coch\":\n    print(\"Stop\")",
+      "colour = \"red\"\nif colour == \"red\":\n    print(\"Stop\")"
+     ],
+     [
+      "Dau = i gymharu. Un = i roi gwerth.",
+      "Two = signs to compare. One = to give a value."
+     ]
+    ],
+    [
+     [
+      "mark = 72\nif mark >= 90:\n    print(\"Aur\")\nelif mark >= 70:\n    print(\"Arian\")\nelse:\n    print(\"Efydd\")",
+      "mark = 72\nif mark >= 90:\n    print(\"Gold\")\nelif mark >= 70:\n    print(\"Silver\")\nelse:\n    print(\"Bronze\")"
+     ],
+     [
+      "Mae Python yn stopio wrth yr amod cyntaf sy'n wir.",
+      "Python stops at the first condition that is true."
+     ]
+    ]
+   ],
+   "quiz": [
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "n = 10\nif n > 10:\n    print(\"Mawr\")\nelse:\n    print(\"Bach\")\n",
+       "n = 10\nif n > 10:\n    print(\"Big\")\nelse:\n    print(\"Small\")\n"
+      ],
+      "options": [
+       [
+        "Mawr",
+        "Big"
+       ],
+       [
+        "Bach",
+        "Small"
+       ],
+       [
+        "Mawr\nBach",
+        "Big\nSmall"
+       ]
+      ],
+      "answer": 1,
+      "why": [
+       "Nid yw 10 yn fwy na 10.",
+       "10 isn't greater than 10."
+      ]
+     },
+     2
+    ],
+    [
+     {
+      "ask": [
+       "Pa linell sy'n gywir?",
+       "Which line is correct?"
+      ],
+      "code": null,
+      "options": [
+       [
+        "if x = 3:",
+        "if x = 3:"
+       ],
+       [
+        "if x == 3:",
+        "if x == 3:"
+       ],
+       [
+        "if x == 3",
+        "if x == 3"
+       ]
+      ],
+      "answer": 1,
+      "why": [
+       "Dau = a cholon.",
+       "Two = signs and a colon."
+      ]
+     },
+     3
+    ],
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "n = 80\nif n >= 50:\n    print(\"A\")\nelif n >= 70:\n    print(\"B\")\n",
+       "n = 80\nif n >= 50:\n    print(\"A\")\nelif n >= 70:\n    print(\"B\")\n"
+      ],
+      "options": [
+       [
+        "A",
+        "A"
+       ],
+       [
+        "B",
+        "B"
+       ],
+       [
+        "A\nB",
+        "A\nB"
+       ]
+      ],
+      "answer": 0,
+      "why": [
+       "Mae'r amod cyntaf yn wir, felly mae Python yn stopio yno.",
+       "The first condition is true, so Python stops there."
+      ]
+     },
+     7
+    ]
+   ]
+  }
+ }
+];
+const WORDS = {
+title:['Dechrau Python','Start Python'], hero:['Dechrau gyda Python.','Start with Python.'], intro:['Camau bach, un syniad ar y tro. Dechreuwch o\'r dechrau, neu dewiswch adran i\'w hadolygu.','Small steps, one idea at a time. Start from the beginning, or choose a section to recap.'],
+begin:['Dechrau o\'r dechrau','Start from the beginning'], on:['Parhau','Continue'], again:['Eto','Again'], go:['Dechrau','Start'], recap:['Crynhoi','Recap'], steps:['cam','steps'],
+step:['Cam','Step'], of:['o','of'], check:['Gwirio','Check'], hint:['Rhowch awgrym i mi','Give me a hint'], more:['Awgrym arall','Another hint'], answer:['Dangos yr ateb','Show the answer'], isanswer:['Dyma un ateb sy\'n gweithio. Ceisiwch ei deipio eich hun.','Here is an answer that works. Try typing it yourself.'],
+next:['Cam nesaf','Next step'], torecap:['Crynhoi\'r adran','Recap this section'], well:['Da iawn!','Well done!'], works:['Mae\'ch rhaglen yn gweithio.','Your program works.'],
+notyet:['Dim eto. Darllenwch y cod un llinell ar y tro, yna rhowch gynnig arall.','Not yet. Read the code one line at a time, then try again.'], nearly:['Edrychwch ar yr un cyntaf â ✗.','Look at the first one with a ✗.'], see:['Pwyswch Rhedeg i weld drosoch eich hun.','Press Run to see for yourself.'],
+terms:['Geiriau pwysig','Key words'], up:['Symud i fyny','Move up'], down:['Symud i lawr','Move down'], gap:['Bwlch','Gap'], typed:['Mae rhywun yn teipio','Someone types'],
+allsteps:['Camau','Steps'], all:['Pob adran','All sections'], recapline:['Darllenwch y pwyntiau, yna atebwch dri chwestiwn.','Read the points, then answer three questions.'], quiz:['Cwestiynau cyflym','Quick questions'], back:['Ewch dros y cam hwn eto','Go over this step again'], nextsec:['Adran nesaf','Next section'], busy:['Yn gwirio…','Checking…'],
+empty:['Ysgrifennwch ychydig o god yn gyntaf.','Write some code first.']
+};
+// Shared by every new CSDT page: language, theme, editor, output box and Python itself.
+const $ = id => document.getElementById(id), root = document.documentElement;
+const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+let lang = +(get('csdt-lang') || 0);
+const L = pair => typeof pair === 'string' ? pair : pair[lang], t = key => L(TEXT[key]);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const COMMON = {
+light:['Golau','Light'], dark:['Tywyll','Dark'], run:['Rhedeg','Run'], stop:['Stopio','Stop'], copy:['Copïo','Copy'], reset:['Ailosod','Reset'], out:['Allbwn','Output'],
+load:['Python yn llwytho (tua 12 MB y tro cyntaf)…','Loading Python (about 12 MB the first time)…'], noload:['Methu llwytho Python. Gwiriwch y cysylltiad, neu gofynnwch i\'ch athro am help os yw\'n digwydd eto.','Python couldn\'t load. Check the connection, and ask your teacher for help if it happens again.'],
+ended:['Rhaglen wedi gorffen.','Program finished.'], line:['Llinell','Line'], ok:['Iawn','OK'], cancel:['Canslo','Cancel'],
+queue:['Mewnbwn y rhaglen, wedi\'i wahanu â / (nid yw\'r porwr hwn yn gallu oedi am fewnbwn)','Program input, separated by / (this browser can\'t pause for input)'],
+copied:['Wedi\'i gopïo','Copied'], nocopy:['Methu copïo. Dewiswch y testun a phwyso Ctrl+C.','Couldn\'t copy. Select the text and press Ctrl+C.'], sure:['Pwyswch eto i ailosod y cod','Press again to reset the code'],
+kept:['Mae eich cod yn cael ei gadw ar y ddyfais hon yn unig, yn y porwr hwn. Does dim yn cael ei anfon at neb.','Your code is kept only on this device, in this browser. Nothing is sent to anyone.']
+};
+const TEXT = {...COMMON, ...WORDS};
+const ERR = {
+SyntaxError:['Nid yw Python yn deall y llinell hon. Chwiliwch am golon, cromfach neu ddyfynnod sydd ar goll, yma neu ar y llinell cynt.','Python can\'t understand this line. Look for a missing colon, bracket or quote, here or on the line before.'],
+IndentationError:['Mae\'r mewnoliad yn anghywir. Dylai cod y tu mewn i if, dolen neu swyddogaeth fod 4 bwlch i mewn.','The indentation is wrong. Code inside an if, loop or function should be 4 spaces in.'],
+NameError:['Nid yw Python yn adnabod yr enw hwn. Gwiriwch y sillafu a\'r priflythrennau. Os yw\'n destun, rhowch ddyfynodau o\'i gwmpas.','Python doesn\'t know this name. Check the spelling and capitals. If it is text, put quotes around it.'],
+UnboundLocalError:['Mae\'r newidyn yn cael ei newid y tu mewn i\'r swyddogaeth cyn cael gwerth yno. Efallai fod angen global.','The variable is changed inside the function before it has a value there. You may need global.'],
+TypeError:['Mathau data anghywir gyda\'i gilydd, neu nifer anghywir o werthoedd yn y cromfachau. Cofiwch fod input() yn rhoi string.','The wrong data types together, or the wrong number of values in the brackets. Remember that input() gives a string.'],
+ValueError:['Mae\'r math yn gywir ond nid y gwerth. Er enghraifft, ni all int() drosi "ten" na "2.50".','The type is right but the value isn\'t. For example, int() can\'t convert "ten" or "2.50".'],
+IndexError:['Nid oes eitem yn y safle hwn. Mae mynegai\'n dechrau ar 0.','There is no item at this position. An index starts at 0.'],
+ZeroDivisionError:['Ni ellir rhannu â 0.','You can\'t divide by 0.'],
+AttributeError:['Nid oes gan y gwerth hwn y nodwedd honno. Gwiriwch y sillafu ar ôl y dot.','This value has no such feature. Check the spelling after the dot.'],
+ModuleNotFoundError:['Nid yw\'r llyfrgell hon ar gael yn y dudalen hon, neu mae ei henw wedi\'i sillafu\'n anghywir.','This library isn\'t available on this page, or its name is spelt wrongly.'],
+TurtleGraphicsError:['Nid yw turtle yn deall y gwerth hwn. Gwiriwch enw\'r lliw neu\'r siâp.','Turtle doesn\'t understand this value. Check the name of the colour or shape.'],
+TclError:['Nid yw turtle yn deall y gwerth hwn. Gwiriwch enw\'r allwedd neu\'r lliw. Mae enwau allweddi fel "Up" yn dechrau â phriflythyren.','Turtle doesn\'t understand this value. Check the name of the key or colour. Key names such as "Up" start with a capital.'],
+LoopStop:['Mae\'r ddolen wedi rhedeg filoedd o weithiau, felly cafodd ei stopio. A oes rhywbeth y tu mewn iddi yn newid yr amod?','The loop ran thousands of times, so it was stopped. Does something inside it change the condition?'],
+NeedInput:['Gofynnodd y rhaglen am fwy o fewnbwn nag a roddwyd.','The program asked for more input than it was given.'],
+Missing:['Ni ddaeth y gwiriad o hyd i hyn:','The check couldn\'t find this:'],
+other:['Stopiodd y rhaglen oherwydd gwall.','The program stopped because of an error.']
+};
+ERR.TabError = ERR.IndentationError;
+
+function toast(text) { $('toast').textContent = text; $('toast').hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').hidden = true, 2600); }
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast(t('copied')); } catch (e) { toast(t('nocopy')); } }
+
+// ---------------------------------------------------------------- theme and language
+const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+const themeText = () => $('themet').textContent = t(dark() ? 'light' : 'dark');
+$('theme').onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; put('csdt-theme', root.dataset.theme); themeText(); };
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', themeText);
+function words() {
+  root.lang = lang ? 'en' : 'cy'; $('lang').textContent = lang ? 'Cymraeg' : 'English'; themeText();
+  document.querySelectorAll('[data-t]').forEach(n => n.textContent = t(n.dataset.t));
+}
+
+// ---------------------------------------------------------------- code editor
+function editor(area, onEdit, onRun) {
+  let cm = null, quiet = false, marked = null;
+  if (window.CodeMirror) {
+    cm = CodeMirror.fromTextArea(area, {mode:'python', lineNumbers:true, indentUnit:4, viewportMargin:Infinity,
+      extraKeys:{Tab:c => c.somethingSelected() ? c.indentSelection('add') : c.replaceSelection('    '), 'Shift-Tab':c => c.indentSelection('subtract'),
+        'Ctrl-Enter':onRun, 'Cmd-Enter':onRun, F5:onRun, Esc:c => c.getInputField().blur()}});
+    cm.getInputField().setAttribute('aria-label', 'Python'); cm.on('change', () => { if (!quiet) { ed.unmark(); onEdit(); } });
+  } else area.addEventListener('input', onEdit);
+  const ed = {
+    get:() => cm ? cm.getValue() : area.value,
+    set(text) { quiet = true; if (cm) { cm.setValue(text); cm.clearHistory(); setTimeout(() => cm.refresh(), 0); } else area.value = text; quiet = false; marked = null; },
+    unmark() { if (marked != null && cm) cm.removeLineClass(marked, 'background', 'badline'); marked = null; },
+    mark(line) { ed.unmark(); if (cm && line) { marked = cm.addLineClass(line - 1, 'background', 'badline'); cm.scrollIntoView({line:line - 1, ch:0}, 80); } },
+  };
+  return ed;
+}
+
+// ---------------------------------------------------------------- output box
+let pending = null, aborted = false, queue = [];
+function clear() { $('con').textContent = ''; $('oops').textContent = ''; }
+function out(text, kind) { $('con').append(el('span', kind === 'err' || kind === 'typed' ? kind : '', text)); $('con').scrollTop = 1e9; }
+function explain(e) {
+  const box = el('div', 'oops'), h = el('div'), quietly = e.type === 'LoopStop' || e.type === 'NeedInput';
+  h.append(el('b', '', quietly ? '' : e.type + ' '), e.line ? `${t('line')} ${e.line}` : ''); box.append(h, el('div', '', L(ERR[e.type] || ERR.other)));
+  if (e.text) box.append(el('code', '', e.text)); return box;
+}
+const page = {
+  tk:null, out, sleep:s => new Promise(r => setTimeout(r, s * 1000)), closed() {},
+  ask:() => new Promise(done => {
+    if (aborted) return done(null);
+    const box = el('input'); box.setAttribute('aria-label', 'input'); box.autocomplete = 'off'; $('con').append(box); box.focus({preventScroll:true}); $('con').scrollTop = 1e9;
+    const finish = v => { pending = null; box.remove(); if (v != null) out(v + '\n', 'typed'); done(v); };
+    pending = () => finish(null); box.onkeydown = e => { if (e.key === 'Enter') finish(box.value); };
+  }),
+  queued:() => { const v = queue.shift(); if (v == null) return null; out(v + '\n', 'typed'); return v; },
+};
+
+// ---------------------------------------------------------------- Python
+let py = null, loading = null;
+function load(files, setup) {
+  if (loading) return loading;
+  const job = (async () => {
+    await new Promise((ok, no) => { const s = el('script'); s.src = PYODIDE + 'pyodide.js'; s.onload = ok; s.onerror = () => no(new Error('pyodide.js')); document.head.append(s); });
+    const base = new URL(PYODIDE, document.baseURI).href, p = await loadPyodide({indexURL:base, stdLibURL:base + 'python_stdlib.zip'});
+    p.FS.mkdirTree('/u2lib'); for (const [name, id] of files) p.FS.writeFile('/u2lib/' + name, $(id).textContent);
+    p.runPython('import sys\nsys.path.insert(0, "/u2lib")\nimport engine');
+    const engine = p.pyimport('engine'); engine.st.page = page;
+    const can = p.runPython('def _can():\n    from pyodide.ffi import can_run_sync\n    return can_run_sync()\n_can');
+    const wait = !!(await can.callPromising()); engine.st.can_wait = wait; $('queuewrap').hidden = wait;
+    py = {engine, wait, p}; setup?.(p); return py;
+  })();
+  loading = Promise.race([job, new Promise((ok, no) => setTimeout(() => no(new Error('90 s')), 90000))]);
+  return loading = loading.catch(e => { loading = null; console.error(e); throw e; });
+}
+async function ready() {
+  if (py) return true;
+  clear(); out(t('load') + '\n');
+  try { await start(); clear(); return true; } catch (e) { clear(); const box = el('div', 'oops', t('noload')); box.append(el('br'), el('code', '', String(e?.message || e))); $('oops').append(box); return false; }
+}
+
+let D = {done:{}, code:{}, at:''}; try { D = {...D, ...JSON.parse(get('csdt-dechrau') || '{}')}; } catch (e) {}
+const save = () => put('csdt-dechrau', JSON.stringify(D));
+const html = (n, s) => { n.innerHTML = s; return n; }; // only for text written in this page
+const link = (href, cls, text) => { const a = el('a', cls, text); a.href = href; return a; };
+let sec = null, n = 0, step = null, now = {}; // now: hints used, order of lines, answers in gaps
+const id = () => `${sec.id}-${n}`;
+const count = s => s.steps.filter((x, i) => D.done[`${s.id}-${i + 1}`]).length;
+const slot = () => id() + (lang ? '-en' : '');
+
+// ---------------------------------------------------------------- coloured code
+function colour(code, box) {
+  box.textContent = ''; if (!window.CodeMirror) { box.textContent = code; return box; }
+  const mode = CodeMirror.getMode({indentUnit:4}, 'python'), state = CodeMirror.startState(mode);
+  code.replace(/\n$/, '').split('\n').forEach((text, i) => { if (i) box.append('\n'); const s = new CodeMirror.StringStream(text, 4); if (!text) mode.blankLine?.(state); while (!s.eol()) { const k = mode.token(s, state); box.append(k ? el('span', k.split(' ').map(c => 'cm-' + c).join(' '), s.current()) : s.current()); s.start = s.pos; } });
+  return box;
+}
+const block = (tag, code) => colour(code, el(tag, tag === 'pre' ? 'show' : ''));
+
+// ---------------------------------------------------------------- home
+function slates(share) {
+  let r = 7, o = ''; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, H = 19, N = 23, lit = N - Math.round(4 + share * (N - 4));
+  for (let y = 0; y < N; y++) { let x = -rnd() * 70 + (y > 17 ? 0 : (17 - y) * 13); while (x < 580) { const w = 95 + rnd() * 150, c = (y >= lit ? 'p' : 'g') + (1 + Math.floor(rnd() * 4)); o += `<path style="fill:var(--${c})" d="M${x} ${y * H - 15} h${w - 3} v${H - 7 + rnd() * 4} l-${w * .3} ${rnd() * 2 - .5} l-${w * .45} ${rnd() * 2 - 1} l-${w * .25 - 3} ${rnd() * 2 - 1} z"/>`; x += w; } }
+  $('sl').innerHTML = o;
+}
+const upto = s => { const i = s.steps.findIndex((x, i) => !D.done[`${s.id}-${i + 1}`]); return `#${s.id}-${i < 0 ? 1 : i + 1}`; };
+function home() {
+  const got = SECTIONS.reduce((a, s) => a + count(s), 0), all = SECTIONS.reduce((a, s) => a + s.steps.length, 0); slates(got / all);
+  $('first').textContent = got ? t('on') : t('begin'); $('first').href = got && D.at ? '#' + D.at : '#allbwn-1';
+  $('secs').textContent = '';
+  for (const s of SECTIONS) {
+    const row = el('section', 'sec'), d = el('div'), c = count(s); d.append(el('h3', '', L(s.name)), el('p', '', `${L(s.about)}. ${c ? c + ' / ' : ''}${s.steps.length} ${t('steps')}`));
+    const a = link(upto(s), 'btn', c === s.steps.length ? t('again') : c ? t('on') : t('go')), b = link(`#${s.id}-crynhoi`, 'btn', t('recap'));
+    a.setAttribute('aria-label', `${a.textContent}: ${L(s.name)}`); b.setAttribute('aria-label', `${b.textContent}: ${L(s.name)}`); row.append(d, a, b); $('secs').append(row);
+  }
+}
+
+// ---------------------------------------------------------------- a step
+function nav() {
+  const box = $('nav'), pick = $('pick'); box.textContent = pick.textContent = '';
+  const home = link('#', '', t('all')); box.append(home); pick.append(new Option(t('all'), ''));
+  for (const s of SECTIONS) {
+    const h = link(upto(s), 's', L(s.name)); box.append(h); const g = document.createElement('optgroup'); g.label = L(s.name); pick.append(g);
+    s.steps.forEach((x, i) => {
+      const k = `${s.id}-${i + 1}`, here = k === id(); g.append(new Option(`${i + 1}. ${L(x.title)}${D.done[k] ? ' ✓' : ''}`, k, here, here));
+      if (s === sec) { const a = link('#' + k, ''); a.append(el('i', D.done[k] ? 'y' : ''), L(x.title)); if (here) a.setAttribute('aria-current', 'step'); box.append(a); }
+    });
+    g.append(new Option(t('recap'), `${s.id}-crynhoi`)); if (s === sec) { const a = link(`#${s.id}-crynhoi`, ''); a.append(el('i', ''), t('recap')); box.append(a); }
+  }
+}
+$('pick').onchange = e => location.hash = e.target.value;
+const edits = () => ['try', 'fix', 'write'].includes(step.kind);
+const gapcode = fill => { let i = 0; return L(step.code).replace(/\[\[(.+?)\]\]/g, (m, a) => fill ? a : now.gaps[i++] || ''); };
+const source = () => edits() ? code.get() : step.kind === 'order' ? now.order.map(i => L(step.lines[i])).join('\n') + '\n' : step.kind === 'gaps' ? gapcode() : L(step.code);
+const solution = () => step.kind === 'order' ? step.lines.map(L).join('\n') : step.kind === 'gaps' ? gapcode(true) : step.solution ? L(step.solution) : '';
+function draw() {
+  $('where').textContent = `${L(sec.name)}: ${t('step').toLowerCase()} ${n} ${t('of')} ${sec.steps.length}`; $('title').textContent = L(step.title); html($('text'), L(step.text)); $('do').hidden = !step.do; if (step.do) html($('do'), L(step.do));
+  $('edit').hidden = !edits(); const area = $('area'); area.textContent = '';
+  const quiz = step.kind === 'predict'; $('run').hidden = quiz && !now.right; $('check').hidden = quiz || !step.checks?.length; $('reset').hidden = !edits(); $('tools').hidden = $('screen').hidden = quiz && (!now.right || !step.code);
+  if (step.kind === 'gaps') {
+    const box = el('pre', 'show'); let i = 0;
+    L(step.code).replace(/\n$/, '').split(/(\[\[.+?\]\])/).forEach(p => { const m = /^\[\[(.+)\]\]$/.exec(p); if (!m) return box.append(p); const k = i++, b = el('input'); b.style.width = Math.max(3, m[1].length + 2.5) + 'ch'; b.value = now.gaps[k] || ''; b.autocapitalize = 'off'; b.autocomplete = 'off'; b.spellcheck = false; b.setAttribute('aria-label', `${t('gap')} ${k + 1}`); b.oninput = () => now.gaps[k] = b.value.replace(/[“”]/g, '"').trim(); b.onkeydown = e => { if (e.key === 'Enter') check(); }; box.append(b); });
+    area.append(box);
+  }
+  if (step.kind === 'order') lines();
+  if (quiz) question(step, area, ok => { if (!ok) return; now.right = true; win(L(step.why) + (step.code ? ' ' + t('see') : '')); $('tools').hidden = $('screen').hidden = !step.code; $('run').hidden = false; }, now.right);
+  $('terms').textContent = ''; $('terms').append(el('h3', '', t('terms'))); for (const w of sec.words) { const d = el('div'); d.append(el('span', '', w[lang]), el('span', '', w[1 - lang])); $('terms').append(d); }
+  help(); nav();
+}
+function lines(focus) {
+  const area = $('area'); area.textContent = ''; const ul = el('ol'); ul.id = 'lines';
+  now.order.forEach((k, i) => { const li = el('li'), text = L(step.lines[k]); li.append(block('code', text));
+    for (const [d, sign, word] of [[-1, '↑', 'up'], [1, '↓', 'down']]) { const b = el('button', '', sign); b.setAttribute('aria-label', `${t(word)}: ${text.trim()}`); b.disabled = i + d < 0 || i + d >= now.order.length; b.onclick = () => { [now.order[i], now.order[i + d]] = [now.order[i + d], now.order[i]]; lines([k, word]); }; b.dataset.k = k + word; li.append(b); }
+    ul.append(li); });
+  area.append(ul); if (focus) { const b = ul.querySelector(`[data-k="${focus.join('')}"]`); (b.disabled ? b.parentNode.querySelector('button:enabled') : b).focus(); }
+}
+function question(q, box, done, solved) {
+  if (q.code) box.append(block('pre', L(q.code))); if (q.typed) box.append(el('p', '', `${t('typed')} ${q.typed}`));
+  const p = el('p', '', L(q.ask)); p.id = q === step ? 'ask' : ''; box.append(p); const o = el('div', 'opts'); box.append(o);
+  q.options.forEach((x, i) => { const b = el('button', '', L(x)); o.append(b); const mark = () => { b.className = i === q.answer ? 'right' : 'wrong'; if (i === q.answer) o.querySelectorAll('button').forEach(z => z.disabled = true); else b.disabled = true; };
+    b.onclick = () => { mark(); if (i !== q.answer && q === step) { $('say').textContent = ''; $('say').append(el('p', '', t('notyet'))); } done(i === q.answer, i); }; if (solved && i === q.answer) mark(); });
+}
+function help() {
+  const box = $('help'); box.textContent = ''; const list = el('ol'); (step.hints || []).slice(0, now.hints).forEach(h => list.append(html(el('li'), L(h).replace(/&/g, '&amp;').replace(/</g, '&lt;')))); if (now.hints) box.append(list);
+  if (now.shown) { box.append(el('p', '', t('isanswer')), block('pre', solution())); return; }
+  const left = (step.hints || []).length - now.hints; if (!left && !solution()) return;
+  const b = el('button', 'btn', left ? now.hints ? t('more') : t('hint') : t('answer')); b.onclick = () => { left ? now.hints++ : now.shown = true; help(); $('help').querySelector('button')?.focus(); }; box.append(b);
+}
+function win(text) {
+  D.done[id()] = 1; save(); nav(); const box = $('say'); box.textContent = ''; const g = el('div', 'good'), last = n === sec.steps.length; g.append(el('b', '', t('well')), html(el('p'), text || t('works')), link(last ? `#${sec.id}-crynhoi` : `#${sec.id}-${n + 1}`, 'btn', last ? t('torecap') : t('next'))); box.append(g); setTimeout(() => g.scrollIntoView({block:'nearest'}), 30);
+}
+
+// ---------------------------------------------------------------- recap
+function recap() {
+  const box = $('recap'), i = SECTIONS.indexOf(sec); box.textContent = ''; box.append(link('#', '', t('all')), el('h2', '', `${t('recap')}: ${L(sec.name)}`), el('p', '', t('recapline')), el('br'));
+  for (const [c, text] of sec.recap.points) { const d = el('div', 'pt'); d.append(block('pre', L(c)), el('p', '', L(text))); box.append(d); }
+  box.append(el('h3', '', t('quiz')));
+  for (const [q, back] of sec.recap.quiz) { const d = el('div', 'qz'), note = el('p', 'note'); note.setAttribute('role', 'status');
+    question(q, d, ok => { note.textContent = ''; ok ? html(note, L(q.why)) : note.append(t('notyet') + ' ', link(`#${sec.id}-${back}`, '', `${t('back')}: ${L(sec.steps[back - 1].title)}`)); }); d.append(note); box.append(d); }
+  const b = el('div', 'bar'); const nx = SECTIONS[i + 1]; if (nx) b.append(link(upto(nx), 'btn go', `${t('nextsec')}: ${L(nx.name)}`)); b.append(link(upto(sec), 'btn', `${t('allsteps')}: ${L(sec.name)}`), link('#', 'btn', t('all'))); box.append(b);
+}
+
+// ---------------------------------------------------------------- running and checking
+const start = () => load([['engine.py', 'py-engine']]);
+const code = editor($('code'), () => { if (step) { D.code[slot()] = code.get(); save(); } }, () => run());
+let current = null, turn = 0;
+async function stop() { turn++; aborted = true; pending?.(); if (current) await current.catch(() => {}); aborted = false; }
+const fail = e => ({error:{type:'other', line:null, text:String(e.message || e).slice(0, 300)}, results:[]});
+async function run() {
+  if (!step || !await ready()) return; await stop(); const mine = turn, here = step; clear(); code.unmark(); if (step.kind !== 'predict') $('say').textContent = '';
+  const text = source(); if (!text.trim()) return out(t('empty') + '\n');
+  queue = $('queue').value.split('/').map(s => s.trim()).filter(Boolean); let r; py.engine.reset_files('step', '{}');
+  current = (async () => { const f = py.engine.run_program, a = [text, 'step', '{}', false]; r = JSON.parse(await (py.wait ? f.callPromising(...a) : f(...a))); })();
+  try { await current; } catch (e) { r = fail(e); } current = null; if (mine !== turn || here !== step) return;
+  if (r.error) { $('oops').append(explain(r.error)); if (edits()) code.mark(r.error.line); return; }
+  if (!$('con').textContent) out(t('ended') + '\n');
+  if (step.kind === 'try') { if (!step.checks.length || tests(text).results.every(x => x.ok)) win(); }
+}
+const tests = text => { try { return JSON.parse(py.engine.run_checks(text, JSON.stringify(step.checks.map(c => c[2][lang])), '{}')); } catch (e) { return fail(e); } };
+async function check() {
+  if (!step || !await ready()) return; await stop(); clear(); code.unmark(); const text = source(), box = $('say'); if (!text.trim()) return out(t('empty') + '\n');
+  box.textContent = t('busy'); await new Promise(r => setTimeout(r, 30)); const r = tests(text); box.textContent = '';
+  if (r.error) { $('oops').append(explain(r.error)); if (edits()) code.mark(r.error.line); return; }
+  if (r.results.every(x => x.ok)) return win();
+  const ul = el('ul', 'res'); r.results.forEach((x, i) => { const li = el('li', x.ok ? 'y' : 'n', L(step.checks[i])); if (x.why) li.append(el('small', '', `${L(ERR[x.why.type] || ERR.other)} ${x.why.line ? `(${t('line')} ${x.why.line}) ` : ''}${x.why.type === 'Missing' ? x.why.text : ''}`)); ul.append(li); }); box.append(el('p', '', t('nearly')), ul);
+}
+$('run').onclick = run; $('check').onclick = check;
+let armed = 0; $('reset').onclick = () => { if (Date.now() - armed > 4000) { armed = Date.now(); return toast(t('sure')); } armed = 0; delete D.code[slot()]; save(); code.set(L(step.code)); clear(); $('say').textContent = ''; };
+
+// ---------------------------------------------------------------- moving between pages
+async function route(keep) {
+  const m = /^#([a-z]+)-(\d+|crynhoi)$/.exec(location.hash), s = m && SECTIONS.find(x => x.id === m[1]), k = m && +m[2]; stop(); words(); document.title = t('title');
+  const was = step; sec = s || null; step = s && s.steps[k - 1] || null; n = step ? k : 0;
+  $('home').hidden = !!s; $('lesson').hidden = !step; $('recap').hidden = !s || !!step;
+  if (!s) home(); else if (!step) recap(); else {
+    if (!keep || was !== step) now = {hints:0, shown:false, right:false, order:[...(step.mix || [])], gaps:[]}; if (keep) now.gaps = [];
+    D.at = id(); save(); clear(); $('say').textContent = ''; if (edits()) code.set(D.code[slot()] ?? L(step.code)); draw();
+  }
+  if (!keep) { scrollTo(0, 0); if (step && route.moved) $('title').focus({preventScroll:true}); route.moved = true; }
+}
+addEventListener('hashchange', () => route());
+$('lang').onclick = () => { lang = 1 - lang; put('csdt-lang', lang); route(true); };
+route(); setTimeout(() => start().catch(() => {}), 800);
+}
+</script>
+</body>
+</html>
