@@ -211,8 +211,9 @@ class PageOut:
 
     def write(self, text):
         self.sent += len(text)
-        if self.sent < 200_000:
-            st.page.out(str(text), self.kind)
+        if self.sent > 40_000:  # a loop that prints for ever would freeze the page
+            raise LoopStop()
+        st.page.out(str(text), self.kind)
         return len(text)
 
     def flush(self):
@@ -5337,7 +5338,7 @@ function editor(area, onEdit, onRun) {
 // ---------------------------------------------------------------- output box
 let pending = null, aborted = false, queue = [];
 function clear() { $('con').textContent = ''; $('oops').textContent = ''; }
-function out(text, kind) { $('con').append(el('span', kind === 'err' || kind === 'typed' ? kind : '', text)); $('con').scrollTop = 1e9; }
+function out(text, kind) { if (!text) return; const cls = kind === 'err' || kind === 'typed' ? kind : '', last = $('con').lastElementChild; if (kind === 'out' && last?.dataset.k === kind) last.firstChild.appendData(text); else { const n = el('span', cls, text); n.dataset.k = kind || ''; $('con').append(n); } cancelAnimationFrame(out.f); out.f = requestAnimationFrame(() => { $('con').scrollTop = 1e9; }); }
 function explain(e) {
   const box = el('div', 'oops'), h = el('div'), quietly = e.type === 'LoopStop' || e.type === 'NeedInput';
   h.append(el('b', '', quietly ? '' : e.type + ' '), e.line ? `${t('line')} ${e.line}` : ''); box.append(h, el('div', '', advice(e)));
@@ -5352,7 +5353,7 @@ const page = {
     pending = () => finish(null); box.onkeydown = e => { if (e.key === 'Enter') finish(box.value); };
   }),
   queued:() => { // for browsers that can't pause Python: use the browser's own question box
-    let v = queue.shift(); if (v == null) try { v = prompt($('con').lastChild?.textContent || ''); } catch (e) {}
+    let v = queue.shift(); if (v == null) try { v = prompt(($('con').textContent || '').split('\n').pop()); } catch (e) {}
     if (v == null) return null; out(v + '\n', 'typed'); return v; },
 };
 
