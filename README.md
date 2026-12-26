@@ -1,6 +1,6 @@
-# Dysgu
+# CSDT
 
-Gwefan adnoddau dwyieithog ar gyfer Cyfrifiadureg a Thechnoleg Ddigidol: https://dysgu.illtud.cymru
+Gwefan adnoddau dwyieithog ar gyfer Cyfrifiadureg a Thechnoleg Ddigidol: https://csdt.illtud.cymru
 
 A bilingual resource site for Computer Science and Digital Technology.
 

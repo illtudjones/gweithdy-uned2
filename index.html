@@ -2,11 +2,11 @@
 <html lang="cy">
 <head>
 <meta charset="utf-8">
-<title>Dysgu</title>
+<title>CSDT</title>
 <meta name="description" content="Adnoddau rhyngweithiol dwyieithog ar gyfer Cyfrifiadureg a Thechnoleg Ddigidol. Bilingual interactive resources for Computer Science and Digital Technology.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
-<script>try{const t=localStorage.getItem('dysgu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('csdt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e6e8ec,#16181d);--up:light-dark(#f6f7f9,#1c1f25);--ink:light-dark(#22252d,#eceef2);--mut:light-dark(#4c515d,#adb3bf);--line:light-dark(#bcc1ca,#363b45);--edge:light-dark(#7d8492,#6b7280);--acc:light-dark(#7a4fc0,#b093ec);--onacc:light-dark(#fff,#1a1426);--txt:light-dark(#5f35a3,#c4abf5);
 --g1:light-dark(#b7bdc8,#262a32);--g2:light-dark(#c6cbd4,#2e333d);--g3:light-dark(#8f97a6,#3a404c);--g4:light-dark(#a7aebb,#474e5c);--p1:light-dark(#4d3a78,#5b3f99);--p2:light-dark(#644a99,#7450c0);--p3:light-dark(#7a4fc0,#9a76e2);--p4:light-dark(#8d6fc4,#b79bf0)}
@@ -41,7 +41,7 @@ footer{padding:22px max(20px,4vw) 40px;color:var(--mut);font-size:16px}
 </style>
 </head>
 <body>
-<header><b>Dysgu</b><a href="#adnoddau" id="n1"></a><a href="#arholiadau" id="n2"></a><button id="lang"></button><button id="theme"><i></i><span id="themet"></span></button></header>
+<header><b>CSDT</b><a href="#adnoddau" id="n1"></a><a href="#arholiadau" id="n2"></a><button id="lang"></button><button id="theme"><i></i><span id="themet"></span></button></header>
 <main>
 <section class="hero"><svg id="sl" viewBox="0 0 560 640" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg><h1 id="slogan"></h1><p id="intro"></p><a class="go" id="go"></a></section>
 <div id="adnoddau"></div>
@@ -91,7 +91,7 @@ const STEPS = [{"1a": 3, "1b": 3}, {"2a": 5, "2b": 5}, {"3a": 4, "3b": 4}, {"4a"
 if (/^#(\d+[ab]|play)$/.test(location.hash)) location.replace('uned2/' + location.hash);
 
 const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-let lang = +(get('dysgu-lang') || 0);
+let lang = +(get('csdt-lang') || 0);
 const $ = id => document.getElementById(id), L = p => p[lang], root = document.documentElement;
 const DAYS = [['Sul', 'Llun', 'Mawrth', 'Mercher', 'Iau', 'Gwener', 'Sadwrn'], ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']];
 const MONTHS = [['Ionawr', 'Chwefror', 'Mawrth', 'Ebrill', 'Mai', 'Mehefin', 'Gorffennaf', 'Awst', 'Medi', 'Hydref', 'Tachwedd', 'Rhagfyr'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']];
@@ -135,10 +135,10 @@ function show() {
   $('exh').textContent = L(['Arholiadau haf 2027', 'Summer 2027 exams']); $('exp').textContent = L(['Nifer y diwrnodau sydd ar ôl', 'Days to go']);
   $('ex').innerHTML = groups.map(([id, list]) => `<div><h2>${L(SECTIONS[id])}</h2><ul>${list.map(([n, s, p, h]) => `<li><strong>${left(s)}</strong><div><b>${L(n)}</b><span>${DAYS[lang][day(s).getDay()]} ${day(s).getDate()} ${MONTHS[lang][day(s).getMonth()]}, ${L(p)}, ${L(h).replace(/ /g, '&nbsp;')}</span></div></li>`).join('')}</ul></div>`).join('');
 }
-$('lang').onclick = () => { lang = 1 - lang; put('dysgu-lang', lang); show(); };
-$('theme').onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; put('dysgu-theme', root.dataset.theme); themeText(); };
+$('lang').onclick = () => { lang = 1 - lang; put('csdt-lang', lang); show(); };
+$('theme').onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; put('csdt-theme', root.dataset.theme); themeText(); };
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', themeText);
-addEventListener('pageshow', e => { if (e.persisted) { const v = get('dysgu-theme'); if (v) root.dataset.theme = v; lang = +(get('dysgu-lang') || 0); show(); } });
+addEventListener('pageshow', e => { if (e.persisted) { const v = get('csdt-theme'); if (v) root.dataset.theme = v; lang = +(get('csdt-lang') || 0); show(); } });
 show();
 }
 </script>
