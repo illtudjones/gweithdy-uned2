@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../lib/codemirror.css">
-<script>try{const t=localStorage.getItem('dysgu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('csdt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#e6e8ec,#16181d);--soft:light-dark(#f6f7f9,#1c1f25);--strip:light-dark(#eef0f3,#1a1d22);--ink:light-dark(#22252d,#eceef2);--mut:light-dark(#4c515d,#adb3bf);--line:light-dark(#bcc1ca,#363b45);--edge:light-dark(#7d8492,#6b7280);--acc:light-dark(#7a4fc0,#b093ec);--onacc:light-dark(#fff,#1a1426);--txt:light-dark(#5f35a3,#c4abf5);--track:light-dark(#c9cdd6,#363b45);--sel:light-dark(#22252d,#2b2f38);--hot:light-dark(#a8261b,#ff9d93);--link:var(--txt);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -36,7 +36,7 @@ header #theme{border:1px solid var(--edge);color:var(--ink);font-weight:600;disp
 #theme i{width:17px;height:17px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 </style>
 <header>
-  <h1><a href="../">Dysgu</a><span data-t="title"></span></h1>
+  <h1><a href="../">CSDT</a><span data-t="title"></span></h1>
   <p id="count"></p>
   <button id="copyall" data-t="summary"></button>
   <button id="play" data-t="play"></button>
@@ -1559,7 +1559,7 @@ const $ = id => document.getElementById(id);
 const KEY = 'gweithdy-uned2';
 let D = {lang:0, code:{}, best:{}, text:{}, ticks:{}, cells:{}};
 try { D = {...D, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch (e) {}
-try { const l = localStorage.getItem('dysgu-lang'); if (l) D.lang = +l; } catch (e) {}
+try { const l = localStorage.getItem('csdt-lang'); if (l) D.lang = +l; } catch (e) {}
 const hot = window.claude?.hot;
 if (hot?.data?.code) D = {...D, ...hot.data};
 hot?.snapshot?.(() => D);
@@ -1883,9 +1883,9 @@ $('reset').onclick = async () => { if (Date.now() - armed > 4000) { armed = Date
 $('play').onclick = () => go('play');
 const dark = () => { const r = document.documentElement; return r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; };
 const themeText = () => $('themet').textContent = t(dark() ? 'light' : 'dark');
-$('theme').onclick = () => { const v = dark() ? 'light' : 'dark'; document.documentElement.dataset.theme = v; try { localStorage.setItem('dysgu-theme', v); } catch (e) {} themeText(); };
+$('theme').onclick = () => { const v = dark() ? 'light' : 'dark'; document.documentElement.dataset.theme = v; try { localStorage.setItem('csdt-theme', v); } catch (e) {} themeText(); };
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', themeText);
-$('lang').onclick = () => { D.lang = 1 - D.lang; save(); try { localStorage.setItem('dysgu-lang', D.lang); } catch (e) {} show(); results(''); };
+$('lang').onclick = () => { D.lang = 1 - D.lang; save(); try { localStorage.setItem('csdt-lang', D.lang); } catch (e) {} show(); results(''); };
 $('copyall').onclick = () => copy([`${t('title')} · ${new Date().toLocaleDateString('en-GB')}`, ...WEEKS.map(([n, , name]) => `${t('week')} ${n} ${L(name)}: ` + TASKS.filter(x => parseInt(x.id) === n).map(x => `${L(x.title)} ${D.best[x.id] || 0}/${total(x)}`).join('; '))].join('\n'));
 window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (byId(id) && id !== task.id) go(id); });
 const now = WEEKS.filter(w => day(w[1]) <= today).pop() || WEEKS[0];
