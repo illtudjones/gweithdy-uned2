@@ -5,43 +5,50 @@
 <title>Dysgu</title>
 <meta name="description" content="Adnoddau rhyngweithiol dwyieithog ar gyfer Cyfrifiadureg a Thechnoleg Ddigidol. Bilingual interactive resources for Computer Science and Digital Technology.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<script>try{const t=localStorage.getItem('dysgu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1a);--ink:light-dark(#0d2222,#e6f2f1);--soft:light-dark(#eef6f5,#132828);--teal:#099996;--on:#041c1c;--hot:light-dark(#c2331a,#ff8b70)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif}
-header,main,footer{padding-inline:max(16px,5vw)}
-header{background:var(--teal);color:var(--on);padding-block:20px 34px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:16px}
-h1{font-size:clamp(48px,8vw,84px);line-height:1;font-weight:800;margin:0}
-header p{font-size:20px;margin:8px 0 0;max-width:46ch}
-button{font:inherit;font-weight:600;color:var(--on);background:none;border:2px solid var(--on);border-radius:6px;min-height:44px;padding:4px 14px;cursor:pointer}
-button:hover{background:var(--on);color:#fff}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-main{flex:1;padding-block:30px 50px}
-h2{font-size:28px;font-weight:800;line-height:1.1;margin:0 0 14px}
-section+section{margin-top:44px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
-.card{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));background:var(--soft);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
-.card:hover h3{text-decoration:underline}
-.txt{padding:24px}
-h3{font-size:30px;font-weight:800;line-height:1.1;margin:0 0 8px}
-.txt p{margin:0 0 14px;max-width:52ch}
-.go{display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:9px 20px;font-weight:600}
-.pic{background:var(--teal);display:flex;align-items:flex-end;gap:3px;padding:24px 20px 0;min-height:210px}
-.pic i{flex:1;background:#067472;border-radius:4px 4px 0 0;position:relative;overflow:hidden}
-.pic i b{position:absolute;inset:auto 0 0;background:#ffd84d}
-footer{background:var(--soft);padding-block:16px;font-size:16px}
-footer p{margin:0;max-width:75ch}
+:root{color-scheme:light dark;--bg:light-dark(#e6e8ec,#16181d);--up:light-dark(#f6f7f9,#1c1f25);--ink:light-dark(#22252d,#eceef2);--mut:light-dark(#4c515d,#adb3bf);--line:light-dark(#bcc1ca,#363b45);--edge:light-dark(#7d8492,#6b7280);--acc:light-dark(#7a4fc0,#b093ec);--onacc:light-dark(#fff,#1a1426);--txt:light-dark(#5f35a3,#c4abf5);
+--g1:light-dark(#b7bdc8,#262a32);--g2:light-dark(#c6cbd4,#2e333d);--g3:light-dark(#8f97a6,#3a404c);--g4:light-dark(#a7aebb,#474e5c);--p1:light-dark(#4d3a78,#5b3f99);--p2:light-dark(#644a99,#7450c0);--p3:light-dark(#7a4fc0,#9a76e2);--p4:light-dark(#8d6fc4,#b79bf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;margin:0;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body,header,section,a,button{transition:background-color .35s,border-color .35s,color .35s}
+a{color:inherit}button{font:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:14px max(20px,4vw);border-bottom:1px solid var(--line);color:var(--mut)}
+header b{font-size:26px;letter-spacing:-.03em;color:var(--ink);margin-right:auto}header a{text-decoration:none}header a:hover,#lang:hover{color:var(--ink);text-decoration:underline}
+#lang{border:0;background:none;color:inherit;padding:0 4px}
+#theme{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--edge);border-radius:4px;background:none;padding:0 14px;font-weight:600;color:var(--ink)}
+#theme i{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.hero{position:relative;overflow:hidden;padding:clamp(40px,6vw,86px) max(20px,4vw)}
+h1{font-size:clamp(50px,8.1vw,116px);line-height:.98;letter-spacing:-.05em;font-weight:600;max-width:7em}
+.hero p{font-size:21px;color:var(--mut);max-width:28em;margin:30px 0 26px}
+.go{display:inline-block;background:var(--acc);color:var(--onacc);font-weight:600;padding:12px 26px;border-radius:4px;text-decoration:none}
+#sl{position:absolute;right:0;top:0;height:100%;width:39%}#sl path{transition:fill .5s}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:1px solid var(--line)}
+.row>*{padding:26px max(20px,2.4vw) 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px;text-decoration:none}
+.row>*:first-child{padding-left:max(20px,4vw)}h2{font-size:21px;font-weight:600}h3{font-size:27px;letter-spacing:-.025em;font-weight:600;line-height:1.15}.row p{color:var(--mut);font-size:17px;margin-top:5px}
+.row a:hover{background:var(--up)}.row a:hover h3{text-decoration:underline}
+.cap{padding:34px max(20px,4vw) 16px;background:var(--up);border-top:1px solid var(--line)}.cap h2{font-size:32px;letter-spacing:-.035em}.cap p{color:var(--mut)}
+.ex{background:var(--up)}.ex ul{list-style:none;padding:0;margin-top:14px}.ex li{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.ex strong{font-size:44px;line-height:1;letter-spacing:-.05em;font-weight:600}.ex li:first-child strong{color:var(--txt)}.ex li b{font-weight:600;display:block;line-height:1.25}.ex li span{color:var(--mut);font-size:16px}
+footer{padding:22px max(20px,4vw) 40px;color:var(--mut);font-size:16px}
+@media(max-width:800px){#sl{position:static;width:calc(100% + 40px);height:190px;margin:0 -20px 34px;display:block}.hero{padding-top:0}}
+@media(max-width:600px){header a{display:none}header{gap:4px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="row"><h1 id="title"></h1><button id="lang"></button></div>
-  <p id="intro"></p>
-</header>
-<main id="main"></main>
-<footer><p id="foot"></p></footer>
+<header><b>Dysgu</b><a href="#adnoddau" id="n1"></a><a href="#arholiadau" id="n2"></a><button id="lang"></button><button id="theme"><i></i><span id="themet"></span></button></header>
+<main>
+<section class="hero"><svg id="sl" viewBox="0 0 560 640" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg><h1 id="slogan"></h1><p id="intro"></p><a class="go" id="go"></a></section>
+<div id="adnoddau"></div>
+<section class="cap" id="arholiadau"><h2 id="exh"></h2><p id="exp"></p></section>
+<section class="row ex" id="ex"></section>
+</main>
+<footer id="foot"></footer>
 <script>
 {
 // ---- To add a resource, copy one block in RESOURCES and change it. ----
@@ -53,43 +60,85 @@ const SECTIONS = {
 };
 const RESOURCES = [
   {
-    section: 'gcse_cs',
-    link: 'uned2/',
-    title: ['Gweithdy Uned 2: Python', 'Unit 2 Workshop: Python'],
-    text: ['32 tasg dros 16 wythnos, o newidynnau i ffenestri Tkinter. Mae Python yn rhedeg yn y porwr ac yn gwirio eich atebion.',
-           '32 tasks over 16 weeks, from variables to Tkinter windows. Python runs in the browser and checks your answers.'],
-    progress: {key: 'gweithdy-uned2', steps: [{"1a": 3, "1b": 3}, {"2a": 5, "2b": 5}, {"3a": 4, "3b": 4}, {"4a": 3, "4b": 5}, {"5a": 3, "5b": 5}, {"6a": 4, "6b": 5}, {"7a": 5, "7b": 4}, {"8a": 4, "8b": 5}, {"9a": 4, "9b": 3}, {"10a": 6, "10b": 5}, {"11a": 5, "11b": 5}, {"12a": 6, "12b": 4}, {"13a": 5, "13b": 6}, {"14a": 6, "14b": 5}, {"15a": 9, "15b": 6}, {"16a": 5, "16b": 6}]},
+    section: 'gcse_cs', link: 'uned2/',
+    title: ['Gweithdy Uned 2', 'Unit 2 Workshop'],
+    text: ['32 tasg Python a Tkinter dros 16 wythnos', '32 Python and Tkinter tasks over 16 weeks'],
+  },
+  {
+    section: 'gcse_cs', link: 'https://illtudjones.github.io/WefanAdolygu/',
+    title: ['Adolygu Uned 1', 'Unit 1 Revision'],
+    text: ['Nodiadau, cardiau fflach a chwisiau', 'Notes, flashcards and quizzes'],
   },
 ];
+// Exams: WJEC (Wales) final timetables, summer 2027. Each exam disappears the day after it is sat.
+const AM = ['bore', 'morning'], PM = ['prynhawn', 'afternoon'];
+const EXAMS = [
+  ['gcse_cs', [
+    [['Uned 1, ar sgrin', 'Unit 1, on screen'], '2027-05-10', AM, ['1 awr 30 mun', '1h 30m']],
+    [['Uned 2', 'Unit 2'], '2027-05-19', PM, ['2 awr', '2h']]]],
+  ['gcse_dt', [
+    [['Uned 1, ar sgrin', 'Unit 1, on screen'], '2027-06-07', PM, ['1 awr 30 mun', '1h 30m']]]],
+  ['a_cs', [
+    [['UG Uned 1', 'AS Unit 1'], '2027-05-11', PM, ['2 awr', '2h']],
+    [['UG Uned 2, ar sgrin', 'AS Unit 2, on screen'], '2027-05-17', PM, ['2 awr', '2h']],
+    [['U2 Uned 3', 'A2 Unit 3'], '2027-06-07', PM, ['2 awr', '2h']],
+    [['U2 Uned 4', 'A2 Unit 4'], '2027-06-15', AM, ['2 awr', '2h']]]],
+];
 // ------------------------------------------------------------------------
+const STEPS = [{"1a": 3, "1b": 3}, {"2a": 5, "2b": 5}, {"3a": 4, "3b": 4}, {"4a": 3, "4b": 5}, {"5a": 3, "5b": 5}, {"6a": 4, "6b": 5}, {"7a": 5, "7b": 4}, {"8a": 4, "8b": 5}, {"9a": 4, "9b": 3}, {"10a": 6, "10b": 5}, {"11a": 5, "11b": 5}, {"12a": 6, "12b": 4}, {"13a": 5, "13b": 6}, {"14a": 6, "14b": 5}, {"15a": 9, "15b": 6}, {"16a": 5, "16b": 6}]; // marks for each Unit 2 week, used for the slates and the Continue button
 
 // Links saved from the old address, such as #9a, go straight to that task.
 if (/^#(\d+[ab]|play)$/.test(location.hash)) location.replace('uned2/' + location.hash);
 
-const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 let lang = +(get('dysgu-lang') || 0);
-const $ = id => document.getElementById(id), L = p => p[lang];
-const stairs = r => {
-  if (!r.progress) return '';
-  let best = {}; try { best = JSON.parse(get(r.progress.key) || '{}').best || {}; } catch (e) {}
-  return '<div class="pic" aria-hidden="true">' + r.progress.steps.map((s, i) => {
-    const all = Object.values(s).reduce((a, b) => a + b, 0), got = Object.keys(s).reduce((a, k) => a + (+best[k] || 0), 0);
-    return `<i style="height:${42 + i * 9}px"><b style="height:${Math.min(100, 100 * got / all)}%"></b></i>`;
-  }).join('') + '</div>';
-};
-function show() {
-  document.documentElement.lang = lang ? 'en' : 'cy';
-  document.title = L(['Dysgu', 'Learn']); $('title').textContent = document.title;
-  $('intro').textContent = L(['Adnoddau rhyngweithiol ar gyfer Cyfrifiadureg a Thechnoleg Ddigidol.', 'Interactive resources for Computer Science and Digital Technology.']);
-  $('lang').textContent = L(['English', 'Cymraeg']);
-  $('foot').textContent = L(['Mae eich cynnydd yn cael ei gadw ar y ddyfais hon yn unig, yn y porwr hwn.', 'Your progress is kept only on this device, in this browser.']);
-  $('main').innerHTML = Object.entries(SECTIONS).map(([id, name]) => {
-    const mine = RESOURCES.filter(r => r.section === id);
-    return mine.length ? `<section><h2>${L(name)}</h2><div class="grid">` + mine.map(r => `<a class="card" href="${r.link}"><div class="txt"><h3>${L(r.title)}</h3><p>${L(r.text)}</p><span class="go">${L(['Agor', 'Open'])}</span></div>${stairs(r)}</a>`).join('') + '</div></section>' : '';
-  }).join('');
+const $ = id => document.getElementById(id), L = p => p[lang], root = document.documentElement;
+const DAYS = [['Sul', 'Llun', 'Mawrth', 'Mercher', 'Iau', 'Gwener', 'Sadwrn'], ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']];
+const MONTHS = [['Ionawr', 'Chwefror', 'Mawrth', 'Ebrill', 'Mai', 'Mehefin', 'Gorffennaf', 'Awst', 'Medi', 'Hydref', 'Tachwedd', 'Rhagfyr'], ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']];
+const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+const themeText = () => $('themet').textContent = L(dark() ? ['Golau', 'Light'] : ['Tywyll', 'Dark']);
+
+function slates(share) { // share of the marks gained, 0 to 1
+  let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, H = 19, lit = 34 - Math.round(6 + share * 28); let o = '';
+  for (let y = 0; y < 34; y++) {
+    let x = -rnd() * 70 + (y > 27 ? 0 : (27 - y) * 9);
+    while (x < 580) {
+      const w = 95 + rnd() * 150, c = (y >= lit ? 'p' : 'g') + (1 + Math.floor(rnd() * 4));
+      o += `<path style="fill:var(--${c});transition-delay:${(33 - y) * 14}ms" d="M${x} ${y * H + 2} h${w - 3} v${H - 7 + rnd() * 4} l-${w * .3} ${rnd() * 2 - .5} l-${w * .45} ${rnd() * 2 - 1} l-${w * .25 - 3} ${rnd() * 2 - 1} z"/>`; x += w;
+    }
+  }
+  $('sl').innerHTML = o;
 }
-$('lang').onclick = () => { lang = 1 - lang; try { localStorage.setItem('dysgu-lang', lang); } catch (e) {} show(); };
-addEventListener('pageshow', show);
+function show() {
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  let best = {}; try { best = JSON.parse(get('gweithdy-uned2') || '{}').best || {}; } catch (e) {}
+  const weeks = STEPS.map(s => [Object.keys(s).reduce((a, k) => a + Math.min(s[k], +best[k] || 0), 0), Object.values(s).reduce((a, b) => a + b, 0)]);
+  const got = weeks.reduce((a, w) => a + w[0], 0), all = weeks.reduce((a, w) => a + w[1], 0);
+  let last = weeks.reduce((a, w, i) => w[0] ? i : a, 0); if (got && weeks[last][0] >= weeks[last][1] && last < 15) last++;
+  slates(got / all);
+  root.lang = lang ? 'en' : 'cy';
+  $('slogan').textContent = L(['Dysgu codio, haen wrth haen.', 'Learn to code, layer by layer.']);
+  $('intro').textContent = L(['Adnoddau rhyngweithiol ar gyfer Cyfrifiadureg a Thechnoleg Ddigidol. Python go iawn, yn eich porwr.', 'Interactive resources for Computer Science and Digital Technology. Real Python, in your browser.']);
+  $('go').textContent = got ? L(['Parhau: Wythnos ', 'Continue: Week ']) + (last + 1) : L(['Dechrau Gweithdy Uned 2', 'Start the Unit 2 Workshop']);
+  $('go').href = got ? `uned2/#${last + 1}a` : 'uned2/';
+  $('n1').textContent = L(['Adnoddau', 'Resources']); $('n2').textContent = L(['Arholiadau', 'Exams']);
+  $('lang').textContent = L(['English', 'Cymraeg']); themeText();
+  $('foot').textContent = L(['Mae eich cynnydd yn y gweithdy yn cael ei gadw ar y ddyfais hon yn unig, yn y porwr hwn.', 'Your workshop progress is kept only on this device, in this browser.']);
+  $('adnoddau').innerHTML = Object.entries(SECTIONS).map(([id, name]) => {
+    const mine = RESOURCES.filter(x => x.section === id);
+    return mine.length ? `<section class="row"><div><h2>${L(name)}</h2></div>${mine.map(x => `<a href="${x.link}"><h3>${L(x.title)}</h3><p>${L(x.text)}</p></a>`).join('')}</section>` : '';
+  }).join('');
+  const left = s => Math.round((day(s) - now) / 864e5);
+  const groups = EXAMS.map(([id, list]) => [id, list.filter(e => left(e[1]) >= 0)]).filter(g => g[1].length);
+  $('arholiadau').hidden = $('ex').hidden = !groups.length;
+  $('exh').textContent = L(['Arholiadau haf 2027', 'Summer 2027 exams']); $('exp').textContent = L(['Nifer y diwrnodau sydd ar ôl', 'Days to go']);
+  $('ex').innerHTML = groups.map(([id, list]) => `<div><h2>${L(SECTIONS[id])}</h2><ul>${list.map(([n, s, p, h]) => `<li><strong>${left(s)}</strong><div><b>${L(n)}</b><span>${DAYS[lang][day(s).getDay()]} ${day(s).getDate()} ${MONTHS[lang][day(s).getMonth()]}, ${L(p)}, ${L(h).replace(/ /g, '&nbsp;')}</span></div></li>`).join('')}</ul></div>`).join('');
+}
+$('lang').onclick = () => { lang = 1 - lang; put('dysgu-lang', lang); show(); };
+$('theme').onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; put('dysgu-theme', root.dataset.theme); themeText(); };
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', themeText);
+addEventListener('pageshow', e => { if (e.persisted) { const v = get('dysgu-theme'); if (v) root.dataset.theme = v; lang = +(get('dysgu-lang') || 0); show(); } });
 show();
 }
 </script>
