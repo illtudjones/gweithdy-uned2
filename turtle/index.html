@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Celf Turtle</title>
 <meta name="claude:search" content="A bilingual Welsh and English page for drawing with Python's turtle library in the browser. Pupils write real Python on the left and watch the turtle draw on a white canvas on the right, with a console below. Slate grey and purple, light or dark. Also known as: turtle graphics editor, online turtle IDE.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181d'/%3E%3Cpath d='M12 6h14v5H12zM8 13h18v5H8z' fill='%238f97a6'/%3E%3Cpath d='M6 20h20v6H6z' fill='%239a76e2'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../lib/codemirror.css">
@@ -28,6 +29,7 @@ header h1 a{text-decoration:none;font-weight:700}header h1 a:hover{text-decorati
 header button{border:0;background:none;padding:4px 10px;border-radius:4px}header button:hover{background:var(--soft);color:var(--ink)}
 header #theme{border:1px solid var(--edge);color:var(--ink);font-weight:600;display:inline-flex;align-items:center;gap:9px;padding:0 14px;margin-left:6px}
 #theme i{width:17px;height:17px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+small code{white-space:pre-wrap;overflow-wrap:anywhere}
 .bar{display:flex;flex-wrap:wrap;gap:8px}
 .bar button,.btn{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--edge);background:none;border-radius:4px;padding:4px 15px;font-weight:600;text-decoration:none}.bar button:hover:enabled,.btn:hover{border-color:var(--acc);color:var(--txt)}
 .bar .go,.btn.go{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.bar .go:hover:enabled,.btn.go:hover{color:var(--onacc);filter:brightness(1.08)}
@@ -356,7 +358,7 @@ class Gui:
         self.tk = tk
 
     def _live(self, kind):
-        return [w for w in self.tk._widgets.values() if type(w).__name__ in kind]
+        return [w for w in self.tk._widgets.values() if any(c.__name__ in kind for c in type(w).__mro__)]
 
     @property
     def windows(self):
@@ -406,7 +408,7 @@ class Program:
 
     def __init__(self, code, files):
         self.src, self.files, self.ns = code, files, None
-        self.queue, self.cap, self.asked = [], Capture(), 0
+        self.queue, self.cap, self.asked, self.shown = [], Capture(), 0, None
 
     def _load(self, inputs, name="__main__", strict=True):
         self.queue = [str(i) for i in inputs]
@@ -431,6 +433,7 @@ class Program:
         return self.queue.pop(0)
 
     def run(self, *inputs):
+        self.shown = [str(i) for i in inputs]
         return self._load(inputs)
 
     def fn(self, name):
@@ -444,6 +447,8 @@ class Program:
     def var(self, name):
         if self.ns is None:
             self._load([], strict=False)
+        if self.shown is None:
+            self.shown = []
         if name not in self.ns:
             raise CheckFail(name)
         return self.ns[name]
@@ -516,10 +521,13 @@ def run_checks(code, checks, files):
             why = {"type": "NeedInput", "line": None, "text": ""}
         except BaseException as exc:
             why = explain(exc)
+            if why["line"] is None and not isinstance(exc, (TypeError, LoopStop)):
+                why = None  # the check itself tripped over an unexpected answer
         finally:
             sys.settrace(None)
             sys.stdout, sys.stderr = keep_out, keep_err
-        results.append({"ok": ok, "why": why})
+        saw = None if ok or p.shown is None else {"typed": p.shown, "text": p.cap.text().strip()[-200:]}
+        results.append({"ok": ok, "why": why, "saw": saw})
     return json.dumps({"error": None, "results": results})
 </script>
 <script type="text/plain" id="py-ttk">"""Stands in for the parts of tkinter that Python's own turtle.py needs, and draws in the browser."""
@@ -5248,7 +5256,7 @@ const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls)
 const COMMON = {
 light:['Golau','Light'], dark:['Tywyll','Dark'], run:['Rhedeg','Run'], stop:['Stopio','Stop'], copy:['Copïo','Copy'], reset:['Ailosod','Reset'], out:['Allbwn','Output'],
 load:['Python yn llwytho (tua 12 MB y tro cyntaf)…','Loading Python (about 12 MB the first time)…'], noload:['Methu llwytho Python. Gwiriwch y cysylltiad, neu gofynnwch i\'ch athro am help os yw\'n digwydd eto.','Python couldn\'t load. Check the connection, and ask your teacher for help if it happens again.'],
-ended:['Rhaglen wedi gorffen.','Program finished.'], line:['Llinell','Line'], ok:['Iawn','OK'], cancel:['Canslo','Cancel'],
+ended:['Rhaglen wedi gorffen.','Program finished.'], line:['Llinell','Line'], esc:['I adael y golygydd gyda\'r bysellfwrdd, pwyswch Esc ac yna Tab.','To leave the editor with the keyboard, press Esc then Tab.'], ok:['Iawn','OK'], cancel:['Canslo','Cancel'],
 queue:['Mewnbwn y rhaglen, wedi\'i wahanu â / (nid yw\'r porwr hwn yn gallu oedi am fewnbwn)','Program input, separated by / (this browser can\'t pause for input)'],
 copied:['Wedi\'i gopïo','Copied'], nocopy:['Methu copïo. Dewiswch y testun a phwyso Ctrl+C.','Couldn\'t copy. Select the text and press Ctrl+C.'], sure:['Pwyswch eto i ailosod y cod','Press again to reset the code'],
 kept:['Mae eich cod yn cael ei gadw ar y ddyfais hon yn unig, yn y porwr hwn. Does dim yn cael ei anfon at neb.','Your code is kept only on this device, in this browser. Nothing is sent to anyone.']
@@ -5256,10 +5264,10 @@ kept:['Mae eich cod yn cael ei gadw ar y ddyfais hon yn unig, yn y porwr hwn. Do
 const TEXT = {...COMMON, ...WORDS};
 const ERR = {
 SyntaxError:['Nid yw Python yn deall y llinell hon. Chwiliwch am golon, cromfach neu ddyfynnod sydd ar goll, yma neu ar y llinell cynt.','Python can\'t understand this line. Look for a missing colon, bracket or quote, here or on the line before.'],
-IndentationError:['Mae\'r mewnoliad yn anghywir. Dylai cod y tu mewn i if, dolen neu swyddogaeth fod 4 bwlch i mewn.','The indentation is wrong. Code inside an if, loop or function should be 4 spaces in.'],
+IndentationError:['Mae\'r mewnoliad yn anghywir. Dylai cod y tu mewn i if, dolen neu ffwythiant fod 4 bwlch i mewn.','The indentation is wrong. Code inside an if, loop or function should be 4 spaces in.'],
 NameError:['Nid yw Python yn adnabod yr enw hwn. Gwiriwch y sillafu a\'r priflythrennau. Os yw\'n destun, rhowch ddyfynodau o\'i gwmpas.','Python doesn\'t know this name. Check the spelling and capitals. If it is text, put quotes around it.'],
-UnboundLocalError:['Mae\'r newidyn yn cael ei newid y tu mewn i\'r swyddogaeth cyn cael gwerth yno. Efallai fod angen global.','The variable is changed inside the function before it has a value there. You may need global.'],
-TypeError:['Mathau data anghywir gyda\'i gilydd, neu nifer anghywir o werthoedd yn y cromfachau. Cofiwch fod input() yn rhoi string.','The wrong data types together, or the wrong number of values in the brackets. Remember that input() gives a string.'],
+UnboundLocalError:['Mae\'r newidyn yn cael ei newid y tu mewn i\'r ffwythiant cyn cael gwerth yno. Efallai fod angen global.','The variable is changed inside the function before it has a value there. You may need global.'],
+TypeError:['Mathau data anghywir gyda\'i gilydd, neu nifer anghywir o werthoedd yn y cromfachau. Cofiwch fod input() yn rhoi testun (llinyn).','The wrong data types together, or the wrong number of values in the brackets. Remember that input() gives text (a string).'],
 ValueError:['Mae\'r math yn gywir ond nid y gwerth. Er enghraifft, ni all int() drosi "ten" na "2.50".','The type is right but the value isn\'t. For example, int() can\'t convert "ten" or "2.50".'],
 IndexError:['Nid oes eitem yn y safle hwn. Mae mynegai\'n dechrau ar 0.','There is no item at this position. An index starts at 0.'],
 ZeroDivisionError:['Ni ellir rhannu â 0.','You can\'t divide by 0.'],
@@ -5273,6 +5281,27 @@ Missing:['Ni ddaeth y gwiriad o hyd i hyn:','The check couldn\'t find this:'],
 other:['Stopiodd y rhaglen oherwydd gwall.','The program stopped because of an error.']
 };
 ERR.TabError = ERR.IndentationError;
+// Plain advice for the errors beginners meet most: [pattern in Python's message, [Welsh, English]]
+const TIPS = [
+[/invalid character '[“”‘’„]/, ['Mae\'r dyfynodau hyn yn rhai crwm, o Word neu ffôn efallai. Dilëwch nhw a theipio " eto.', 'These are curly quotes, perhaps from Word or a phone. Delete them and type " again.']],
+[/'\(' was never closed/, ['Mae cromfach ( heb ei chau. Ychwanegwch ) yn y lle cywir.', 'A bracket ( is never closed. Add ) in the right place.']],
+[/unmatched '\)'/, ['Mae un gromfach ) yn ormod ar y llinell hon.', 'There is one ) too many on this line.']],
+[/unterminated (f-)?string/, ['Mae dyfynnod ar goll. Rhaid cael un o flaen y testun ac un ar ei ôl.', 'A quote is missing. You need one before the text and one after it.']],
+[/Missing parentheses in call to/, ['Mae angen cromfachau ar ôl print, fel hyn: print("Helo")', 'print needs brackets, like this: print("Hello")']],
+[/expected ':'/, ['Mae angen colon : ar ddiwedd y llinell hon.', 'This line needs a colon : at the end.']],
+[/Maybe you meant '=='/, ['Defnyddiwch == i gymharu dau werth. Mae = yn rhoi gwerth mewn newidyn.', 'Use == to compare two values. = puts a value in a variable.']],
+[/forgot a comma/, ['Mae rhywbeth ar goll rhwng dau werth: coma, neu symbol fel + neu *. Yn Python, * yw lluosi, nid x.', 'Something is missing between two values: a comma, or a symbol such as + or *. In Python, * means multiply, not x.']],
+[/expected an indented block/, ['Rhowch 4 bwlch ar ddechrau\'r llinell hon. Gallwch bwyso Tab.', 'Put 4 spaces at the start of this line. You can press Tab.']],
+[/unexpected indent/, ['Mae bylchau ychwanegol ar ddechrau\'r llinell hon. Dilëwch nhw.', 'There are extra spaces at the start of this line. Delete them.']],
+[/name '(Print|Input|Int|Float|Str|Forward|Backward|Left|Right|Color|Goto|Circle|Speed)' is not/, ['Mae Python yn gweld priflythrennau a llythrennau bach yn wahanol. Defnyddiwch lythyren fach.', 'Python treats capital and small letters as different. Use a small letter.']],
+[/name 'colour'|attribute '\w*colour'/, ['Mae turtle yn defnyddio\'r sillafu Americanaidd: color', 'Turtle uses the American spelling: color']],
+[/name 'turtle' is not/, ['Gyda from turtle import *, ysgrifennwch forward(100) yn unig, heb turtle. o\'i flaen.', 'With from turtle import *, just write forward(100), without turtle. in front.']],
+[/can only concatenate str|unsupported operand.*'str'/, ['Testun yw un gwerth a rhif yw\'r llall. Defnyddiwch int( ) neu float( ) i droi\'r testun yn rhif.', 'One value is text and the other is a number. Use int( ) or float( ) to turn the text into a number.']],
+[/multiply sequence by non-int/, ['Rhif sydd ei angen yma, nid testun. Tynnwch y dyfynodau, neu defnyddiwch float( ).', 'This needs a number, not text. Take away the quotes, or use float( ).']],
+[/missing \d+ required positional/, ['Mae gwerth ar goll yn y cromfachau.', 'A value is missing from the brackets.']],
+];
+const advice = e => L(TIPS.find(x => x[0].test(e.text || ''))?.[1] || ERR[e.type] || ERR.other);
+
 
 function toast(text) { $('toast').textContent = text; $('toast').hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').hidden = true, 2600); }
 async function copy(text) { try { await navigator.clipboard.writeText(text); toast(t('copied')); } catch (e) { toast(t('nocopy')); } }
@@ -5294,7 +5323,7 @@ function editor(area, onEdit, onRun) {
     cm = CodeMirror.fromTextArea(area, {mode:'python', lineNumbers:true, indentUnit:4, viewportMargin:Infinity,
       extraKeys:{Tab:c => c.somethingSelected() ? c.indentSelection('add') : c.replaceSelection('    '), 'Shift-Tab':c => c.indentSelection('subtract'),
         'Ctrl-Enter':onRun, 'Cmd-Enter':onRun, F5:onRun, Esc:c => c.getInputField().blur()}});
-    cm.getInputField().setAttribute('aria-label', 'Python'); cm.on('change', () => { if (!quiet) { ed.unmark(); onEdit(); } });
+    cm.getInputField().setAttribute('aria-label', 'Python'); cm.getInputField().setAttribute('aria-description', t('esc')); cm.on('change', () => { if (!quiet) { ed.unmark(); onEdit(); } });
   } else area.addEventListener('input', onEdit);
   const ed = {
     get:() => cm ? cm.getValue() : area.value,
@@ -5311,7 +5340,7 @@ function clear() { $('con').textContent = ''; $('oops').textContent = ''; }
 function out(text, kind) { $('con').append(el('span', kind === 'err' || kind === 'typed' ? kind : '', text)); $('con').scrollTop = 1e9; }
 function explain(e) {
   const box = el('div', 'oops'), h = el('div'), quietly = e.type === 'LoopStop' || e.type === 'NeedInput';
-  h.append(el('b', '', quietly ? '' : e.type + ' '), e.line ? `${t('line')} ${e.line}` : ''); box.append(h, el('div', '', L(ERR[e.type] || ERR.other)));
+  h.append(el('b', '', quietly ? '' : e.type + ' '), e.line ? `${t('line')} ${e.line}` : ''); box.append(h, el('div', '', advice(e)));
   if (e.text) box.append(el('code', '', e.text)); return box;
 }
 const page = {
@@ -5322,7 +5351,9 @@ const page = {
     const finish = v => { pending = null; box.remove(); if (v != null) out(v + '\n', 'typed'); done(v); };
     pending = () => finish(null); box.onkeydown = e => { if (e.key === 'Enter') finish(box.value); };
   }),
-  queued:() => { const v = queue.shift(); if (v == null) return null; out(v + '\n', 'typed'); return v; },
+  queued:() => { // for browsers that can't pause Python: use the browser's own question box
+    let v = queue.shift(); if (v == null) try { v = prompt($('con').lastChild?.textContent || ''); } catch (e) {}
+    if (v == null) return null; out(v + '\n', 'typed'); return v; },
 };
 
 // ---------------------------------------------------------------- Python
@@ -5336,7 +5367,7 @@ function load(files, setup) {
     p.runPython('import sys\nsys.path.insert(0, "/u2lib")\nimport engine');
     const engine = p.pyimport('engine'); engine.st.page = page;
     const can = p.runPython('def _can():\n    from pyodide.ffi import can_run_sync\n    return can_run_sync()\n_can');
-    const wait = !!(await can.callPromising()); engine.st.can_wait = wait; $('queuewrap').hidden = wait;
+    let wait = false; try { wait = !!(await can.callPromising()); } catch (e) {} engine.st.can_wait = wait; 
     py = {engine, wait, p}; setup?.(p); return py;
   })();
   loading = Promise.race([job, new Promise((ok, no) => setTimeout(() => no(new Error('90 s')), 90000))]);
