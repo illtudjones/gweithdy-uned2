@@ -5232,18 +5232,12 @@ title:['Celf Turtle','Turtle Art'], png:['Cadw\'r llun','Save picture'], con:['T
 busy:['Yn rhedeg','Running'], listening:['Yn aros am allweddi neu gliciau','Waiting for keys or clicks'], stopped:['Wedi stopio','Stopped'], done:['Wedi gorffen','Finished'],
 canvas:['Llun y turtle','Turtle drawing'], nothing:['Does dim llun eto. Oes yna turtle yn eich cod?','There is no picture yet. Is there a turtle in your code?']
 };
-const STARTER = `import turtle
+const STARTER = `from turtle import *
 
-pen = turtle.Turtle()
-pen.shape("turtle")
-pen.color("purple")
-pen.pensize(4)
-
-for side in range(4):
-    pen.forward(150)
-    pen.left(90)
-
-turtle.done()
+forward(100)
+left(90)
+forward(100)
+left(90)
 `;
 // Shared by every new CSDT page: language, theme, editor, output box and Python itself.
 const $ = id => document.getElementById(id), root = document.documentElement;
