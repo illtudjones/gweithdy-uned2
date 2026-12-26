@@ -131,8 +131,8 @@ function show() {
   root.lang = lang ? 'en' : 'cy';
   $('slogan').textContent = L(['Dysgu codio, haen wrth haen.', 'Learn to code, layer by layer.']);
   $('intro').textContent = L(['Adnoddau rhyngweithiol ar gyfer Cyfrifiadureg a Thechnoleg Ddigidol. Python go iawn, yn eich porwr.', 'Interactive resources for Computer Science and Digital Technology. Real Python, in your browser.']);
-  $('go').textContent = got ? L(['Parhau: Wythnos ', 'Continue: Week ']) + (last + 1) : L(['Dechrau Gweithdy Uned 2', 'Start the Unit 2 Workshop']);
-  $('go').href = got ? `uned2/#${last + 1}a` : 'uned2/';
+  $('go').textContent = got ? L(['Parhau: Wythnos ', 'Continue: Week ']) + (last + 1) : L(['Dechrau gyda Python', 'Start with Python']);
+  $('go').href = got ? `uned2/#${last + 1}a` : 'dechrau/';
   $('n1').textContent = L(['Adnoddau', 'Resources']); $('n2').textContent = L(['Arholiadau', 'Exams']);
   $('lang').textContent = L(['English', 'Cymraeg']); themeText();
   $('foot').textContent = L(['Mae eich cynnydd yn y gweithdy yn cael ei gadw ar y ddyfais hon yn unig, yn y porwr hwn.', 'Your workshop progress is kept only on this device, in this browser.']);
