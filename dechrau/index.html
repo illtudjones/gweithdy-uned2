@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dechrau Python</title>
-<meta name="claude:search" content="A bilingual Welsh and English starter and recap site for Python beginners. Four sections (output, variables, input, selection) of small steps: run, predict, put lines in order, fill gaps, fix and write real Python in the browser, with hints and a short recap for each. Slate grey and purple, light or dark. Also known as: learn Python from scratch, beginner coding course.">
+<meta name="claude:search" content="A bilingual Welsh and English starter and recap site for Python beginners. Seven topics (output, variables, input, calculations, selection, for and while loops) of small steps, each listing what to learn first: run, predict, put lines in order, fill gaps, fix and write real Python in the browser, with hints and a short recap for each. Slate grey and purple, light or dark. Also known as: learn Python from scratch, beginner coding course.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316181d'/%3E%3Cpath d='M12 6h14v5H12zM8 13h18v5H8z' fill='%238f97a6'/%3E%3Cpath d='M6 20h20v6H6z' fill='%239a76e2'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
@@ -67,9 +67,10 @@ header h1 a+*{text-decoration:none}
 .hero p{font-size:20px;color:var(--mut);max-width:30em;margin:22px 0 24px}
 .hero .btn{padding:8px 22px}
 #sl{position:absolute;right:0;top:0;height:100%;width:39%}#sl path{transition:fill .5s}
-.sec{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:20px max(20px,4vw);border-top:1px solid var(--line)}
+.need{font-size:16px}.need a{white-space:nowrap;color:var(--txt);text-underline-offset:3px}.need .y::before{content:"✓ "}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:20px max(20px,4vw);border-top:1px solid var(--line)}
 .sec h3{font-size:27px;letter-spacing:-.025em}.sec p{margin:3px 0 0;color:var(--mut)}
-@media(max-width:800px){#sl{position:static;width:calc(100% + 40px);height:120px;margin:0 -20px 28px;display:block}.hero{padding-top:0}.sec{grid-template-columns:auto 1fr}.sec div{grid-column:1/-1}.sec .btn{justify-self:start}}
+@media(max-width:800px){#sl{position:static;width:calc(100% + 40px);height:120px;margin:0 -20px 28px;display:block}.hero{padding-top:0}.sec{grid-template-columns:auto 1fr}.sec div,.sec .need{grid-column:1/-1}.sec .btn{justify-self:start}}
 </style>
 <section id="home" hidden>
   <div class="hero"><svg id="sl" viewBox="0 0 560 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg><h2 data-t="hero"></h2><p data-t="intro"></p><a class="btn go" id="first"></a></div>
@@ -112,7 +113,7 @@ header h1 a+*{text-decoration:none}
 <main id="lesson" hidden>
   <nav id="nav" aria-label="Camau / Steps"></nav>
   <select id="pick" aria-label="Cam / Step"></select>
-  <section id="task"><p id="where"></p><h2 id="title" tabindex="-1"></h2><div id="text"></div><p id="do"></p><div id="help"></div><div id="terms"></div></section>
+  <section id="task"><p id="where"></p><h2 id="title" tabindex="-1"></h2><div id="need"></div><div id="text"></div><p id="do"></p><div id="help"></div><div id="terms"></div></section>
   <section id="work">
     <div id="edit"><textarea class="plain" id="code" spellcheck="false" autocapitalize="off" aria-label="Python"></textarea></div>
     <div id="area"></div>
@@ -263,8 +264,9 @@ class PageOut:
 
     def write(self, text):
         self.sent += len(text)
-        if self.sent < 200_000:
-            st.page.out(str(text), self.kind)
+        if self.sent > 40_000:  # a loop that prints for ever would freeze the page
+            raise LoopStop()
+        st.page.out(str(text), self.kind)
         return len(text)
 
     def flush(self):
@@ -588,6 +590,7 @@ const PYODIDE = '../pyodide/';
 const SECTIONS = [
  {
   "id": "allbwn",
+  "needs": [],
   "name": [
    "Allbwn",
    "Output"
@@ -1075,6 +1078,9 @@ const SECTIONS = [
  },
  {
   "id": "newidynnau",
+  "needs": [
+   "allbwn"
+  ],
   "name": [
    "Newidynnau",
    "Variables"
@@ -1633,6 +1639,9 @@ const SECTIONS = [
  },
  {
   "id": "mewnbwn",
+  "needs": [
+   "newidynnau"
+  ],
   "name": [
    "Mewnbwn",
    "Input"
@@ -2126,7 +2135,509 @@ const SECTIONS = [
   }
  },
  {
+  "id": "cyfrifo",
+  "name": [
+   "Cyfrifo ac arian",
+   "Calculations and money"
+  ],
+  "about": [
+   "Gwneud symiau a dangos prisiau yn daclus",
+   "Do sums and show prices neatly"
+  ],
+  "needs": [
+   "newidynnau",
+   "mewnbwn"
+  ],
+  "words": [
+   [
+    "cyfrifiad",
+    "calculation"
+   ],
+   [
+    "gweithredydd (+ - * /)",
+    "operator (+ - * /)"
+   ],
+   [
+    "gweddill",
+    "remainder"
+   ],
+   [
+    "lle degol",
+    "decimal place"
+   ]
+  ],
+  "steps": [
+   {
+    "kind": "try",
+    "title": [
+     "Pedwar symbol",
+     "Four symbols"
+    ],
+    "text": [
+     "<p>Mae Python yn defnyddio <code>*<\/code> i luosi a <code>/<\/code> i rannu.<\/p>",
+     "<p>Python uses <code>*<\/code> to multiply and <code>/<\/code> to divide.<\/p>"
+    ],
+    "do": [
+     "Pwyswch Rhedeg. Yna newidiwch werth a, a rhedeg y cod eto.",
+     "Press Run. Then change the value of a, and run the code again."
+    ],
+    "code": [
+     "a = 12\nb = 4\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)\n",
+     "a = 12\nb = 4\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)\n"
+    ],
+    "solution": [
+     "a = 20\nb = 4\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)\n",
+     "a = 20\nb = 4\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)\n"
+    ],
+    "checks": [
+     [
+      "Mae gwerth newydd yn a",
+      "a has a new value",
+      [
+       "p.var('a') != 12",
+       "p.var('a') != 12"
+      ]
+     ],
+     [
+      "Mae pedwar ateb ar y sgrin",
+      "There are four answers on the screen",
+      [
+       "len(nums(p.run())) == 4",
+       "len(nums(p.run())) == 4"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Newidiwch y rhif 12 ar linell 1 yn unig.",
+      "Only change the number 12 on line 1."
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Pa sym yn gyntaf?",
+     "Which sum first?"
+    ],
+    "text": [
+     "<p>Mae Python yn lluosi a rhannu <b>cyn<\/b> adio a thynnu, fel mewn mathemateg.<\/p><p>Mae cromfachau yn newid y drefn.<\/p>",
+     "<p>Python multiplies and divides <b>before<\/b> it adds and subtracts, as in maths.<\/p><p>Brackets change the order.<\/p>"
+    ],
+    "ask": [
+     "Beth fydd ar y sgrin?",
+     "What will be on the screen?"
+    ],
+    "code": [
+     "print(2 + 3 * 4)\nprint((2 + 3) * 4)\n",
+     "print(2 + 3 * 4)\nprint((2 + 3) * 4)\n"
+    ],
+    "options": [
+     [
+      "20\n20",
+      "20\n20"
+     ],
+     [
+      "14\n20",
+      "14\n20"
+     ],
+     [
+      "14\n14",
+      "14\n14"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "Yn y llinell gyntaf, 3 * 4 sy'n dod gyntaf: 2 + 12. Yn yr ail, y cromfachau sy'n dod gyntaf: 5 * 4.",
+     "In the first line, 3 * 4 comes first: 2 + 12. In the second, the brackets come first: 5 * 4."
+    ],
+    "hints": [
+     [
+      "Llinell 1: gwnewch 3 * 4 yn gyntaf.",
+      "Line 1: do 3 * 4 first."
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Rhannu losin",
+     "Share the sweets"
+    ],
+    "text": [
+     "<p>Mae <code>//<\/code> yn rhannu ac yn rhoi'r cyfanrif yn unig.<\/p><p>Mae <code>%<\/code> yn rhoi'r gweddill: beth sydd ar ôl.<\/p>",
+     "<p><code>//<\/code> divides and gives only the whole number.<\/p><p><code>%<\/code> gives the remainder: what is left over.<\/p>"
+    ],
+    "ask": [
+     "Beth fydd ar y sgrin?",
+     "What will be on the screen?"
+    ],
+    "code": [
+     "sweets = 17\nfriends = 5\nprint(sweets // friends)\nprint(sweets % friends)\n",
+     "sweets = 17\nfriends = 5\nprint(sweets // friends)\nprint(sweets % friends)\n"
+    ],
+    "options": [
+     [
+      "3\n2",
+      "3\n2"
+     ],
+     [
+      "3.4\n0",
+      "3.4\n0"
+     ],
+     [
+      "2\n3",
+      "2\n3"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "Mae pawb yn cael 3, ac mae 2 ar ôl.",
+     "Everyone gets 3, and 2 are left."
+    ],
+    "hints": [
+     [
+      "Sawl 5 sydd mewn 17? Beth sydd ar ôl wedyn?",
+      "How many 5s are in 17? What is left then?"
+     ]
+    ]
+   },
+   {
+    "kind": "gaps",
+    "title": [
+     "Dau le degol",
+     "Two decimal places"
+    ],
+    "text": [
+     "<p>Mae Python yn dangos 7.5, ond rydym yn ysgrifennu arian fel £7.50.<\/p><p>Mewn f-string, mae <code>:.2f<\/code> ar ôl y newidyn yn rhoi 2 le degol.<\/p>",
+     "<p>Python shows 7.5, but we write money as £7.50.<\/p><p>In an f-string, <code>:.2f<\/code> after the variable gives 2 decimal places.<\/p>"
+    ],
+    "do": [
+     "Llenwch y bylchau i ddangos <b>£7.50<\/b>.",
+     "Fill the gaps to show <b>£7.50<\/b>."
+    ],
+    "code": [
+     "price = 2.5\ntotal = price [[*]] 3\nprint(f\"£{total[[:.2f]]}\")\n",
+     "price = 2.5\ntotal = price [[*]] 3\nprint(f\"£{total[[:.2f]]}\")\n"
+    ],
+    "checks": [
+     [
+      "Yr allbwn yw £7.50",
+      "The output is £7.50",
+      [
+       "p.run().strip() == '£7.50'",
+       "p.run().strip() == '£7.50'"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Mae 3 o bethau sy'n costio 2.5. Pa symbol sy'n lluosi?",
+      "There are 3 things that cost 2.5. Which symbol multiplies?"
+     ],
+     [
+      "Copïwch y darn o'r testun: colon, dot, 2, f.",
+      "Copy the part from the text: colon, dot, 2, f."
+     ]
+    ]
+   },
+   {
+    "kind": "order",
+    "title": [
+     "Yn y siop",
+     "In the shop"
+    ],
+    "text": [
+     "<p>Mewnbwn, prosesu, allbwn eto, ond gydag arian.<\/p>",
+     "<p>Input, process, output again, but with money.<\/p>"
+    ],
+    "do": [
+     "Rhowch y llinellau mewn trefn i ddangos y cyfanswm.",
+     "Put the lines in order to show the total."
+    ],
+    "lines": [
+     [
+      "price = float(input(\"Pris: \"))",
+      "price = float(input(\"Price: \"))"
+     ],
+     [
+      "number = int(input(\"Faint? \"))",
+      "number = int(input(\"How many? \"))"
+     ],
+     [
+      "total = price * number",
+      "total = price * number"
+     ],
+     [
+      "print(f\"£{total:.2f}\")",
+      "print(f\"£{total:.2f}\")"
+     ]
+    ],
+    "mix": [
+     3,
+     1,
+     2,
+     0
+    ],
+    "checks": [
+     [
+      "Mae 2 a 3 yn rhoi £6.00",
+      "2 and 3 give £6.00",
+      [
+       "'£6.00' in p.run(2, 3)",
+       "'£6.00' in p.run(2, 3)"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Beth sydd ei angen cyn cyfrifo'r cyfanswm?",
+      "What do you need before working out the total?"
+     ]
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": [
+     "Rhoi cildwrn",
+     "Leave a tip"
+    ],
+    "text": [
+     "<p>Mae cildwrn o 10% yn un rhan o ddeg o'r bil: <code>bill * 0.1<\/code><\/p>",
+     "<p>A 10% tip is one tenth of the bill: <code>bill * 0.1<\/code><\/p>"
+    ],
+    "do": [
+     "Dylai bil o 25.5 ddangos <b>£2.55<\/b>. Trwsiwch y ddau wall.",
+     "A bill of 25.5 should show <b>£2.55<\/b>. Fix the two errors."
+    ],
+    "code": [
+     "bill = input(\"Bil: \")\ntip = bill * 0.1\nprint(f\"£{tip:.1f}\")\n",
+     "bill = input(\"Bill: \")\ntip = bill * 0.1\nprint(f\"£{tip:.1f}\")\n"
+    ],
+    "solution": [
+     "bill = float(input(\"Bil: \"))\ntip = bill * 0.1\nprint(f\"£{tip:.2f}\")\n",
+     "bill = float(input(\"Bill: \"))\ntip = bill * 0.1\nprint(f\"£{tip:.2f}\")\n"
+    ],
+    "checks": [
+     [
+      "Mae 25.5 yn rhoi £2.55",
+      "25.5 gives £2.55",
+      [
+       "'£2.55' in p.run(25.5)",
+       "'£2.55' in p.run(25.5)"
+      ]
+     ],
+     [
+      "Mae 20 yn rhoi £2.00",
+      "20 gives £2.00",
+      [
+       "'£2.00' in p.run(20)",
+       "'£2.00' in p.run(20)"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Llinell 1: testun yw bill. Gall bil fod yn rhif degol, felly pa air sydd ei angen?",
+      "Line 1: bill is text. A bill can be a decimal, so which word do you need?"
+     ],
+     [
+      "Llinell 3: sawl lle degol sydd mewn arian?",
+      "Line 3: how many decimal places does money have?"
+     ]
+    ]
+   },
+   {
+    "kind": "write",
+    "title": [
+     "Eich tro chi",
+     "Your turn"
+    ],
+    "text": [
+     "<p>Mae gan sinema gynnig: £5 i ffwrdd o'r cyfanswm.<\/p>",
+     "<p>A cinema has an offer: £5 off the total.<\/p>"
+    ],
+    "do": [
+     "Gofynnwch am bris un tocyn, ac yna am nifer y bobl. Tynnwch 5 o'r cyfanswm a'i ddangos gyda £ a 2 le degol.",
+     "Ask for the price of one ticket, and then for the number of people. Take 5 off the total and show it with £ and 2 decimal places."
+    ],
+    "code": [
+     "",
+     ""
+    ],
+    "solution": [
+     "price = float(input(\"Pris: \"))\npeople = int(input(\"Faint o bobl? \"))\ntotal = price * people - 5\nprint(f\"£{total:.2f}\")\n",
+     "price = float(input(\"Price: \"))\npeople = int(input(\"How many people? \"))\ntotal = price * people - 5\nprint(f\"£{total:.2f}\")\n"
+    ],
+    "checks": [
+     [
+      "Mae 6.5 a 4 yn rhoi £21.00",
+      "6.5 and 4 give £21.00",
+      [
+       "'£21.00' in p.run(6.5, 4)",
+       "'£21.00' in p.run(6.5, 4)"
+      ]
+     ],
+     [
+      "Mae 7.25 a 2 yn rhoi £9.50",
+      "7.25 and 2 give £9.50",
+      [
+       "'£9.50' in p.run(7.25, 2)",
+       "'£9.50' in p.run(7.25, 2)"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Pris: float(). Nifer y bobl: int().",
+      "Price: float(). Number of people: int()."
+     ],
+     [
+      "Mae Python yn lluosi cyn tynnu, felly nid oes angen cromfachau: price * people - 5",
+      "Python multiplies before it subtracts, so no brackets are needed: price * people - 5"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "points": [
+    [
+     [
+      "print(10 - 2 * 3)",
+      "print(10 - 2 * 3)"
+     ],
+     [
+      "Mae * a / yn dod cyn + a -. Yr ateb yw 4.",
+      "* and / come before + and -. The answer is 4."
+     ]
+    ],
+    [
+     [
+      "print(17 // 5)\nprint(17 % 5)",
+      "print(17 // 5)\nprint(17 % 5)"
+     ],
+     [
+      "Mae // yn rhoi'r cyfanrif, 3. Mae % yn rhoi'r gweddill, 2.",
+      "// gives the whole number, 3. % gives the remainder, 2."
+     ]
+    ],
+    [
+     [
+      "total = 7.5\nprint(f\"£{total:.2f}\")",
+      "total = 7.5\nprint(f\"£{total:.2f}\")"
+     ],
+     [
+      "Mae :.2f yn dangos 2 le degol: £7.50.",
+      ":.2f shows 2 decimal places: £7.50."
+     ]
+    ]
+   ],
+   "quiz": [
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "print(1 + 4 * 2)\n",
+       "print(1 + 4 * 2)\n"
+      ],
+      "options": [
+       [
+        "10",
+        "10"
+       ],
+       [
+        "9",
+        "9"
+       ],
+       [
+        "7",
+        "7"
+       ]
+      ],
+      "answer": 1,
+      "why": [
+       "4 * 2 yn gyntaf, yna + 1.",
+       "4 * 2 first, then + 1."
+      ]
+     },
+     2
+    ],
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "print(9 % 4)\n",
+       "print(9 % 4)\n"
+      ],
+      "options": [
+       [
+        "1",
+        "1"
+       ],
+       [
+        "2",
+        "2"
+       ],
+       [
+        "2.25",
+        "2.25"
+       ]
+      ],
+      "answer": 0,
+      "why": [
+       "Mae dau 4 mewn 9, ac mae 1 ar ôl.",
+       "There are two 4s in 9, and 1 is left."
+      ]
+     },
+     3
+    ],
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "cost = 3.5\nprint(f\"{cost:.2f}\")\n",
+       "cost = 3.5\nprint(f\"{cost:.2f}\")\n"
+      ],
+      "options": [
+       [
+        "3.5",
+        "3.5"
+       ],
+       [
+        "3.50",
+        "3.50"
+       ],
+       [
+        "4",
+        "4"
+       ]
+      ],
+      "answer": 1,
+      "why": [
+       "Mae <code>.2f<\/code> bob amser yn dangos 2 le degol.",
+       "<code>.2f<\/code> always shows 2 decimal places."
+      ]
+     },
+     4
+    ]
+   ]
+  }
+ },
+ {
   "id": "detholiad",
+  "needs": [
+   "newidynnau",
+   "mewnbwn"
+  ],
   "name": [
    "Detholiad",
    "Selection"
@@ -2705,16 +3216,1115 @@ const SECTIONS = [
     ]
    ]
   }
+ },
+ {
+  "id": "for",
+  "name": [
+   "Dolen for",
+   "For loops"
+  ],
+  "about": [
+   "Ailadrodd cod nifer penodol o weithiau",
+   "Repeat code a set number of times"
+  ],
+  "needs": [
+   "newidynnau",
+   "mewnbwn"
+  ],
+  "words": [
+   [
+    "dolen",
+    "loop"
+   ],
+   [
+    "iteriad",
+    "iteration"
+   ],
+   [
+    "ailadrodd",
+    "repeat"
+   ],
+   [
+    "mewnoliad",
+    "indentation"
+   ]
+  ],
+  "steps": [
+   {
+    "kind": "try",
+    "title": [
+     "Eto, eto, eto",
+     "Again and again"
+    ],
+    "text": [
+     "<p>Mae <b>dolen<\/b> yn ailadrodd cod.<\/p><p>Mae <code>range(3)<\/code> yn golygu 3 gwaith. Mae'r llinellau sydd <b>4 bwlch i mewn<\/b> yn cael eu hailadrodd.<\/p>",
+     "<p>A <b>loop<\/b> repeats code.<\/p><p><code>range(3)<\/code> means 3 times. The lines that are <b>4 spaces in<\/b> are repeated.<\/p>"
+    ],
+    "do": [
+     "Pwyswch Rhedeg. Yna newidiwch y cod i ddangos Hwre! 5 gwaith.",
+     "Press Run. Then change the code to show Hooray! 5 times."
+    ],
+    "code": [
+     "for i in range(3):\n    print(\"Hwre!\")\n",
+     "for i in range(3):\n    print(\"Hooray!\")\n"
+    ],
+    "solution": [
+     "for i in range(5):\n    print(\"Hwre!\")\n",
+     "for i in range(5):\n    print(\"Hooray!\")\n"
+    ],
+    "checks": [
+     [
+      "Mae Hwre! yn ymddangos 5 gwaith",
+      "Hooray! appears 5 times",
+      [
+       "p.run().count('Hwre!') == 5",
+       "p.run().count('Hooray!') == 5"
+      ]
+     ],
+     [
+      "Mae'r ddolen yn gwneud y gwaith",
+      "The loop does the work",
+      [
+       "p.src.count('print') == 1 and 'for' in p.src",
+       "p.src.count('print') == 1 and 'for' in p.src"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Pa rif sy'n dweud sawl gwaith? Mae ar linell 1.",
+      "Which number says how many times? It is on line 1."
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Mae Python yn cyfrif o 0",
+     "Python counts from 0"
+    ],
+    "text": [
+     "<p>Mae <code>i<\/code> yn newidyn sy'n cyfrif. Mae'n dechrau ar <b>0<\/b>.<\/p>",
+     "<p><code>i<\/code> is a variable that counts. It starts at <b>0<\/b>.<\/p>"
+    ],
+    "ask": [
+     "Beth fydd ar y sgrin?",
+     "What will be on the screen?"
+    ],
+    "code": [
+     "for i in range(3):\n    print(i)\n",
+     "for i in range(3):\n    print(i)\n"
+    ],
+    "options": [
+     [
+      "1\n2\n3",
+      "1\n2\n3"
+     ],
+     [
+      "0\n1\n2\n3",
+      "0\n1\n2\n3"
+     ],
+     [
+      "0\n1\n2",
+      "0\n1\n2"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "Mae'n rhedeg 3 gwaith: 0, 1, 2. Nid yw'n cyrraedd 3.",
+     "It runs 3 times: 0, 1, 2. It doesn't reach 3."
+    ],
+    "hints": [
+     [
+      "Sawl gwaith mae'r ddolen yn rhedeg? Beth yw'r rhif cyntaf?",
+      "How many times does the loop run? What is the first number?"
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Dewis ble i ddechrau",
+     "Choose where to start"
+    ],
+    "text": [
+     "<p>Mae <code>range(1, 5)<\/code> yn dechrau ar 1 ac yn stopio <b>cyn<\/b> 5.<\/p>",
+     "<p><code>range(1, 5)<\/code> starts at 1 and stops <b>before<\/b> 5.<\/p>"
+    ],
+    "ask": [
+     "Beth fydd ar y sgrin?",
+     "What will be on the screen?"
+    ],
+    "code": [
+     "for n in range(2, 5):\n    print(n)\n",
+     "for n in range(2, 5):\n    print(n)\n"
+    ],
+    "options": [
+     [
+      "2\n3\n4\n5",
+      "2\n3\n4\n5"
+     ],
+     [
+      "2\n3\n4",
+      "2\n3\n4"
+     ],
+     [
+      "3\n4",
+      "3\n4"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "Dechrau ar 2, stopio cyn 5.",
+     "Start at 2, stop before 5."
+    ],
+    "hints": [
+     [
+      "Mae'r rhif cyntaf wedi'i gynnwys. Beth am yr ail?",
+      "The first number is included. What about the second?"
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Y tu mewn neu'r tu allan?",
+     "Inside or outside?"
+    ],
+    "text": [
+     "<p>Dim ond y llinellau â mewnoliad (bylchau) sydd y tu mewn i'r ddolen.<\/p>",
+     "<p>Only the lines with an indentation (spaces) are inside the loop.<\/p>"
+    ],
+    "ask": [
+     "Beth fydd ar y sgrin?",
+     "What will be on the screen?"
+    ],
+    "code": [
+     "for i in range(2):\n    print(\"Curo\")\nprint(\"Helo\")\n",
+     "for i in range(2):\n    print(\"Knock\")\nprint(\"Hello\")\n"
+    ],
+    "options": [
+     [
+      "Curo\nHelo\nCuro\nHelo",
+      "Knock\nHello\nKnock\nHello"
+     ],
+     [
+      "Curo\nCuro\nHelo",
+      "Knock\nKnock\nHello"
+     ],
+     [
+      "Curo\nHelo",
+      "Knock\nHello"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "Nid oes mewnoliad ar yr ail print, felly mae'n rhedeg unwaith, ar ôl y ddolen.",
+     "The second print has no indentation, so it runs once, after the loop."
+    ],
+    "hints": [
+     [
+      "Pa linell sydd heb fylchau ar y dechrau?",
+      "Which line has no spaces at the start?"
+     ]
+    ]
+   },
+   {
+    "kind": "gaps",
+    "title": [
+     "Tabl 5",
+     "The 5 times table"
+    ],
+    "text": [
+     "<p>Gallwch ddefnyddio'r newidyn sy'n cyfrif mewn sym.<\/p>",
+     "<p>You can use the counting variable in a sum.<\/p>"
+    ],
+    "do": [
+     "Llenwch y bylchau i ddangos 5, 10, 15, 20, 25.",
+     "Fill the gaps to show 5, 10, 15, 20, 25."
+    ],
+    "code": [
+     "for n in [[range]](1, 6):\n    print(n [[*]] 5)\n",
+     "for n in [[range]](1, 6):\n    print(n [[*]] 5)\n"
+    ],
+    "checks": [
+     [
+      "Yr allbwn yw 5, 10, 15, 20, 25",
+      "The output is 5, 10, 15, 20, 25",
+      [
+       "nums(p.run()) == [5, 10, 15, 20, 25]",
+       "nums(p.run()) == [5, 10, 15, 20, 25]"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Pa air sy'n dod cyn (1, 6)? Edrychwch ar y camau o'r blaen.",
+      "Which word comes before (1, 6)? Look at the earlier steps."
+     ],
+     [
+      "Mae pob rhif yn cael ei luosi â 5.",
+      "Each number is multiplied by 5."
+     ]
+    ]
+   },
+   {
+    "kind": "order",
+    "title": [
+     "Adio wrth fynd",
+     "Add as you go"
+    ],
+    "text": [
+     "<p>I adio rhestr hir o rifau, dechreuwch gyda <code>total = 0<\/code> cyn y ddolen.<\/p>",
+     "<p>To add up a long list of numbers, start with <code>total = 0<\/code> before the loop.<\/p>"
+    ],
+    "do": [
+     "Rhowch y llinellau mewn trefn i adio 3 rhif a dangos y cyfanswm unwaith.",
+     "Put the lines in order to add 3 numbers and show the total once."
+    ],
+    "lines": [
+     [
+      "total = 0",
+      "total = 0"
+     ],
+     [
+      "for i in range(3):",
+      "for i in range(3):"
+     ],
+     [
+      "    number = int(input(\"Rhif: \"))",
+      "    number = int(input(\"Number: \"))"
+     ],
+     [
+      "    total = total + number",
+      "    total = total + number"
+     ],
+     [
+      "print(total)",
+      "print(total)"
+     ]
+    ],
+    "mix": [
+     4,
+     2,
+     0,
+     3,
+     1
+    ],
+    "checks": [
+     [
+      "Mae 2, 3 a 4 yn rhoi 9",
+      "2, 3 and 4 give 9",
+      [
+       "nums(p.run(2, 3, 4)) == [9]",
+       "nums(p.run(2, 3, 4)) == [9]"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "total = 0 yn gyntaf: rhaid creu'r newidyn cyn adio ato.",
+      "total = 0 first: you must create the variable before adding to it."
+     ],
+     [
+      "Mae'r ddwy linell â bylchau yn mynd o dan for.",
+      "The two lines with spaces go under for."
+     ]
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": [
+     "Trwsio'r ddolen",
+     "Fix the loop"
+    ],
+    "text": [
+     "<p>Mae angen dau beth ar <code>for<\/code>: colon ar ddiwedd y llinell, a 4 bwlch ar y llinell nesaf.<\/p>",
+     "<p><code>for<\/code> needs two things: a colon at the end of the line, and 4 spaces on the next line.<\/p>"
+    ],
+    "do": [
+     "Trwsiwch y ddau wall fel bod Helo yn ymddangos 4 gwaith.",
+     "Fix the two errors so that Hello appears 4 times."
+    ],
+    "code": [
+     "for i in range(4)\nprint(\"Helo\")\n",
+     "for i in range(4)\nprint(\"Hello\")\n"
+    ],
+    "solution": [
+     "for i in range(4):\n    print(\"Helo\")\n",
+     "for i in range(4):\n    print(\"Hello\")\n"
+    ],
+    "checks": [
+     [
+      "Mae Helo yn ymddangos 4 gwaith",
+      "Hello appears 4 times",
+      [
+       "p.run().split() == ['Helo'] * 4",
+       "p.run().split() == ['Hello'] * 4"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Beth sy'n mynd ar ddiwedd llinell 1?",
+      "What goes at the end of line 1?"
+     ],
+     [
+      "Cliciwch ar ddechrau llinell 2 a phwyso Tab.",
+      "Click at the start of line 2 and press Tab."
+     ]
+    ]
+   },
+   {
+    "kind": "write",
+    "title": [
+     "Eich tro chi",
+     "Your turn"
+    ],
+    "text": [
+     "<p>Ysgrifennwch raglen sy'n dangos unrhyw dabl lluosi.<\/p>",
+     "<p>Write a program that shows any times table.<\/p>"
+    ],
+    "do": [
+     "Gofynnwch am rif. Dangoswch ei dabl o 1 i 10, un ateb ar bob llinell.",
+     "Ask for a number. Show its table from 1 to 10, one answer on each line."
+    ],
+    "code": [
+     "",
+     ""
+    ],
+    "solution": [
+     "number = int(input(\"Rhif: \"))\nfor n in range(1, 11):\n    print(n * number)\n",
+     "number = int(input(\"Number: \"))\nfor n in range(1, 11):\n    print(n * number)\n"
+    ],
+    "checks": [
+     [
+      "Mae 7 yn rhoi 7, 14, ... 70",
+      "7 gives 7, 14, ... 70",
+      [
+       "[x[-1] for x in map(nums, p.run(7).split('\\n')) if x][-10:] == [7 * i for i in range(1, 11)]",
+       "[x[-1] for x in map(nums, p.run(7).split('\\n')) if x][-10:] == [7 * i for i in range(1, 11)]"
+      ]
+     ],
+     [
+      "Mae 3 yn rhoi 3, 6, ... 30",
+      "3 gives 3, 6, ... 30",
+      [
+       "[x[-1] for x in map(nums, p.run(3).split('\\n')) if x][-10:] == [3 * i for i in range(1, 11)]",
+       "[x[-1] for x in map(nums, p.run(3).split('\\n')) if x][-10:] == [3 * i for i in range(1, 11)]"
+      ]
+     ],
+     [
+      "Dim ond deg ateb",
+      "Only ten answers",
+      [
+       "77 not in nums(p.run(7)) and 0 not in nums(p.cap.text())",
+       "77 not in nums(p.run(7)) and 0 not in nums(p.cap.text())"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "I gyrraedd 10, rhaid i range stopio cyn 11: range(1, 11)",
+      "To reach 10, range must stop before 11: range(1, 11)"
+     ],
+     [
+      "Rhowch y mewnbwn cyn y ddolen, fel ei fod yn gofyn unwaith yn unig.",
+      "Put the input before the loop, so that it only asks once."
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "points": [
+    [
+     [
+      "for i in range(3):\n    print(\"Hwre!\")",
+      "for i in range(3):\n    print(\"Hooray!\")"
+     ],
+     [
+      "Ailadrodd 3 gwaith. Colon, yna 4 bwlch.",
+      "Repeat 3 times. A colon, then 4 spaces."
+     ]
+    ],
+    [
+     [
+      "for n in range(1, 4):\n    print(n)",
+      "for n in range(1, 4):\n    print(n)"
+     ],
+     [
+      "Dechrau ar 1, stopio cyn 4: 1, 2, 3.",
+      "Start at 1, stop before 4: 1, 2, 3."
+     ]
+    ],
+    [
+     [
+      "total = 0\nfor n in range(1, 4):\n    total = total + n\nprint(total)",
+      "total = 0\nfor n in range(1, 4):\n    total = total + n\nprint(total)"
+     ],
+     [
+      "Dechreuwch y cyfanswm cyn y ddolen. Dangoswch ef ar ei hôl.",
+      "Start the total before the loop. Show it after the loop."
+     ]
+    ]
+   ],
+   "quiz": [
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "for i in range(2):\n    print(i)\n",
+       "for i in range(2):\n    print(i)\n"
+      ],
+      "options": [
+       [
+        "1\n2",
+        "1\n2"
+       ],
+       [
+        "0\n1",
+        "0\n1"
+       ],
+       [
+        "0\n1\n2",
+        "0\n1\n2"
+       ]
+      ],
+      "answer": 1,
+      "why": [
+       "Dwy waith, gan ddechrau ar 0.",
+       "Twice, starting at 0."
+      ]
+     },
+     2
+    ],
+    [
+     {
+      "ask": [
+       "Pa un sy'n rhoi 1, 2, 3, 4, 5?",
+       "Which one gives 1, 2, 3, 4, 5?"
+      ],
+      "code": null,
+      "options": [
+       [
+        "range(5)",
+        "range(5)"
+       ],
+       [
+        "range(1, 5)",
+        "range(1, 5)"
+       ],
+       [
+        "range(1, 6)",
+        "range(1, 6)"
+       ]
+      ],
+      "answer": 2,
+      "why": [
+       "Mae'n stopio cyn yr ail rif.",
+       "It stops before the second number."
+      ]
+     },
+     3
+    ],
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "for i in range(3):\n    print(\"A\")\nprint(\"B\")\n",
+       "for i in range(3):\n    print(\"A\")\nprint(\"B\")\n"
+      ],
+      "options": [
+       [
+        "A\nA\nA\nB",
+        "A\nA\nA\nB"
+       ],
+       [
+        "A\nB\nA\nB\nA\nB",
+        "A\nB\nA\nB\nA\nB"
+       ],
+       [
+        "A\nB",
+        "A\nB"
+       ]
+      ],
+      "answer": 0,
+      "why": [
+       "Mae B y tu allan i'r ddolen.",
+       "B is outside the loop."
+      ]
+     },
+     4
+    ]
+   ]
+  }
+ },
+ {
+  "id": "while",
+  "name": [
+   "Dolen while",
+   "While loops"
+  ],
+  "about": [
+   "Ailadrodd tra bod amod yn wir",
+   "Repeat while a condition is true"
+  ],
+  "needs": [
+   "mewnbwn",
+   "detholiad"
+  ],
+  "words": [
+   [
+    "dolen",
+    "loop"
+   ],
+   [
+    "amod",
+    "condition"
+   ],
+   [
+    "dilysu",
+    "validation"
+   ],
+   [
+    "dolen ddiddiwedd",
+    "endless loop"
+   ]
+  ],
+  "steps": [
+   {
+    "kind": "try",
+    "title": [
+     "Tra bod...",
+     "While..."
+    ],
+    "text": [
+     "<p>Mae <code>while<\/code> yn ailadrodd <b>tra bod<\/b> yr amod yn wir.<\/p><p>Mae rhywbeth y tu mewn i'r ddolen yn newid yr amod, fel ei bod yn stopio.<\/p>",
+     "<p><code>while<\/code> repeats <b>as long as<\/b> the condition is true.<\/p><p>Something inside the loop changes the condition, so that it stops.<\/p>"
+    ],
+    "do": [
+     "Pwyswch Rhedeg. Yna newidiwch y cod i ddechrau gyda 5 bywyd.",
+     "Press Run. Then change the code to start with 5 lives."
+    ],
+    "code": [
+     "lives = 3\nwhile lives > 0:\n    print(lives)\n    lives = lives - 1\nprint(\"Diwedd\")\n",
+     "lives = 3\nwhile lives > 0:\n    print(lives)\n    lives = lives - 1\nprint(\"The end\")\n"
+    ],
+    "solution": [
+     "lives = 5\nwhile lives > 0:\n    print(lives)\n    lives = lives - 1\nprint(\"Diwedd\")\n",
+     "lives = 5\nwhile lives > 0:\n    print(lives)\n    lives = lives - 1\nprint(\"The end\")\n"
+    ],
+    "checks": [
+     [
+      "Mae'n cyfri o 5 i 1",
+      "It counts from 5 to 1",
+      [
+       "nums(p.run()) == [5, 4, 3, 2, 1]",
+       "nums(p.run()) == [5, 4, 3, 2, 1]"
+      ]
+     ],
+     [
+      "Mae Diwedd ar y diwedd",
+      "The end is at the end",
+      [
+       "p.run().strip().endswith('Diwedd')",
+       "p.run().strip().endswith('The end')"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Newidiwch y gwerth ar linell 1.",
+      "Change the value on line 1."
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Dilyn y gwerth",
+     "Follow the value"
+    ],
+    "text": [
+     "<p>Mae Python yn gwirio'r amod <b>cyn<\/b> pob tro o gwmpas y ddolen.<\/p>",
+     "<p>Python checks the condition <b>before<\/b> each time round the loop.<\/p>"
+    ],
+    "ask": [
+     "Beth fydd ar y sgrin?",
+     "What will be on the screen?"
+    ],
+    "code": [
+     "n = 1\nwhile n < 10:\n    print(n)\n    n = n * 3\n",
+     "n = 1\nwhile n < 10:\n    print(n)\n    n = n * 3\n"
+    ],
+    "options": [
+     [
+      "1\n3\n9",
+      "1\n3\n9"
+     ],
+     [
+      "1\n3\n9\n27",
+      "1\n3\n9\n27"
+     ],
+     [
+      "3\n9",
+      "3\n9"
+     ]
+    ],
+    "answer": 0,
+    "why": [
+     "Ar ôl 9, mae n yn 27. Nid yw 27 yn llai na 10, felly mae'r ddolen yn stopio.",
+     "After 9, n is 27. 27 isn't less than 10, so the loop stops."
+    ],
+    "hints": [
+     [
+      "Ysgrifennwch werth n ar bapur bob tro: 1, yna 3, yna...",
+      "Write the value of n on paper each time: 1, then 3, then..."
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "Byth yn stopio",
+     "Never stops"
+    ],
+    "text": [
+     "<p>Os yw'r amod bob amser yn wir, nid yw'r ddolen yn stopio. Yr enw ar hyn yw <b>dolen ddiddiwedd<\/b>.<\/p>",
+     "<p>If the condition is always true, the loop doesn't stop. This is called an <b>endless loop<\/b>.<\/p>"
+    ],
+    "endless": true,
+    "ask": [
+     "Beth sy'n digwydd?",
+     "What happens?"
+    ],
+    "code": [
+     "x = 1\nwhile x > 0:\n    x = x + 1\n",
+     "x = 1\nwhile x > 0:\n    x = x + 1\n"
+    ],
+    "options": [
+     [
+      "Mae'n stopio pan mae x yn 10",
+      "It stops when x is 10"
+     ],
+     [
+      "Mae'n rhedeg unwaith",
+      "It runs once"
+     ],
+     [
+      "Nid yw byth yn stopio",
+      "It never stops"
+     ]
+    ],
+    "answer": 2,
+    "why": [
+     "Mae x yn mynd yn fwy bob tro, felly mae x > 0 bob amser yn wir. Bydd y dudalen hon yn ei stopio i chi.",
+     "x gets bigger every time, so x > 0 is always true. This page will stop it for you."
+    ],
+    "hints": [
+     [
+      "A all x fod yn 0 neu'n llai?",
+      "Can x ever be 0 or less?"
+     ]
+    ]
+   },
+   {
+    "kind": "gaps",
+    "title": [
+     "Dal i ofyn",
+     "Keep asking"
+    ],
+    "text": [
+     "<p>Mae <code>!=<\/code> yn golygu <b>ddim yn hafal i<\/b>.<\/p><p>Mae'r ddolen hon yn gofyn eto nes bod y gair yn gywir.<\/p>",
+     "<p><code>!=<\/code> means <b>not equal to<\/b>.<\/p><p>This loop asks again until the word is correct.<\/p>"
+    ],
+    "do": [
+     "Llenwch y bylchau. Y gair cywir yw <b>draig<\/b>.",
+     "Fill the gaps. The correct word is <b>dragon<\/b>."
+    ],
+    "code": [
+     "word = input(\"Gair: \")\nwhile word [[!=]] \"draig\":\n    print(\"Dim eto\")\n    word = [[input]](\"Gair: \")\nprint(\"Croeso\")\n",
+     "word = input(\"Word: \")\nwhile word [[!=]] \"dragon\":\n    print(\"Not yet\")\n    word = [[input]](\"Word: \")\nprint(\"Welcome\")\n"
+    ],
+    "checks": [
+     [
+      "Mae draig yn rhoi Croeso yn syth",
+      "dragon gives Welcome straight away",
+      [
+       "'Croeso' in p.run('draig') and 'Dim eto' not in p.cap.text()",
+       "'Welcome' in p.run('dragon') and 'Not yet' not in p.cap.text()"
+      ]
+     ],
+     [
+      "Mae cath, ci, draig yn rhoi Dim eto ddwywaith",
+      "cat, dog, dragon gives Not yet twice",
+      [
+       "p.run('cath', 'ci', 'draig').count('Dim eto') == 2 and 'Croeso' in p.cap.text()",
+       "p.run('cat', 'dog', 'dragon').count('Not yet') == 2 and 'Welcome' in p.cap.text()"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Dylai'r ddolen redeg pan nad yw'r gair yn draig.",
+      "The loop should run when the word is not dragon."
+     ],
+     [
+      "Y tu mewn i'r ddolen, rhaid gofyn eto. Pa air sy'n gofyn?",
+      "Inside the loop, you must ask again. Which word asks?"
+     ]
+    ]
+   },
+   {
+    "kind": "order",
+    "title": [
+     "Dilysu mewnbwn",
+     "Validate the input"
+    ],
+    "text": [
+     "<p><b>Dilysu<\/b> yw gwrthod atebion sydd ddim yn synhwyrol.<\/p>",
+     "<p><b>Validation<\/b> means refusing answers that aren't sensible.<\/p>"
+    ],
+    "do": [
+     "Rhowch y llinellau mewn trefn. Rhaid i'r rhif fod yn 10 neu lai.",
+     "Put the lines in order. The number must be 10 or less."
+    ],
+    "lines": [
+     [
+      "number = int(input(\"Rhif: \"))",
+      "number = int(input(\"Number: \"))"
+     ],
+     [
+      "while number > 10:",
+      "while number > 10:"
+     ],
+     [
+      "    print(\"Rhy fawr\")",
+      "    print(\"Too big\")"
+     ],
+     [
+      "    number = int(input(\"Eto: \"))",
+      "    number = int(input(\"Again: \"))"
+     ],
+     [
+      "print(\"Diolch\")",
+      "print(\"Thank you\")"
+     ]
+    ],
+    "mix": [
+     4,
+     1,
+     3,
+     0,
+     2
+    ],
+    "checks": [
+     [
+      "Mae 7 yn rhoi Diolch yn syth",
+      "7 gives Thank you straight away",
+      [
+       "'Diolch' in p.run(7) and 'Rhy fawr' not in p.cap.text()",
+       "'Thank you' in p.run(7) and 'Too big' not in p.cap.text()"
+      ]
+     ],
+     [
+      "Mae 12, 15, 7 yn rhoi Rhy fawr ddwywaith",
+      "12, 15, 7 gives Too big twice",
+      [
+       "p.run(12, 15, 7).count('Rhy fawr') == 2",
+       "p.run(12, 15, 7).count('Too big') == 2"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Gofynnwch unwaith cyn y ddolen.",
+      "Ask once before the loop."
+     ],
+     [
+      "Y tu mewn: y neges, yna gofyn eto.",
+      "Inside: the message, then ask again."
+     ]
+    ]
+   },
+   {
+    "kind": "predict",
+    "title": [
+     "for neu while?",
+     "for or while?"
+    ],
+    "text": [
+     "<p>Defnyddiwch <code>for<\/code> pan fyddwch yn gwybod sawl gwaith.<\/p><p>Defnyddiwch <code>while<\/code> pan nad ydych yn gwybod.<\/p>",
+     "<p>Use <code>for<\/code> when you know how many times.<\/p><p>Use <code>while<\/code> when you don't know.<\/p>"
+    ],
+    "ask": [
+     "Rydych eisiau gofyn eto nes bod y cyfrinair yn gywir. Beth sydd orau?",
+     "You want to ask again until the password is correct. What is best?"
+    ],
+    "code": null,
+    "options": [
+     [
+      "Dolen for",
+      "A for loop"
+     ],
+     [
+      "Dolen while",
+      "A while loop"
+     ],
+     [
+      "Dim dolen",
+      "No loop"
+     ]
+    ],
+    "answer": 1,
+    "why": [
+     "Nid ydych yn gwybod faint o gynigion fydd eu hangen.",
+     "You don't know how many tries it will take."
+    ],
+    "hints": [
+     [
+      "Ydych chi'n gwybod sawl gwaith bydd y person yn gwneud camgymeriad?",
+      "Do you know how many times the person will make a mistake?"
+     ]
+    ]
+   },
+   {
+    "kind": "fix",
+    "title": [
+     "Stopio'r ddolen",
+     "Stop the loop"
+    ],
+    "text": [
+     "<p>Mae'r ddolen hon yn dangos 1 am byth.<\/p>",
+     "<p>This loop shows 1 for ever.<\/p>"
+    ],
+    "do": [
+     "Dylai ddangos 1, 2, 3 ac yna stopio. Trwsiwch y llinell sydd ddim yn newid y gwerth.",
+     "It should show 1, 2, 3 and then stop. Fix the line that doesn't change the value."
+    ],
+    "code": [
+     "count = 1\nwhile count <= 3:\n    print(count)\n    count + 1\n",
+     "count = 1\nwhile count <= 3:\n    print(count)\n    count + 1\n"
+    ],
+    "solution": [
+     "count = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1\n",
+     "count = 1\nwhile count <= 3:\n    print(count)\n    count = count + 1\n"
+    ],
+    "checks": [
+     [
+      "Yr allbwn yw 1, 2, 3",
+      "The output is 1, 2, 3",
+      [
+       "nums(p.run()) == [1, 2, 3]",
+       "nums(p.run()) == [1, 2, 3]"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Mae count + 1 yn gwneud sym, ond nid yw'n cadw'r ateb.",
+      "count + 1 does a sum, but it doesn't keep the answer."
+     ],
+     [
+      "Edrychwch ar y cam cyntaf: lives = lives - 1",
+      "Look at the first step: lives = lives - 1"
+     ]
+    ]
+   },
+   {
+    "kind": "write",
+    "title": [
+     "Eich tro chi",
+     "Your turn"
+    ],
+    "text": [
+     "<p>Weithiau mae gwerth arbennig yn golygu stopio.<\/p>",
+     "<p>Sometimes a special value means stop.<\/p>"
+    ],
+    "do": [
+     "Gofynnwch am rifau un ar y tro. Mae 0 yn golygu stopio. Yna dangoswch y cyfanswm.",
+     "Ask for numbers one at a time. 0 means stop. Then show the total."
+    ],
+    "code": [
+     "total = 0\n",
+     "total = 0\n"
+    ],
+    "solution": [
+     "total = 0\nnumber = int(input(\"Rhif: \"))\nwhile number != 0:\n    total = total + number\n    number = int(input(\"Rhif: \"))\nprint(total)\n",
+     "total = 0\nnumber = int(input(\"Number: \"))\nwhile number != 0:\n    total = total + number\n    number = int(input(\"Number: \"))\nprint(total)\n"
+    ],
+    "checks": [
+     [
+      "Mae 5, 8, 2, 0 yn rhoi 15",
+      "5, 8, 2, 0 gives 15",
+      [
+       "nums(p.run(5, 8, 2, 0))[-1] == 15",
+       "nums(p.run(5, 8, 2, 0))[-1] == 15"
+      ]
+     ],
+     [
+      "Mae 0 yn syth yn rhoi 0",
+      "0 straight away gives 0",
+      [
+       "nums(p.run(0))[-1:] == [0]",
+       "nums(p.run(0))[-1:] == [0]"
+      ]
+     ]
+    ],
+    "hints": [
+     [
+      "Gofynnwch am y rhif cyntaf cyn y ddolen, ac am y nesaf ar ddiwedd y ddolen.",
+      "Ask for the first number before the loop, and for the next at the end of the loop."
+     ],
+     [
+      "while number != 0:",
+      "while number != 0:"
+     ]
+    ]
+   }
+  ],
+  "recap": {
+   "points": [
+    [
+     [
+      "lives = 3\nwhile lives > 0:\n    print(lives)\n    lives = lives - 1",
+      "lives = 3\nwhile lives > 0:\n    print(lives)\n    lives = lives - 1"
+     ],
+     [
+      "Ailadrodd tra bod yr amod yn wir. Rhaid i rywbeth y tu mewn newid.",
+      "Repeat while the condition is true. Something inside must change."
+     ]
+    ],
+    [
+     [
+      "word = \"x\"\nwhile word != \"draig\":\n    word = input(\"Gair: \")",
+      "word = \"x\"\nwhile word != \"dragon\":\n    word = input(\"Word: \")"
+     ],
+     [
+      "Mae != yn golygu ddim yn hafal i. Da ar gyfer gofyn eto.",
+      "!= means not equal to. Good for asking again."
+     ]
+    ],
+    [
+     [
+      "for i in range(3):\n    print(i)",
+      "for i in range(3):\n    print(i)"
+     ],
+     [
+      "Defnyddiwch for pan fyddwch yn gwybod sawl gwaith, a while pan nad ydych.",
+      "Use for when you know how many times, and while when you don't."
+     ]
+    ]
+   ],
+   "quiz": [
+    [
+     {
+      "ask": [
+       "Beth fydd ar y sgrin?",
+       "What will be on the screen?"
+      ],
+      "code": [
+       "n = 4\nwhile n > 2:\n    print(n)\n    n = n - 1\n",
+       "n = 4\nwhile n > 2:\n    print(n)\n    n = n - 1\n"
+      ],
+      "options": [
+       [
+        "4\n3",
+        "4\n3"
+       ],
+       [
+        "4\n3\n2",
+        "4\n3\n2"
+       ],
+       [
+        "4",
+        "4"
+       ]
+      ],
+      "answer": 0,
+      "why": [
+       "Pan mae n yn 2, nid yw'n fwy na 2, felly mae'r ddolen yn stopio.",
+       "When n is 2, it isn't greater than 2, so the loop stops."
+      ]
+     },
+     2
+    ],
+    [
+     {
+      "ask": [
+       "Pa ddolen sy'n rhedeg am byth?",
+       "Which loop runs for ever?"
+      ],
+      "code": null,
+      "options": [
+       [
+        "n = 1\nwhile n < 3:\n    n = n + 1",
+        "n = 1\nwhile n < 3:\n    n = n + 1"
+       ],
+       [
+        "n = 1\nwhile n < 3:\n    print(n)",
+        "n = 1\nwhile n < 3:\n    print(n)"
+       ],
+       [
+        "for n in range(3):\n    print(n)",
+        "for n in range(3):\n    print(n)"
+       ]
+      ],
+      "answer": 1,
+      "why": [
+       "Nid yw n yn newid y tu mewn i'r ail ddolen.",
+       "n doesn't change inside the second loop."
+      ]
+     },
+     3
+    ],
+    [
+     {
+      "ask": [
+       "Pa ddolen sydd orau i ddangos Helo 10 gwaith?",
+       "Which loop is best to show Hello 10 times?"
+      ],
+      "code": null,
+      "options": [
+       [
+        "Dolen for",
+        "A for loop"
+       ],
+       [
+        "Dolen while",
+        "A while loop"
+       ],
+       [
+        "Dim dolen",
+        "No loop"
+       ]
+      ],
+      "answer": 0,
+      "why": [
+       "Rydych yn gwybod sawl gwaith: 10.",
+       "You know how many times: 10."
+      ]
+     },
+     6
+    ]
+   ]
+  }
  }
 ];
 const WORDS = {
-title:['Dechrau Python','Start Python'], hero:['Dechrau gyda Python.','Start with Python.'], intro:['Camau bach, un syniad ar y tro. Dechreuwch o\'r dechrau, neu dewiswch adran i\'w hadolygu.','Small steps, one idea at a time. Start from the beginning, or choose a section to recap.'],
-begin:['Dechrau o\'r dechrau','Start from the beginning'], on:['Parhau','Continue'], again:['Eto','Again'], go:['Dechrau','Start'], recap:['Crynhoi','Recap'], steps:['cam','steps'],
+title:['Dechrau Python','Start Python'], hero:['Dechrau gyda Python.','Start with Python.'], intro:['Camau bach, un syniad ar y tro. Dewiswch bwnc. O dan bob un, gwelwch beth ddylech chi ei wybod yn gyntaf.','Small steps, one idea at a time. Choose a topic. Under each one, see what you should know first.'],
+begin:['Newydd i godio? Dechreuwch yma','New to coding? Start here'], needs:['Cyn dechrau, dylech chi wybod:','Before you start, you should know:'], none:['Nid oes angen gwybod dim byd cyn dechrau.','You don\'t need to know anything first.'], ready:['Pynciau i roi cynnig arnynt nesaf','Topics to try next'], known:['wedi\'i wneud','done'], on:['Parhau','Continue'], again:['Eto','Again'], go:['Dechrau','Start'], recap:['Crynhoi','Recap'], steps:['cam','steps'],
 step:['Cam','Step'], of:['o','of'], check:['Gwirio','Check'], hint:['Rhowch awgrym i mi','Give me a hint'], more:['Awgrym arall','Another hint'], answer:['Dangos yr ateb','Show the answer'], isanswer:['Dyma un ateb sy\'n gweithio. Ceisiwch ei deipio eich hun.','Here is an answer that works. Try typing it yourself.'],
-next:['Cam nesaf','Next step'], torecap:['Crynhoi\'r adran','Recap this section'], well:['Da iawn!','Well done!'], works:['Mae\'ch rhaglen yn gweithio.','Your program works.'],
+next:['Cam nesaf','Next step'], torecap:['Crynhoi\'r pwnc','Recap this topic'], well:['Da iawn!','Well done!'], works:['Mae\'ch rhaglen yn gweithio.','Your program works.'],
 notyet:['Dim eto. Darllenwch y cod un llinell ar y tro, yna rhowch gynnig arall.','Not yet. Read the code one line at a time, then try again.'], nearly:['Edrychwch ar yr un cyntaf â ✗.','Look at the first one with a ✗.'], see:['Pwyswch Rhedeg i weld drosoch eich hun.','Press Run to see for yourself.'],
 terms:['Geiriau pwysig','Key words'], up:['Symud i fyny','Move up'], down:['Symud i lawr','Move down'], gap:['Bwlch','Gap'], typed:['Mae rhywun yn teipio','Someone types'],
-allsteps:['Camau','Steps'], all:['Pob adran','All sections'], recapline:['Darllenwch y pwyntiau, yna atebwch dri chwestiwn.','Read the points, then answer three questions.'], quiz:['Cwestiynau cyflym','Quick questions'], back:['Ewch dros y cam hwn eto','Go over this step again'], nextsec:['Adran nesaf','Next section'], busy:['Yn gwirio…','Checking…'],
+allsteps:['Camau','Steps'], all:['Pob pwnc','All topics'], recapline:['Darllenwch y pwyntiau, yna atebwch dri chwestiwn.','Read the points, then answer three questions.'], quiz:['Cwestiynau cyflym','Quick questions'], back:['Ewch dros y cam hwn eto','Go over this step again'], busy:['Yn gwirio…','Checking…'],
 intyped:['Mewnbwn:','Input:'], saw:['Allbwn eich rhaglen:','Your program\'s output:'], nothing:['dim byd','nothing'],
 empty:['Ysgrifennwch ychydig o god yn gyntaf.','Write some code first.']
 };
@@ -2808,7 +4418,7 @@ function editor(area, onEdit, onRun) {
 // ---------------------------------------------------------------- output box
 let pending = null, aborted = false, queue = [];
 function clear() { $('con').textContent = ''; $('oops').textContent = ''; }
-function out(text, kind) { $('con').append(el('span', kind === 'err' || kind === 'typed' ? kind : '', text)); $('con').scrollTop = 1e9; }
+function out(text, kind) { if (!text) return; const cls = kind === 'err' || kind === 'typed' ? kind : '', last = $('con').lastElementChild; if (kind === 'out' && last?.dataset.k === kind) last.firstChild.appendData(text); else { const n = el('span', cls, text); n.dataset.k = kind || ''; $('con').append(n); } cancelAnimationFrame(out.f); out.f = requestAnimationFrame(() => { $('con').scrollTop = 1e9; }); }
 function explain(e) {
   const box = el('div', 'oops'), h = el('div'), quietly = e.type === 'LoopStop' || e.type === 'NeedInput';
   h.append(el('b', '', quietly ? '' : e.type + ' '), e.line ? `${t('line')} ${e.line}` : ''); box.append(h, el('div', '', advice(e)));
@@ -2823,7 +4433,7 @@ const page = {
     pending = () => finish(null); box.onkeydown = e => { if (e.key === 'Enter') finish(box.value); };
   }),
   queued:() => { // for browsers that can't pause Python: use the browser's own question box
-    let v = queue.shift(); if (v == null) try { v = prompt($('con').lastChild?.textContent || ''); } catch (e) {}
+    let v = queue.shift(); if (v == null) try { v = prompt(($('con').textContent || '').split('\n').pop()); } catch (e) {}
     if (v == null) return null; out(v + '\n', 'typed'); return v; },
 };
 
@@ -2857,6 +4467,11 @@ const link = (href, cls, text) => { const a = el('a', cls, text); a.href = href;
 let sec = null, n = 0, step = null, now = {}; // now: hints used, order of lines, answers in gaps
 const id = () => `${sec.id}-${n}`;
 const count = s => s.steps.filter((x, i) => D.done[`${s.id}-${i + 1}`]).length;
+const known = s => count(s) === s.steps.length || !!D.done[`${s.id}-crynhoi`]; // all the steps, or all the recap questions
+function needs(s) {
+  const p = el('p', 'need'); if (!s.needs.length) { p.textContent = t('none'); return p; }
+  p.append(t('needs') + ' '); s.needs.forEach((id, i) => { const x = SECTIONS.find(z => z.id === id), a = link(`#${id}-crynhoi`, known(x) ? 'y' : '', L(x.name)); if (known(x)) a.setAttribute('aria-label', `${L(x.name)}, ${t('known')}`); p.append(i ? ', ' : '', a); }); return p;
+}
 const slot = () => id() + (lang ? '-en' : '');
 
 // ---------------------------------------------------------------- coloured code
@@ -2882,7 +4497,7 @@ function home() {
   for (const s of SECTIONS) {
     const row = el('section', 'sec'), d = el('div'), c = count(s); d.append(el('h3', '', L(s.name)), el('p', '', `${L(s.about)}. ${c ? c + ' / ' : ''}${s.steps.length} ${t('steps')}`));
     const a = link(upto(s), 'btn', c === s.steps.length ? t('again') : c ? t('on') : t('go')), b = link(`#${s.id}-crynhoi`, 'btn', t('recap'));
-    a.setAttribute('aria-label', `${a.textContent}: ${L(s.name)}`); b.setAttribute('aria-label', `${b.textContent}: ${L(s.name)}`); row.append(d, a, b); $('secs').append(row);
+    a.setAttribute('aria-label', `${a.textContent}: ${L(s.name)}`); b.setAttribute('aria-label', `${b.textContent}: ${L(s.name)}`); row.append(d, needs(s), a, b); $('secs').append(row);
   }
 }
 
@@ -2896,7 +4511,7 @@ function nav() {
       const k = `${s.id}-${i + 1}`, here = k === id(); g.append(new Option(`${i + 1}. ${L(x.title)}${D.done[k] ? ' ✓' : ''}`, k, here, here));
       if (s === sec) { const a = link('#' + k, ''); a.append(el('i', D.done[k] ? 'y' : ''), L(x.title)); if (here) a.setAttribute('aria-current', 'step'); box.append(a); }
     });
-    g.append(new Option(t('recap'), `${s.id}-crynhoi`)); if (s === sec) { const a = link(`#${s.id}-crynhoi`, ''); a.append(el('i', ''), t('recap')); box.append(a); }
+    g.append(new Option(t('recap'), `${s.id}-crynhoi`)); if (s === sec) { const a = link(`#${s.id}-crynhoi`, ''); a.append(el('i', D.done[`${s.id}-crynhoi`] ? 'y' : ''), t('recap')); box.append(a); }
   }
 }
 $('pick').onchange = e => location.hash = e.target.value;
@@ -2906,6 +4521,7 @@ const source = () => edits() ? code.get() : step.kind === 'order' ? now.order.ma
 const solution = () => step.kind === 'order' ? step.lines.map(L).join('\n') : step.kind === 'gaps' ? gapcode(true) : step.solution ? L(step.solution) : '';
 function draw() {
   $('where').textContent = `${L(sec.name)}: ${t('step').toLowerCase()} ${n} ${t('of')} ${sec.steps.length}`; $('title').textContent = L(step.title); html($('text'), L(step.text)); $('do').hidden = !step.do; if (step.do) html($('do'), L(step.do));
+  $('need').textContent = ''; if (n === 1) $('need').append(needs(sec));
   $('edit').hidden = !edits(); const area = $('area'); area.textContent = '';
   const quiz = step.kind === 'predict'; $('run').hidden = quiz && !now.right; $('check').hidden = quiz || !step.checks?.length; $('reset').hidden = !edits(); $('tools').hidden = $('screen').hidden = quiz && (!now.right || !step.code);
   if (step.kind === 'gaps') {
@@ -2943,12 +4559,13 @@ function win(text) {
 
 // ---------------------------------------------------------------- recap
 function recap() {
-  const box = $('recap'), i = SECTIONS.indexOf(sec); box.textContent = ''; box.append(link('#', '', t('all')), el('h2', '', `${t('recap')}: ${L(sec.name)}`), el('p', '', t('recapline')), el('br'));
+  const box = $('recap'); box.textContent = ''; box.append(link('#', '', t('all')), el('h2', '', `${t('recap')}: ${L(sec.name)}`), el('p', '', t('recapline')), el('br'));
   for (const [c, text] of sec.recap.points) { const d = el('div', 'pt'); d.append(block('pre', L(c)), el('p', '', L(text))); box.append(d); }
-  box.append(el('h3', '', t('quiz')));
+  box.append(el('h3', '', t('quiz'))); let right = 0;
   for (const [q, back] of sec.recap.quiz) { const d = el('div', 'qz'), note = el('p', 'note'); note.setAttribute('role', 'status');
-    question(q, d, ok => { note.textContent = ''; ok ? html(note, L(q.why)) : note.append(t('notyet') + ' ', link(`#${sec.id}-${back}`, '', `${t('back')}: ${L(sec.steps[back - 1].title)}`)); }); d.append(note); box.append(d); }
-  const b = el('div', 'bar'); const nx = SECTIONS[i + 1]; if (nx) b.append(link(upto(nx), 'btn go', `${t('nextsec')}: ${L(nx.name)}`)); b.append(link(upto(sec), 'btn', `${t('allsteps')}: ${L(sec.name)}`), link('#', 'btn', t('all'))); box.append(b);
+    question(q, d, ok => { if (ok && ++right === sec.recap.quiz.length) { D.done[`${sec.id}-crynhoi`] = 1; save(); } note.textContent = ''; ok ? html(note, L(q.why)) : note.append(t('notyet') + ' ', link(`#${sec.id}-${back}`, '', `${t('back')}: ${L(sec.steps[back - 1].title)}`)); }); d.append(note); box.append(d); }
+  const nx = SECTIONS.filter(x => x.needs.includes(sec.id) && !known(x) && x.needs.every(id => id === sec.id || known(SECTIONS.find(z => z.id === id)))); if (nx.length) { const w = el('div', 'bar'); nx.forEach(x => w.append(link(upto(x), 'btn', L(x.name)))); box.append(el('h3', '', t('ready')), w, el('br')); }
+  const b = el('div', 'bar'); b.append(link(upto(sec), 'btn', `${t('allsteps')}: ${L(sec.name)}`), link('#', 'btn', t('all'))); box.append(b);
 }
 
 // ---------------------------------------------------------------- running and checking
